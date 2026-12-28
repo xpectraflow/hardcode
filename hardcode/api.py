@@ -3,6 +3,8 @@ import os
 import re
 from pathlib import Path
 
+from filelock import FileLock
+
 from .models import Spec
 from .providers import Catalog, Odoo
 from .workflow import CAD_TOOLS, SOLVERS, digest, execute
@@ -60,16 +62,13 @@ def inspect_run(run_id: str):
 
 def review(run_id: str, decision: str, reason: str):
     """Record a human review locally. Excluded from the MCP tool list."""
-    import fcntl
-
     from .workflow import write
 
     if decision not in ("accepted", "rejected") or not reason.strip():
         raise ValueError("Provide a decision and reason")
     if not re.fullmatch("[0-9a-f]{32}", run_id):
         raise ValueError("Invalid run ID")
-    with (ROOT / run_id / ".review.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with FileLock(ROOT / run_id / ".review.lock"):
         state = inspect_run(run_id)
         if state["status"] != "awaiting_review":
             raise ValueError(f"Cannot review {state['status']} run")

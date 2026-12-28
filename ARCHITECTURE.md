@@ -2,6 +2,12 @@
 
 A person specifies the product, supervises exceptions and reviews evidence. An agent client calls the same operations as the CLI. Each discipline owns its tools. A design revision is the common unit of work.
 
+## Runtime boundary
+
+TypeScript owns the CLI and stdio MCP server in `src/main.ts`, the revision loop, requirements, verification and review in `src/workflow.ts`, and SQLite messaging in `src/handoffs.ts`. Both entry points use the same operations. Review is CLI-only.
+
+`src/workers.ts` starts a Python process for each engineering operation. It writes one JSON request to stdin and validates one JSON response from stdout with Zod. Errors use stderr and a nonzero exit. CAD receives the plate, provider and revision folder, writes the model and mesh, and returns measured geometry. After STEP inspection the coordinator dispatches analysis and inventory concurrently with the same plate dimensions. Only the coordinator writes study state, computes checks and decides whether to iterate. Python providers in `hardcode/worker.py` do not choose the next revision. Starting fresh processes isolates native libraries at the cost of repeated imports.
+
 ## Running locally today
 
 ```mermaid
@@ -25,7 +31,7 @@ Each invocation has a unique directory. Each revision records dimensions, STEP g
 
 ## Design influences
 
-- [T3 Code architecture](https://github.com/pingdotgg/t3code/blob/main/docs/internals/01_architecture.md) places execution with the owning environment and keeps provider details behind contracts. Here the Python protocols and MCP schemas form that boundary. The first coordinator uses snapshots and a journal. Durable queued execution is a future step.
+- [T3 Code architecture](https://github.com/pingdotgg/t3code/blob/main/docs/internals/01_architecture.md) places execution with the owning environment and keeps provider details behind contracts. Here the typed worker requests, validated results and MCP schemas form that boundary. The first coordinator uses snapshots and a journal. Durable queued execution is a future step.
 - [Orca worktrees](https://github.com/stablyai/orca/blob/main/docs/site/content/docs/model/worktrees.mdx) isolate concurrent tasks. Hardcode isolates binary artifacts by run and revision directory. Git tracks the scripts and specifications. Product data management systems should own native CAD checkout and release.
 - [AgentCAD](https://github.com/jdilla1277/agentcad) illustrates the split between a machine-readable tool and a review surface. [Multica](https://multica.ai/docs/workflows) illustrates explicit return paths when work fails review.
 
@@ -40,4 +46,4 @@ Each invocation has a unique directory. Each revision records dimensions, STEP g
 
 ## Controller boundaries
 
-The first slice exposes a deterministic specialist workflow to external AI clients. It runs no model internally. There is no persistent distributed queue or automatic recovery after process termination. A fresh run is isolated. The current coordinator uses POSIX locks for local review. Keep future Windows CAD workers separate from that coordinator.
+The first slice exposes a deterministic specialist workflow to external AI clients. It runs no model internally. There is no persistent distributed queue or automatic recovery after process termination. A fresh run is isolated. Review uses an atomic hard link to publish a decision only once on local filesystems supporting hard links, including NTFS.

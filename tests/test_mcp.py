@@ -37,4 +37,38 @@ def test_external_agent(tmp_path):
                 not evidence.isError and "awaiting_review" in evidence.content[0].text
             )
 
+            question = {
+                "run_id": run_id,
+                "revision": 3,
+                "sender": "systems",
+                "recipient": "procurement",
+                "message": "Check availability",
+                "request_id": "q1",
+            }
+            for _ in range(2):
+                assert not (await client.call_tool("handoff", question)).isError
+            assert (
+                await client.call_tool("handoff", {**question, "message": "Conflict"})
+            ).isError
+            inbox = await client.call_tool(
+                "inbox", {"run_id": run_id, "recipient": "procurement"}
+            )
+            assert len(json.loads(inbox.content[0].text)["messages"]) == 1
+            reply = {
+                "run_id": run_id,
+                "revision": 4,
+                "sender": "procurement",
+                "recipient": "systems",
+                "message": "No stock",
+                "request_id": "r1",
+                "reply_to": "q1",
+            }
+            assert (await client.call_tool("handoff", reply)).isError
+            reply["revision"] = 3
+            assert not (await client.call_tool("handoff", reply)).isError
+            inbox = await client.call_tool(
+                "inbox", {"run_id": run_id, "recipient": "systems"}
+            )
+            assert json.loads(inbox.content[0].text)["messages"][0]["reply_to"] == "q1"
+
     asyncio.run(exercise())

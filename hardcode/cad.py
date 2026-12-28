@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ class Build123d:
         solid = Box(plate.length, plate.width, plate.thickness)
         if not export_step(solid, folder / "plate.step"):
             raise RuntimeError("STEP export failed")
+        return inspect_step(plate, folder)
 
 
 class FreeCAD:
@@ -44,6 +46,10 @@ class FreeCAD:
             )
         if not (folder / "plate.FCStd").is_file():
             raise RuntimeError("Missing native document. See freecad.log")
+        inspection = folder / "inspection.json"
+        if not inspection.is_file() or not (folder / "preview.stl").stat().st_size:
+            raise RuntimeError("FreeCAD STEP inspection failed. See freecad.log")
+        return validate_geometry(plate, **json.loads(inspection.read_text()))
 
 
 def inspect_step(plate: Plate, folder: Path):
@@ -51,17 +57,22 @@ def inspect_step(plate: Plate, folder: Path):
 
     solid = import_step(folder / "plate.step")
     dims = list(solid.bounding_box().size)
-    expected = [plate.length, plate.width, plate.thickness]
     if len(solid.solids()) != 1 or not solid.is_valid:
         raise ValueError("Expected one valid solid")
+    geometry = validate_geometry(plate, dims, solid.volume)
+    if not export_stl(solid, folder / "preview.stl"):
+        raise RuntimeError("Preview export failed")
+    return geometry
+
+
+def validate_geometry(plate: Plate, extents_mm: list[float], volume_mm3: float):
+    expected = [plate.length, plate.width, plate.thickness]
     if not all(
-        isclose(a, b, abs_tol=1e-5) for a, b in zip(dims, expected, strict=True)
+        isclose(a, b, abs_tol=1e-5) for a, b in zip(extents_mm, expected, strict=True)
     ):
         raise ValueError("STEP extents disagree with candidate")
     if not isclose(
-        solid.volume, plate.length * plate.width * plate.thickness, rel_tol=1e-7
+        volume_mm3, plate.length * plate.width * plate.thickness, rel_tol=1e-7
     ):
         raise ValueError("Beam model requires a solid rectangular section")
-    if not export_stl(solid, folder / "preview.stl"):
-        raise RuntimeError("Preview export failed")
-    return {"extents_mm": dims, "volume_mm3": solid.volume}
+    return {"extents_mm": extents_mm, "volume_mm3": volume_mm3}

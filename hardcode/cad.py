@@ -40,7 +40,7 @@ class FreeCAD:
                 stderr=subprocess.STDOUT,
                 stdin=subprocess.DEVNULL,
                 check=True,
-                timeout=120,
+                timeout=300,
             )
         if not (folder / "plate.FCStd").is_file():
             raise RuntimeError("Missing native document. See freecad.log")

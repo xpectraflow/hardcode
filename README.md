@@ -13,6 +13,7 @@ uv run python -m hardcode run examples/shelf.json
 uv run python -m hardcode run examples/shelf.json --cad build123d
 uv run python -m hardcode inspect RUN_ID
 uv run python -m pytest -q
+TEST_FREECAD=1 uv run python -m pytest -q tests/test_freecad.py
 ```
 
 The default adapter needs FreeCADCmd on PATH or an absolute executable path in FREECAD_CMD. On macOS the controller also checks .tools/FreeCAD.app and /Applications/FreeCAD.app. The build123d option runs entirely from the locked Python dependencies. Replace RUN_ID with the returned id. Inspect runs/RUN_ID for state, events, StrictDoc requirements, and per-revision STEP, STL, analysis and BOM files. FreeCAD adds an editable FCStd document. To render the requirements, run `uvx strictdoc@0.33.1 export runs/RUN_ID/requirements.sdoc`.

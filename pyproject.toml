@@ -3,12 +3,13 @@ name = "hardcode-engineering"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "build123d>=0.10,<1",
-    "mcp>=1.12,<2",
+    # Use the OCP 7.8 bindings on Windows 3.12 hosts with Application Control.
+    "build123d==0.10.0; sys_platform == 'win32' and python_version == '3.12'",
+    "ocp-gordon==0.1.17; sys_platform == 'win32' and python_version == '3.12'",
+    "build123d>=0.10,<1; sys_platform != 'win32' or python_version != '3.12'",
     "scipy>=1.14,<2",
     "pydantic>=2.10,<3",
-    "filelock>=4.7.0",
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "mcp>=1.12,<2"]

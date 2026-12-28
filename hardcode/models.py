@@ -10,16 +10,6 @@ class Record(BaseModel):
     )
 
 
-class Spec(Record):
-    length_mm: PositiveInt
-    width_mm: PositiveInt
-    thicknesses_mm: Annotated[list[PositiveInt], Field(min_length=1, max_length=32)]
-    tip_load_n: PositiveFloat
-    max_deflection_mm: PositiveFloat
-    max_stress_mpa: PositiveFloat
-    max_price_usd: PositiveFloat
-
-
 class Plate(Record):
     length: PositiveInt
     width: PositiveInt
@@ -36,8 +26,8 @@ class Stock(Record):
 
 
 class CAD(Protocol):
-    def build(self, plate: Plate, folder: Path) -> None:
-        """Write plate.step to folder, in millimeters."""
+    def build(self, plate: Plate, folder: Path) -> dict:
+        """Write STEP and STL, then return inspected dimensions and volume."""
 
 
 class Inventory(Protocol):

@@ -5,8 +5,8 @@ import pytest
 from hardcode.providers import Odoo
 
 
-def test_loop(cli, tmp_path):
-    run = cli("run", "examples/shelf.json", "--cad", "build123d")["id"]
+def test_loop(cli, tmp_path, cad):
+    run = cli("run", "examples/shelf.json", "--cad", cad)["id"]
     state = cli("inspect", run)
     assert state["status"] == "awaiting_review"
     first, _, third, last = state["attempts"]
@@ -27,8 +27,8 @@ def test_loop(cli, tmp_path):
     assert cli("inspect", run)["status"] == "stale"
 
 
-def test_exhausted(cli, single):
-    run = cli("run", single(4), "--cad", "build123d")
+def test_exhausted(cli, single, cad):
+    run = cli("run", single(4), "--cad", cad)
     assert run["status"] == "exhausted"
     assert "Cannot review exhausted" in cli(
         "review", run["id"], "accepted", "Too thin", fails=True

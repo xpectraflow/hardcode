@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -7,12 +8,15 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-def test_external_agent(tmp_path):
+def test_external_agent(tmp_path, cad):
     async def exercise():
         params = StdioServerParameters(
             command=sys.executable,
             args=["-m", "hardcode", "mcp"],
-            env={"HARDCODE_RUNS": str(tmp_path)},
+            env={
+                "HARDCODE_RUNS": str(tmp_path),
+                "FREECAD_CMD": os.getenv("FREECAD_CMD", ""),
+            },
         )
         async with stdio_client(params) as streams, ClientSession(*streams) as client:
             await client.initialize()
@@ -26,7 +30,7 @@ def test_external_agent(tmp_path):
             result = await client.call_tool(
                 "design",
                 {
-                    "cad": "build123d",
+                    "cad": cad,
                     "spec": json.loads(Path("examples/shelf.json").read_text()),
                 },
             )

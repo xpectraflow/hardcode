@@ -12,8 +12,9 @@ uv sync --locked --python 3.12
 node src/main.ts tools
 node src/main.ts run examples/shelf.json --cad build123d
 node src/main.ts inspect RUN_ID
+npm test
 npm run check
-uv run ruff check
+uv run python -m ruff check
 uv run python -m pytest -q
 ```
 
@@ -27,12 +28,18 @@ After reviewing, use `node src/main.ts review RUN_ID accepted "reason"` or subst
 
 The default adapter needs FreeCADCmd on PATH or an absolute executable path in `FREECAD_CMD`. On macOS the controller also checks `.tools/FreeCAD.app` and `/Applications/FreeCAD.app`. Run `node src/main.ts run examples/shelf.json` to generate an editable FCStd document alongside the other artifacts.
 
+FreeCAD reopens STEP with its own Part module and exports the STL preview. build123d uses its own geometry bindings. Both paths verify one valid solid, dimensions and volume before dispatching analysis.
+
+The Windows Python 3.12 lock uses build123d 0.10.0 and ocp-gordon 0.1.17 with OpenCascade 7.8. This combination works on Arush, where Application Control blocked the newer native bindings.
+
+On Windows with Application Control, use a signed Python.org installation if the default virtual environment launcher is blocked. Before syncing in a new checkout, run `py -3.12 -m venv --without-pip .venv`. If the StrictDoc executable launcher is blocked, run `uvx --python 3.12 --from strictdoc@0.33.1 python -m strictdoc.cli.main export runs/RUN_ID/requirements.sdoc`.
+
 In Windows PowerShell, set `FREECAD_CMD` to the actual path of your installed executable and run the integration test.
 
 ```powershell
 $env:FREECAD_CMD = 'C:\path\to\FreeCADCmd.exe'
 $env:TEST_FREECAD = '1'
-uv run --locked python -m pytest -q tests/test_freecad.py
+uv run --locked python -m pytest -q
 ```
 
 On macOS or Linux, run `TEST_FREECAD=1 uv run --locked python -m pytest -q tests/test_freecad.py`.

@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -36,3 +37,18 @@ def single(tmp_path):
         return path
 
     return create
+
+
+@pytest.fixture(
+    params=[
+        "build123d",
+        pytest.param(
+            "freecad",
+            marks=pytest.mark.skipif(
+                os.getenv("TEST_FREECAD") != "1", reason="requires FreeCADCmd"
+            ),
+        ),
+    ]
+)
+def cad(request):
+    return request.param

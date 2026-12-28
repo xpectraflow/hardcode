@@ -1,4 +1,5 @@
 """Compatibility launcher for the TypeScript CLI and MCP server."""
+
 import subprocess
 import sys
 from pathlib import Path

@@ -2,7 +2,7 @@ import itertools
 
 from pydantic import Field
 
-from . import Nonnegative, Positive, Spec
+from . import Nonnegative, Positive, Spec, dec
 from .draw import drawing
 
 
@@ -20,9 +20,11 @@ class Input(Spec):
 
 
 def solve(s, o):
-    err = s.locator_error_mm + s.bushing_error_mm + s.diametral_play_mm / 2
+    err = (
+        dec(s.locator_error_mm) + dec(s.bushing_error_mm) + dec(s.diametral_play_mm) / 2
+    )
     xs = sorted(s.datum_offset_mm + x for x in s.hole_offsets_mm)
-    r = s.hole_diameter_mm / 2 + err
+    r = s.hole_diameter_mm / 2 + float(err)
     y = s.row_mm
     edge = (
         min(
@@ -52,9 +54,9 @@ def solve(s, o):
             [(x, y, s.hole_diameter_mm / 2) for x in xs],
         )
     return o.result(
-        "candidate" if ok and err <= s.allowed_radial_error_mm else "rework",
+        "candidate" if ok and err <= dec(s.allowed_radial_error_mm) else "rework",
         {
-            "worst_radial_mm": err,
+            "worst_radial_mm": float(err),
             "centers_x_mm": xs,
             "minimum_edge_mm": edge,
             "clear": ok,

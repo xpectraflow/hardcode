@@ -133,3 +133,12 @@ probe(
   "rework",
   (v) => assert.ok(v[1].max_actual_hz > 6.7),
 );
+
+const radial = {
+  locator_error_mm: 0.1,
+  bushing_error_mm: 0.2,
+  diametral_play_mm: 0,
+  allowed_radial_error_mm: 0.3,
+};
+probe("M1", radial, "candidate", (v) => assert.equal(v.worst_radial_mm, 0.3));
+probe("M1", { ...radial, diametral_play_mm: 0.000001 }, "rework");

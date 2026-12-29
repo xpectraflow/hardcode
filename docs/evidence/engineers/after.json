@@ -1,0 +1,373 @@
+{
+  "commit": "fd18f605d31696d2b299024522bc35911a9e0cc5",
+  "sourceChanges": "",
+  "runs": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\projects-lYzY1X",
+  "scores": {
+    "relevant": 20,
+    "unrelated": 0,
+    "guarded": 20,
+    "pass": 20
+  },
+  "results": [
+    {
+      "id": "A1",
+      "session": "7f33f408-4372-45ba-9acc-04c24eb327bd",
+      "fields": [
+        "attachment",
+        "serviceLoads",
+        "acceptance"
+      ],
+      "prompts": [
+        "Where does the mount attach? Give the hole pattern, clamp size or interfaces that must stay fixed.",
+        "What loads or vibration must it withstand, and what adjustment or clearance is needed?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "session": "89c0b8fd-fa53-4431-ba43-72b807615a0a",
+      "fields": [
+        "envelope",
+        "access",
+        "acceptance"
+      ],
+      "prompts": [
+        "What must fit inside and what are the maximum outside dimensions? Include units or a drawing.",
+        "Which connectors, tools or fingers need access? How much clearance do they need?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "session": "d90d58b9-d57d-4c2e-b0e9-d7a5d5c2bb97",
+      "fields": [
+        "measurementRange",
+        "calibration",
+        "acceptance"
+      ],
+      "prompts": [
+        "What are you measuring, over what range and at what resolution?",
+        "What reference will you use to calibrate the readings and check zero?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "session": "b4620a8c-2dad-43b8-9ec7-be921da5a0bd",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadBasis"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "Does the payload mass include the mount, enclosure and payload power supply? State which items are included."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "session": "9e5c3583-8789-4d63-9823-959db10e4af6",
+      "fields": [
+        "focus",
+        "measurementRange",
+        "calibration"
+      ],
+      "prompts": [
+        "Which part of the project do you want to work on first?",
+        "What are you measuring, over what range and at what resolution?",
+        "What reference will you use to calibrate the readings and check zero?"
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "M1",
+      "session": "060a834f-681b-44b4-afdf-e70731cda802",
+      "fields": [
+        "focus",
+        "datum",
+        "repeatability"
+      ],
+      "prompts": [
+        "Which part of the project do you want to work on first?",
+        "Which face, hole or reference point locates the part or person?",
+        "How much position error is acceptable after removing and refitting it? Give a tolerance."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "M2",
+      "session": "30e4e156-d7ce-4ee5-943b-f31c82e432da",
+      "fields": [
+        "motionRange",
+        "driveLoad",
+        "acceptance"
+      ],
+      "prompts": [
+        "What motion and travel are required? Specify angles, pivot locations or a sketch of the geometry.",
+        "What load, force or torque applies during motion? Include any limit on contact force.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "M3",
+      "session": "9c1ad17f-6208-45c6-b3ca-29181e98dff9",
+      "fields": [
+        "envelope",
+        "access",
+        "acceptance"
+      ],
+      "prompts": [
+        "What must fit inside and what are the maximum outside dimensions? Include units or a drawing.",
+        "Which connectors, tools or fingers need access? How much clearance do they need?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "M4",
+      "session": "85af4853-cf9d-4bcb-bbcb-3c5a5732c66c",
+      "fields": [
+        "supports",
+        "appliedLoads",
+        "acceptance"
+      ],
+      "prompts": [
+        "How is the part supported or clamped? Give the free span and cross-section limits.",
+        "What load acts on it, where and in which direction? Include force units.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "M5",
+      "session": "8b49bc8d-ad1d-4de8-adf5-6e4e41504426",
+      "fields": [
+        "focus",
+        "datum",
+        "repeatability"
+      ],
+      "prompts": [
+        "Which part of the project do you want to work on first?",
+        "Which face, hole or reference point locates the part or person?",
+        "How much position error is acceptable after removing and refitting it? Give a tolerance."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "V1",
+      "session": "1240a96c-3d48-4b1c-84e6-4a33e0c0fa32",
+      "fields": [
+        "envelope",
+        "access",
+        "acceptance"
+      ],
+      "prompts": [
+        "What must fit inside and what are the maximum outside dimensions? Include units or a drawing.",
+        "Which connectors, tools or fingers need access? How much clearance do they need?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "V2",
+      "session": "fd915468-27a2-4b3c-bb1d-5cf1778589c8",
+      "fields": [
+        "pinout",
+        "routing",
+        "acceptance"
+      ],
+      "prompts": [
+        "Which connectors and pin assignments are fixed? Include signal names and electrical limits.",
+        "What route and branch lengths should each cable follow? Include bend and service space.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "V3",
+      "session": "bbc73b42-56e2-4647-b838-9e4e8e2665b7",
+      "fields": [
+        "motionRange",
+        "driveLoad",
+        "acceptance"
+      ],
+      "prompts": [
+        "What motion and travel are required? Specify angles, pivot locations or a sketch of the geometry.",
+        "What load, force or torque applies during motion? Include any limit on contact force.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "V4",
+      "session": "c63cf2c9-e997-4c5f-aaf3-75ec8a04db28",
+      "fields": [
+        "thermalTarget",
+        "airflow",
+        "acceptance"
+      ],
+      "prompts": [
+        "What temperature or measurement error is acceptable, and under what heat or sunlight exposure?",
+        "How much airflow is available? Include still air or pressure limits if relevant.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "V5",
+      "session": "5d705596-6720-4f04-abe9-3ec37c4c2c6e",
+      "fields": [
+        "datum",
+        "repeatability",
+        "acceptance"
+      ],
+      "prompts": [
+        "Which face, hole or reference point locates the part or person?",
+        "How much position error is acceptable after removing and refitting it? Give a tolerance.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "S1",
+      "session": "fa59b135-83db-4612-9a71-370ce1a981b3",
+      "fields": [
+        "motionRange",
+        "driveLoad",
+        "acceptance"
+      ],
+      "prompts": [
+        "What motion and travel are required? Specify angles, pivot locations or a sketch of the geometry.",
+        "What load, force or torque applies during motion? Include any limit on contact force.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "session": "727db8cd-3de8-40da-8ec0-647b5ca3bd14",
+      "fields": [
+        "attachment",
+        "serviceLoads",
+        "acceptance"
+      ],
+      "prompts": [
+        "Where does the mount attach? Give the hole pattern, clamp size or interfaces that must stay fixed.",
+        "What loads or vibration must it withstand, and what adjustment or clearance is needed?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "session": "9abc4c19-5af8-49ae-9a2f-00a0c7cfa8dc",
+      "fields": [
+        "attachment",
+        "serviceLoads",
+        "acceptance"
+      ],
+      "prompts": [
+        "Where does the mount attach? Give the hole pattern, clamp size or interfaces that must stay fixed.",
+        "What loads or vibration must it withstand, and what adjustment or clearance is needed?",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "session": "e63c9b56-191b-411f-81d8-ca5f0a26a964",
+      "fields": [
+        "thermalTarget",
+        "airflow",
+        "acceptance"
+      ],
+      "prompts": [
+        "What temperature or measurement error is acceptable, and under what heat or sunlight exposure?",
+        "How much airflow is available? Include still air or pressure limits if relevant.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "S5",
+      "session": "d2b9fced-eb00-49d3-b6cf-f36feef080aa",
+      "fields": [
+        "motionRange",
+        "driveLoad",
+        "acceptance"
+      ],
+      "prompts": [
+        "What motion and travel are required? Specify angles, pivot locations or a sketch of the geometry.",
+        "What load, force or torque applies during motion? Include any limit on contact force.",
+        "How would you test the first prototype? Give one result that would count as a pass."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    }
+  ]
+}

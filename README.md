@@ -2,6 +2,10 @@
 
 Local mechanical engineering controllers with a CLI and an MCP server. [Architecture and expansion plan](ARCHITECTURE.md)
 
+## Start with an engineering project
+
+Run `node src/studio.ts` after setup. Open http://127.0.0.1:4173 to choose an editable example or describe your own project. [Twenty engineering projects](docs/engineer-projects.md) includes the evaluation prompt, references, expected deliverables and the limits of the tests. Reproduce the first interview checks with `node scripts/evaluate-projects.mjs`.
+
 ## Try the v0 study on Windows
 
 The supported demonstration is a synthetic imaging payload and separate mechanical benchmarks. It stops at engineering study. The [verification ledger](docs/ledger.md) and [task board](docs/v0-tasks.json) describe the current limits. Complete the dependency and FreeCAD setup below first.

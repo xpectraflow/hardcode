@@ -1,0 +1,197 @@
+TAP version 13
+# Subtest: raw brief opens a short interview and survives process restart
+ok 1 - raw brief opens a short interview and survives process restart
+  ---
+  duration_ms: 1415.5378
+  type: 'test'
+  ...
+# Subtest: corridor and stationary imaging ask different questions and reopen platform and stability
+ok 2 - corridor and stationary imaging ask different questions and reopen platform and stability
+  ---
+  duration_ms: 3377.6512
+  type: 'test'
+  ...
+# Subtest: cargo branch and derived trip-average speed use the explicit scenario
+ok 3 - cargo branch and derived trip-average speed use the explicit scenario
+  ---
+  duration_ms: 2454.9477
+  type: 'test'
+  ...
+# Subtest: shipping changes affect sourcing only and site elevation preserves offers
+ok 4 - shipping changes affect sourcing only and site elevation preserves offers
+  ---
+  duration_ms: 4190.7425
+  type: 'test'
+  ...
+# Subtest: unknown and disputed thresholds get distinct decisions and stale digests are refused
+ok 5 - unknown and disputed thresholds get distinct decisions and stale digests are refused
+  ---
+  duration_ms: 4823.5473
+  type: 'test'
+  ...
+# Subtest: no blockers permits confirmation for a prescribed platform outside imaging
+ok 6 - no blockers permits confirmation for a prescribed platform outside imaging
+  ---
+  duration_ms: 7434.8255
+  type: 'test'
+  ...
+# Subtest: untrusted brief, attachments and answers remain data in JSON and StrictDoc
+ok 7 - untrusted brief, attachments and answers remain data in JSON and StrictDoc
+  ---
+  duration_ms: 2335.9267
+  type: 'test'
+  ...
+# Subtest: concurrent edits using the same digest publish once and are importable
+ok 8 - concurrent edits using the same digest publish once and are importable
+  ---
+  duration_ms: 1138.6029
+  type: 'test'
+  ...
+# Subtest: spelled duration preserves its source
+ok 9 - spelled duration preserves its source
+  ---
+  duration_ms: 563.3304
+  type: 'test'
+  ...
+# Subtest: dwell cannot exceed available mission time
+ok 10 - dwell cannot exceed available mission time
+  ---
+  duration_ms: 3561.7604
+  type: 'test'
+  ...
+# Subtest: confirmation gates a fixture, rework is visible and evidence goes stale
+ok 11 - confirmation gates a fixture, rework is visible and evidence goes stale
+  ---
+  duration_ms: 37667.128
+  type: 'test'
+  ...
+# Subtest: all Studio examples are editable, reload and export with the right interview
+ok 12 - all Studio examples are editable, reload and export with the right interview
+  ---
+  duration_ms: 2412.7947
+  type: 'test'
+  ...
+# Subtest: new enclosure can be corrected, confirmed and amended without flight or design claims
+ok 13 - new enclosure can be corrected, confirmed and amended without flight or design claims
+  ---
+  duration_ms: 2447.0914
+  type: 'test'
+  ...
+# Subtest: unseen requests distinguish the part from the trip
+ok 14 - unseen requests distinguish the part from the trip
+  ---
+  duration_ms: 2570.0992
+  type: 'test'
+  ...
+# Subtest: the requested test bench takes priority over a reused locating fixture
+ok 15 - the requested test bench takes priority over a reused locating fixture
+  ---
+  duration_ms: 4545.5309
+  type: 'test'
+  ...
+# Subtest: unseen and original briefs ask before assigning a platform or operating geography
+ok 16 - unseen and original briefs ask before assigning a platform or operating geography
+  ---
+  duration_ms: 4524.0476
+  type: 'test'
+  ...
+# Subtest: contradictory cargo thresholds gate the mission until corrected and reviewed
+ok 17 - contradictory cargo thresholds gate the mission until corrected and reviewed
+  ---
+  duration_ms: 2597.9223
+  type: 'test'
+  ...
+# Subtest: intake resumes exactly once after the CLI exits before journal publication
+ok 18 - intake resumes exactly once after the CLI exits before journal publication
+  ---
+  duration_ms: 2176.8165
+  type: 'test'
+  ...
+# Subtest: payload and imaging edits reopen affected downstream decisions
+ok 19 - payload and imaging edits reopen affected downstream decisions
+  ---
+  duration_ms: 5575.8397
+  type: 'test'
+  ...
+# Subtest: delivery and operating altitude invalidate different work and unknown shipping stays unknown
+ok 20 - delivery and operating altitude invalidate different work and unknown shipping stays unknown
+  ---
+  duration_ms: 8608.9789
+  type: 'test'
+  ...
+# Subtest: prescribed unsupported platforms cannot start a synthetic study
+ok 21 - prescribed unsupported platforms cannot start a synthetic study
+  ---
+  duration_ms: 7780.8023
+  type: 'test'
+  ...
+# Subtest: a hard platform exclusion cannot silently qualify for the synthetic study
+ok 22 - a hard platform exclusion cannot silently qualify for the synthetic study
+  ---
+  duration_ms: 2136.4552
+  type: 'test'
+  ...
+# Subtest: a stale published study retains delivery impacts after the new digest is confirmed
+ok 23 - a stale published study retains delivery impacts after the new digest is confirmed
+  ---
+  duration_ms: 25838.1674
+  type: 'test'
+  ...
+# Subtest: serves the local workspace and refuses confirmation without a T04 adapter
+ok 24 - serves the local workspace and refuses confirmation without a T04 adapter
+  ---
+  duration_ms: 199.8241
+  type: 'test'
+  ...
+# Subtest: lists real-format revisions, timeline and exact evidence with reloadable endpoints
+ok 25 - lists real-format revisions, timeline and exact evidence with reloadable endpoints
+  ---
+  duration_ms: 414.0156
+  type: 'test'
+  ...
+# Subtest: flags changes and missing evidence, and keeps unaffected check history
+ok 26 - flags changes and missing evidence, and keeps unaffected check history
+  ---
+  duration_ms: 187.9622
+  type: 'test'
+  ...
+# Subtest: a running shelf report reloads when the producer publishes a revision
+ok 27 - a running shelf report reloads when the producer publishes a revision
+  ---
+  duration_ms: 207.0593
+  type: 'test'
+  ...
+# Subtest: keeps private paths, Windows junctions and cross-origin mutations out of the API
+ok 28 - keeps private paths, Windows junctions and cross-origin mutations out of the API
+  ---
+  duration_ms: 143.8291
+  type: 'test'
+  ...
+# Subtest: forwards the exact brief and digest and lets the adapter decide confirmations
+ok 29 - forwards the exact brief and digest and lets the adapter decide confirmations
+  ---
+  duration_ms: 49.3666
+  type: 'test'
+  ...
+# Subtest: parses binary STL even when the header begins with solid
+ok 30 - parses binary STL even when the header begins with solid
+  ---
+  duration_ms: 1.8417
+  type: 'test'
+  ...
+# Subtest: reads review artifacts and a failed check from HARDCODE_RUNS
+ok 31 - reads review artifacts and a failed check from HARDCODE_RUNS
+  ---
+  duration_ms: 1108.7725
+  type: 'test'
+  ...
+# Run d41a278d37fd4b41a356d13edd5f78d1, revision 1: SHELF-DEFLECTION, rev-1/analysis.json, rev-1/preview.stl
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59439.5227

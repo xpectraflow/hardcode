@@ -1,0 +1,260 @@
+{
+  "id": "f5ab5d9e9bcf4253b571c1dc3b770983",
+  "status": "exhausted",
+  "cad": "freecad",
+  "solver": "beam",
+  "inventory": "Catalog",
+  "attempts": [
+    {
+      "revision": 1,
+      "sku": "AL-300x100x4",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": false,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "0760ed5c75dee3beb1b5b5aa4b89f51792f3951fe40370a30863695b366d202c",
+      "analysis": {
+        "deflection_mm": 36.68478260869566,
+        "stress_mpa": 168.75,
+        "step_sha256": "0760ed5c75dee3beb1b5b5aa4b89f51792f3951fe40370a30863695b366d202c"
+      },
+      "bom": {
+        "sku": "AL-300x100x4",
+        "quantity": 1,
+        "stock": {
+          "available": 2,
+          "price_usd": 9
+        },
+        "step_sha256": "0760ed5c75dee3beb1b5b5aa4b89f51792f3951fe40370a30863695b366d202c"
+      }
+    },
+    {
+      "revision": 2,
+      "sku": "AL-300x100x6",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "2df6a46d7bc8d5125231b189105dcff10c0c3991810e7a7af9ad9a7517fca77f",
+      "analysis": {
+        "deflection_mm": 10.86956521739131,
+        "stress_mpa": 75,
+        "step_sha256": "2df6a46d7bc8d5125231b189105dcff10c0c3991810e7a7af9ad9a7517fca77f"
+      },
+      "bom": {
+        "sku": "AL-300x100x6",
+        "quantity": 1,
+        "stock": {
+          "available": 2,
+          "price_usd": 12
+        },
+        "step_sha256": "2df6a46d7bc8d5125231b189105dcff10c0c3991810e7a7af9ad9a7517fca77f"
+      }
+    },
+    {
+      "revision": 3,
+      "sku": "AL-300x100x8",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": false
+      },
+      "step_sha256": "60f4d336e38022f05bfd433184c62f6d0cf2610485936165428b6db072afb39c",
+      "analysis": {
+        "deflection_mm": 4.585597826086958,
+        "stress_mpa": 42.1875,
+        "step_sha256": "60f4d336e38022f05bfd433184c62f6d0cf2610485936165428b6db072afb39c"
+      },
+      "bom": {
+        "sku": "AL-300x100x8",
+        "quantity": 1,
+        "stock": {
+          "available": 0,
+          "price_usd": 17
+        },
+        "step_sha256": "60f4d336e38022f05bfd433184c62f6d0cf2610485936165428b6db072afb39c"
+      }
+    },
+    {
+      "revision": 4,
+      "sku": "AL-300x100x10",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "47021aac313b1a5af6db4b187e2785b39480d7841362af13202f917afcddd71f",
+      "analysis": {
+        "deflection_mm": 2.347826086956523,
+        "stress_mpa": 26.999999999999996,
+        "step_sha256": "47021aac313b1a5af6db4b187e2785b39480d7841362af13202f917afcddd71f"
+      },
+      "bom": {
+        "sku": "AL-300x100x10",
+        "quantity": 1,
+        "stock": {
+          "available": 1,
+          "price_usd": 21
+        },
+        "step_sha256": "47021aac313b1a5af6db4b187e2785b39480d7841362af13202f917afcddd71f"
+      }
+    }
+  ],
+  "changed": [],
+  "events": [
+    {
+      "time": "2026-12-29T06:58:45.809Z",
+      "from": "systems",
+      "to": "cad",
+      "action": "design",
+      "revision": 1,
+      "feedback": [],
+      "sku": "AL-300x100x4"
+    },
+    {
+      "time": "2026-12-29T06:58:47.159Z",
+      "from": "cad",
+      "to": [
+        "analysis",
+        "procurement"
+      ],
+      "action": "evaluate",
+      "revision": 1,
+      "step_sha256": "0760ed5c75dee3beb1b5b5aa4b89f51792f3951fe40370a30863695b366d202c"
+    },
+    {
+      "time": "2026-12-29T06:58:47.973Z",
+      "from": "verification",
+      "to": "systems",
+      "action": "rework",
+      "revision": 1,
+      "sku": "AL-300x100x4",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": false,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "0760ed5c75dee3beb1b5b5aa4b89f51792f3951fe40370a30863695b366d202c"
+    },
+    {
+      "time": "2026-12-29T06:58:47.976Z",
+      "from": "systems",
+      "to": "cad",
+      "action": "design",
+      "revision": 2,
+      "feedback": [
+        "SHELF-DEFLECTION",
+        "SHELF-STRESS"
+      ],
+      "sku": "AL-300x100x6"
+    },
+    {
+      "time": "2026-12-29T06:58:49.608Z",
+      "from": "cad",
+      "to": [
+        "analysis",
+        "procurement"
+      ],
+      "action": "evaluate",
+      "revision": 2,
+      "step_sha256": "2df6a46d7bc8d5125231b189105dcff10c0c3991810e7a7af9ad9a7517fca77f"
+    },
+    {
+      "time": "2026-12-29T06:58:50.585Z",
+      "from": "verification",
+      "to": "systems",
+      "action": "rework",
+      "revision": 2,
+      "sku": "AL-300x100x6",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "2df6a46d7bc8d5125231b189105dcff10c0c3991810e7a7af9ad9a7517fca77f"
+    },
+    {
+      "time": "2026-12-29T06:58:50.588Z",
+      "from": "systems",
+      "to": "cad",
+      "action": "design",
+      "revision": 3,
+      "feedback": [
+        "SHELF-DEFLECTION"
+      ],
+      "sku": "AL-300x100x8"
+    },
+    {
+      "time": "2026-12-29T06:58:52.115Z",
+      "from": "cad",
+      "to": [
+        "analysis",
+        "procurement"
+      ],
+      "action": "evaluate",
+      "revision": 3,
+      "step_sha256": "60f4d336e38022f05bfd433184c62f6d0cf2610485936165428b6db072afb39c"
+    },
+    {
+      "time": "2026-12-29T06:58:52.869Z",
+      "from": "verification",
+      "to": "systems",
+      "action": "rework",
+      "revision": 3,
+      "sku": "AL-300x100x8",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": false
+      },
+      "step_sha256": "60f4d336e38022f05bfd433184c62f6d0cf2610485936165428b6db072afb39c"
+    },
+    {
+      "time": "2026-12-29T06:58:52.871Z",
+      "from": "systems",
+      "to": "cad",
+      "action": "design",
+      "revision": 4,
+      "feedback": [
+        "SHELF-DEFLECTION",
+        "SHELF-STOCK"
+      ],
+      "sku": "AL-300x100x10"
+    },
+    {
+      "time": "2026-12-29T06:58:54.151Z",
+      "from": "cad",
+      "to": [
+        "analysis",
+        "procurement"
+      ],
+      "action": "evaluate",
+      "revision": 4,
+      "step_sha256": "47021aac313b1a5af6db4b187e2785b39480d7841362af13202f917afcddd71f"
+    },
+    {
+      "time": "2026-12-29T06:58:54.894Z",
+      "from": "verification",
+      "to": "systems",
+      "action": "rework",
+      "revision": 4,
+      "sku": "AL-300x100x10",
+      "checks": {
+        "SHELF-DEFLECTION": false,
+        "SHELF-STRESS": true,
+        "SHELF-PRICE": true,
+        "SHELF-STOCK": true
+      },
+      "step_sha256": "47021aac313b1a5af6db4b187e2785b39480d7841362af13202f917afcddd71f"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "goal": "Confirmed mission to independently checked prototype review package",
+  "budgetHours": 48,
+  "initialReady": [
+    "T01",
+    "T02"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "targetHours": "0-3",
+      "owner": "integration",
+      "dependsOn": [],
+      "deliverable": "Freeze the shelf baseline, Windows paths and test commands. Record tool versions and cold start times.",
+      "acceptance": "Reopen existing shelf evidence. Run native and build123d smoke tests. No writes to old runs."
+    },
+    {
+      "id": "T02",
+      "targetHours": "0-4",
+      "owner": "contracts",
+      "dependsOn": [],
+      "deliverable": "Define versioned Project, Requirement, Scenario, Part, Interface, Candidate, Job, Evidence, Finding and Release schemas. Generate Python fixtures.",
+      "acceptance": "Round-trip units and tolerances across TS and Python. Reject dimension mismatch, unknown unit, duplicate ID and missing provenance."
+    },
+    {
+      "id": "T03",
+      "targetHours": "4-9",
+      "owner": "runtime",
+      "dependsOn": [
+        "T01",
+        "T02"
+      ],
+      "deliverable": "Persist dependency graph, leases, cancellation, attempts, events, invalidation and content hashes in SQLite. Keep binaries in immutable run folders.",
+      "acceptance": "Kill a worker during publish, restart and replay duplicate completion. Exactly one result becomes current. Reject late output."
+    },
+    {
+      "id": "T04",
+      "targetHours": "4-9",
+      "owner": "systems",
+      "dependsOn": [
+        "T02"
+      ],
+      "deliverable": "Build adaptive intake, answer history, confirmation, amendment and StrictDoc export. Separate site, altitude datum and delivery geography.",
+      "acceptance": "Initial brief cannot select a platform. Hover imaging and corridor mapping prompt different questions. Changing delivery city reopens sourcing only unless dependencies change."
+    },
+    {
+      "id": "T05",
+      "targetHours": "4-12",
+      "owner": "sourcing",
+      "dependsOn": [
+        "T02"
+      ],
+      "deliverable": "Implement a read-only source importer and normalized part records. Record manufacturer evidence and interface data separately from offers.",
+      "acceptance": "Verify two competing part choices from primary sources. Reject incompatible, expired, unavailable and invented part IDs. Fixtures visibly labelled."
+    },
+    {
+      "id": "T06",
+      "targetHours": "4-12",
+      "owner": "verification",
+      "dependsOn": [
+        "T02"
+      ],
+      "deliverable": "Build independent reference calculations, mutation cases and an evidence checker before accepting candidate outputs.",
+      "acceptance": "Catch kg versus g, double counted energy, missing mass, stale STEP and passing summaries paired with failing raw data."
+    },
+    {
+      "id": "T07",
+      "targetHours": "9-15",
+      "owner": "agents",
+      "dependsOn": [
+        "T03",
+        "T04"
+      ],
+      "deliverable": "Connect one authenticated model runtime and role-specific tools. Persist typed proposals and tool receipts. Route findings to responsible roles.",
+      "acceptance": "Live model proposes a plan, calls a worker, receives a failure and revises. Recorded replay runs offline. Scripted replay cannot count as live."
+    },
+    {
+      "id": "T08",
+      "targetHours": "12-17",
+      "owner": "architecture",
+      "dependsOn": [
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "deliverable": "Compare platform families only after confirmation. Implement one supported family and solve its coupled mass, energy, mission and interface budgets.",
+      "acceptance": "Evaluate at least three distinct candidates. Recompute after substitution. Reject nonconvergence and show limiting constraint for an impossible case."
+    },
+    {
+      "id": "T09",
+      "targetHours": "6-19",
+      "owner": "mechanical",
+      "dependsOn": [
+        "T01",
+        "T02"
+      ],
+      "deliverable": "Build parametric assembly templates, bought-part envelopes, mounting interfaces, part exports and drawing generation.",
+      "acceptance": "Native reopen and STEP round trip agree on part counts and geometry. Detect interference, a displaced mount and an orphan BOM row."
+    },
+    {
+      "id": "T10",
+      "targetHours": "12-21",
+      "owner": "simulation",
+      "dependsOn": [
+        "T04",
+        "T06"
+      ],
+      "deliverable": "Implement mission integration and one independent structural solver workflow for a critical manufactured part. Persist raw cases.",
+      "acceptance": "Compare against known solutions, refine time step and mesh, verify load balance. Invalid boundary conditions or missing solver block the claim."
+    },
+    {
+      "id": "T11",
+      "targetHours": "19-22",
+      "owner": "manufacturing",
+      "dependsOn": [
+        "T05",
+        "T09"
+      ],
+      "deliverable": "Map make or buy decisions, tolerances and process constraints to vendor capabilities. Generate unsent RFQs.",
+      "acceptance": "Each custom part links to drawing, material, process and candidate or explicit gap. An incompatible machine envelope rejects the vendor."
+    },
+    {
+      "id": "T12",
+      "targetHours": "9-22",
+      "owner": "product",
+      "dependsOn": [
+        "T02",
+        "T03"
+      ],
+      "deliverable": "Deliver a conversational brief and confirmation card first, then timeline, revision comparison, model preview and evidence review.",
+      "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats."
+    },
+    {
+      "id": "T13",
+      "targetHours": "21-30",
+      "owner": "integration",
+      "dependsOn": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "deliverable": "Connect the real providers and close the design, simulation and sourcing feedback loop.",
+      "acceptance": "Force two failures from different disciplines. The agent changes relevant variables, reruns affected checks and retains rejected attempts."
+    },
+    {
+      "id": "T14",
+      "targetHours": "30-34",
+      "owner": "release",
+      "dependsOn": [
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "deliverable": "Build immutable review ZIP, trace matrix, rebuild commands, checksums, limitations and supplier packet.",
+      "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim."
+    },
+    {
+      "id": "T15",
+      "targetHours": "34-42",
+      "owner": "verification",
+      "dependsOn": [
+        "T14"
+      ],
+      "deliverable": "Replay from clean state, run adversarial and unseen briefs, compare independent results and test recovery.",
+      "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently."
+    },
+    {
+      "id": "T16",
+      "targetHours": "42-48",
+      "owner": "integration",
+      "dependsOn": [
+        "T15"
+      ],
+      "deliverable": "Repair regressions and rerun failed gates plus baseline. Publish source commits and local evidence index.",
+      "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label."
+    }
+  ]
+}

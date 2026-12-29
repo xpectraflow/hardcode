@@ -28,3 +28,14 @@ Aerospace and mechanical handoffs. Reviewer reproductions under .tools/auditA an
 | V5 | Shorter driver needs more stop travel | Local CLI pass |
 
 Automotive handoff after d3f3e1b. Each .tools/ID-study.log exited 0. Next run reviewer counterexamples on the automotive commit.
+
+
+| Task | Acceptance on amendment | Verification |
+|---|---|---|
+| S1 | Cloudy bins erase predicted net gain | CLI pass |
+| S2 | Width adjustment changes plate volume and preserves travel | First fixture violated edge limit, corrected pitches to 52 and 60 mm. CLI pass |
+| S3 | Too thick desk blocks fit trial | CLI pass |
+| S4 | Still air triggers test plan and keeps bias unverified | CLI pass |
+| S5 | Doubling exposure exhausts angular error budget | CLI pass |
+
+Student handoff after 7f4552d. Each .tools/ID-study.log exited 0. Next review model limits and add Studio access.

@@ -1,0 +1,17 @@
+{
+  "project": "S4",
+  "basis": "fixture",
+  "inputs": {
+    "outer_diameter_mm": 120,
+    "sensor_diameter_mm": 18,
+    "sensor_length_mm": 45,
+    "bore_mm": 32,
+    "bolt_circle_mm": 88,
+    "hole_mm": 4,
+    "thickness_mm": 2,
+    "gap_mm": 10,
+    "rings": 5,
+    "wind_m_s": 1,
+    "max_bias_C": 0.5
+  }
+}

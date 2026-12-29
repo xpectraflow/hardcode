@@ -1,0 +1,33 @@
+{
+  "project": "S1",
+  "basis": "fixture",
+  "inputs": {
+    "travel_each_way_deg": 55,
+    "rated_output_Nm": 1.2,
+    "required_output_Nm": 1,
+    "drive_Wh_per_deg": 0.03,
+    "idle_W": 0.1,
+    "bin_hours": 2,
+    "sun_angles_deg": [
+      -60,
+      -30,
+      0,
+      30,
+      60
+    ],
+    "normal_beam_W": [
+      20,
+      40,
+      50,
+      40,
+      20
+    ],
+    "diffuse_W": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  }
+}

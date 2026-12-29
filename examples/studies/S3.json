@@ -1,0 +1,15 @@
+{
+  "project": "S3",
+  "basis": "fixture",
+  "inputs": {
+    "desk_mm": 32,
+    "jaw_min_mm": 12,
+    "jaw_max_mm": 50,
+    "pad_mm": 3,
+    "switch_diameter_mm": 90,
+    "reach_mm": 160,
+    "lock_torque_Nm": 0.25,
+    "lever_mm": 50,
+    "available_force_N": 8
+  }
+}

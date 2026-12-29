@@ -1,0 +1,21 @@
+{
+  "project": "S5",
+  "basis": "fixture",
+  "inputs": {
+    "ratios": [
+      60,
+      180
+    ],
+    "steps_per_rev": 200,
+    "microsteps": 16,
+    "efficiency": 0.6,
+    "motor_Nm": 0.01,
+    "load_kg": 2,
+    "imbalance_mm": 25,
+    "exposure_s": 60,
+    "clock_ppm": 1000,
+    "mechanism_error_arcsec": 1,
+    "allowed_trail_arcsec": 4.5,
+    "max_pulse_hz": 100
+  }
+}

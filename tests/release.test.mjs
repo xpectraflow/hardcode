@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
@@ -129,6 +130,21 @@ test("stale run state and inconsistent events block publication", (t) => {
   writeFileSync(eventsPath, events.join("\n") + "\n");
   assert.match(invoke(["-m", "hardcode.release", shelf, zip], 1).stderr, /shelf events/);
   assert.equal(existsSync(zip), false);
+});
+
+test("same verdict and refreshed hash cannot hide a wrong beam result", (t) => {
+  const { shelf, zip } = workspace(t);
+  const path = join(shelf, "state.json");
+  const state = readJSON(path);
+  const name = "rev-1/analysis.json";
+  const file = join(shelf,name);
+  const analysis = readJSON(file);
+  analysis.deflection_mm *= 1.1;
+  writeFileSync(file, JSON.stringify(analysis));
+  state.hashes[name] = createHash("sha256").update(readFileSync(file)).digest("hex");
+  writeFileSync(path,JSON.stringify(state));
+  assert.match(invoke(["-m", "hardcode.release", shelf, zip], 1).stderr, /Beam deflection_mm/);
+  assert.equal(existsSync(zip),false);
 });
 
 const mutate = String.raw`

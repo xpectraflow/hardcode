@@ -96,7 +96,7 @@
       "acceptance": "Evaluate at least three distinct candidates. Recompute after substitution. Reject nonconvergence and show limiting constraint for an impossible case.",
       "scope": "src/trade.ts, hardcode/trade.py, tests/trade.*, examples/trade/*",
       "verify": "node --test tests/trade.test.mjs",
-      "state": "fixture only, pending integration and calibration"
+      "state": "Passed synthetic three-candidate study, measured calibration blocked"
     },
     {
       "id": "T09",
@@ -146,7 +146,7 @@
       ],
       "deliverable": "Deliver a conversational brief and confirmation card first, then timeline, revision comparison, model preview and evidence review.",
       "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats.",
-      "scope": "src/studio.ts, hardcode/studio.py, tests/studio.*, examples/studio/*",
+      "scope": "src/studio.ts, studio/*, tests/studio.test.mjs",
       "verify": "node --test tests/studio.test.mjs",
       "state": "List and detail now agree on accepted and stale, eight tests passed"
     },
@@ -175,7 +175,7 @@
       ],
       "deliverable": "Build immutable review ZIP, trace matrix, rebuild commands, checksums, limitations and supplier packet.",
       "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim.",
-      "scope": "src/release.ts, hardcode/release.py, tests/release.*, examples/release/*",
+      "scope": "hardcode/release.py, hardcode/verify_release.py, tests/release.test.mjs",
       "verify": "node --test tests/release.test.mjs",
       "state": "Cross-checks BOM, packets, trial evidence, drawing hashes and energy. Mutation suite passed"
     },
@@ -187,9 +187,9 @@
       ],
       "deliverable": "Replay from clean state, run adversarial and unseen briefs, compare independent results and test recovery.",
       "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently.",
-      "scope": "src/redteam.ts, hardcode/redteam.py, tests/redteam.*, examples/redteam/*",
+      "scope": "tests/redteam.test.mjs, docs/evidence/T15",
       "verify": "node --test tests/redteam.test.mjs",
-      "state": "Eight CLI regressions passed including two repaired gate failures. Clean trials pending"
+      "state": "Revision and geography regressions passed. Independent review and live trials underway"
     },
     {
       "id": "T16",
@@ -199,9 +199,9 @@
       ],
       "deliverable": "Repair regressions and rerun failed gates plus baseline. Publish source commits and local evidence index.",
       "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label.",
-      "scope": "src/reproduce.ts, hardcode/reproduce.py, tests/reproduce.*, examples/reproduce/*",
-      "verify": "node --test tests/reproduce.test.mjs",
-      "state": "Clean checkout dependencies installed on D drive"
+      "scope": "scripts/reproduce.mjs, docs/evidence/T16, docs/ledger.md, README.md",
+      "verify": "node scripts/reproduce.mjs",
+      "state": "4926017 clean preflight passed. Integrated clean run underway"
     }
   ],
   "integrationOwner": "Astra"

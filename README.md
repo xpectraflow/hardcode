@@ -2,6 +2,44 @@
 
 Local mechanical engineering controllers with a CLI and an MCP server. [Architecture and expansion plan](ARCHITECTURE.md)
 
+## Try the v0 study on Windows
+
+The supported demonstration is a synthetic imaging payload and separate mechanical benchmarks. It stops at engineering study. The [verification ledger](docs/ledger.md) and [task board](docs/v0-tasks.json) describe the current limits. Complete the dependency and FreeCAD setup below first.
+
+Run `node src/studio.ts` and open http://127.0.0.1:4173 to start a brief, inspect questions and confirm a revision. Studio also reviews shelf runs, including earlier failures, STL previews and exact evidence. Engineering studies are launched from the CLI. Keep `HARDCODE_RUNS` consistent across processes. The default is the local `runs` directory.
+
+For a first interview in PowerShell, try
+
+```powershell
+$brief = node src/intake.ts new "20 kg payload, two hours endurance, 50 km range" | ConvertFrom-Json
+node src/mission.ts assess $brief.id
+node src/intake.ts show $brief.id
+```
+
+Use `node src/intake.ts answer ID FIELD "VALUE" --expected DIGEST` to answer each question. Review the updated cards before using `node src/intake.ts confirm ID DIGEST`. This brief leaves the vehicle, purpose, payload definition, route basis and site open. An interview can be completed even when the current engineering adapters cannot evaluate that mission.
+
+To exercise the supported test case separately, inspect the fixture and its assumptions first.
+
+```powershell
+$demo = node src/mission.ts fixture | ConvertFrom-Json
+node src/intake.ts show $demo.id
+```
+
+If those synthetic assumptions are appropriate for the test, run
+
+```powershell
+node src/intake.ts confirm $demo.id $demo.digest
+$study = node src/mission.ts run $demo.id $demo.digest replay | ConvertFrom-Json
+node src/mission.ts inspect $study.folder
+.venv\Scripts\python.exe -S hardcode/verify_release.py $study.zip --extract "$($study.folder)\unpacked"
+```
+
+The replay uses recorded proposals and executes real local workers. Replace `replay` with `live` to use an authenticated Codex CLI for the shelf planner. Stock, component offers and mission power curves stay synthetic in both modes. No purchasing or RFQ submission occurs. Read `study/summary.json` for unresolved items, `study/trials` for rejected proposals and `trace-matrix.json` for the final shelf criteria. The mount CAD, beam coupon and shelf are separate experiments.
+
+A changed confirmation makes the old study stale. After editing only delivery city, PIN or assembly city and confirming the new digest, use `node src/mission.ts refresh OLD_FOLDER NEW_DIGEST`. The resulting study retains the earlier model history and reuses unchanged geometry and simulation evidence. The fixture supports Bengaluru 560001 and Delhi 110001. Inspect returns exit 2 for stale evidence. A failed study keeps its partial folder. Start a fresh run after correcting the issue. Full study resumption is still open.
+
+Run `node scripts/reproduce.mjs checks` for both CAD baselines, type checking, lint, Node tests and pytest with FreeCAD enabled. Run `node scripts/reproduce.mjs replay` for one offline trial or `node scripts/reproduce.mjs live` for three live planner trials. Each command prints a new evidence directory under `.tools`. The runner records exits, verifies each ZIP with Python's standard library, regenerates the final shelf from the exported specification and catalog, and compares the result with an independent calculation.
+
 ## Run the shelf example
 
 Use Node.js 22.18+ (native TypeScript), npm, uv and Python 3.12. Run these commands from the repository root. The coordinator launches the Python interpreter in the project's .venv directly.

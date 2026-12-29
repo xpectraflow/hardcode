@@ -349,6 +349,20 @@ def shelf_trace(archive, hashes):
             bom["sku"] == sku and bom["quantity"] == 1,
             f"BOM disagrees with plate: {folder}",
         )
+        # Closed-form cantilever check independent of the numerical worker.
+        length, width, thickness = dims
+        load = spec["tip_load_n"]
+        expected_deflection = 4 * load * length**3 / (69000 * width * thickness**3)
+        expected_stress = 6 * load * length / (width * thickness**2)
+        for field, calculated in (
+            ("deflection_mm", expected_deflection),
+            ("stress_mpa", expected_stress),
+        ):
+            require(
+                number(analysis[field])
+                and math.isclose(analysis[field], calculated, rel_tol=1e-7),
+                f"Beam {field} disagrees with load and geometry: {folder}",
+            )
         stock = bom["stock"]
         if stock is not None:
             stock_snapshot[sku] = {
@@ -618,6 +632,61 @@ def verify_study(archive, hashes, shelf):
             math.isclose(energy, value, rel_tol=0, abs_tol=1e-8),
             "Mission energy disagrees",
         )
+    raw = read("simulation/mission-raw")
+    solver = read("simulation/solver-input")
+    inputs = read("simulation-input")
+    dt = inputs.pop("timeStepSeconds")
+    require(
+        all(solver[k] == v for k, v in inputs.items())
+        and solver["timeStepSeconds"]
+        == [dt, dt / 2, dt / 4]
+        == [row["maxStepSeconds"] for row in raw["timeSteps"]]
+        and solver["fixedDofs"] == [0, 1],
+        "Solver boundary or input mismatch",
+    )
+    meshes = read("simulation/structural-raw")["meshes"]
+    require(
+        [m["elements"] for m in meshes] == solver["meshElements"]
+        and len(meshes) >= 2
+        and meshes[-1]["displacement"][-2]
+        == meshes[-1]["tipDeflectionM"]
+        == simulation["tipDeflectionM"]
+        and meshes[-1]["rootStressPa"] == simulation["rootStressPa"],
+        "Coupon raw output disagrees",
+    )
+    require(len(raw["timeSteps"]) >= 2, "Missing mission refinement")
+    for step in raw["timeSteps"]:
+        require(
+            math.isclose(step["energyWh"], energy, rel_tol=0, abs_tol=1e-8),
+            "Refined energy disagrees",
+        )
+        for phase, measurement in zip(case["phases"], step["phases"], strict=True):
+            edges = measurement["edgesSecondsFromPhaseStart"]
+            require(
+                phase["id"] == measurement["id"]
+                and edges[0] == 0
+                and edges[-1] == phase["seconds"]
+                and math.isclose(
+                    measurement["energyWh"],
+                    math.fsum(measurement["intervalEnergyWh"]),
+                    rel_tol=0,
+                    abs_tol=1e-8,
+                ),
+                "Phase total disagrees",
+            )
+            for start, end, amount in zip(
+                edges[:-1], edges[1:], measurement["intervalEnergyWh"], strict=True
+            ):
+                require(
+                    0 < end - start <= step["maxStepSeconds"] + 1e-8
+                    and math.isclose(
+                        amount,
+                        (end - start) * phase["watts"] / 3600,
+                        rel_tol=0,
+                        abs_tol=1e-8,
+                    ),
+                    "Interval energy disagrees",
+                )
     scenario = read("budget-input")["scenario"]
     for key, field in (
         ("payload_kg", "payloadMass"),
@@ -687,7 +756,32 @@ def verify_study(archive, hashes, shelf):
         "Plate history disagrees",
     )
     provider = {"live": "codex", "replay": "recording"}[pilot["mode"]]
+    spec = read("planning/spec")
+    available = list(spec["thicknesses_mm"])
+    require(
+        [r["proposal"] for r in pilot["receipts"]]
+        == read("planning/proposals")["proposals"],
+        "Planner history disagrees",
+    )
     for i, receipt in enumerate(pilot["receipts"], 1):
+        request = read(f"planning/{i}-request")
+        require(
+            request["mode"] == pilot["mode"]
+            and request["input"]
+            == {
+                "spec": spec,
+                "remaining": available,
+                "receipts": pilot["receipts"][: i - 1],
+            }
+            and read(f"planning/{i}") == receipt["proposal"],
+            "Planner inputs or response disagree",
+        )
+        thickness = receipt["proposal"]["thickness_mm"]
+        available.remove(thickness)
+        require(
+            read(f"trials/{i}/spec") == {**spec, "thicknesses_mm": [thickness]},
+            "Trial specification changed",
+        )
         prefix = f"study/trials/{i}/"
         trial_files = {
             "shelf/" + k[len(prefix) :]: v

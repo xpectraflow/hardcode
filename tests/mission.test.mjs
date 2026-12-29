@@ -61,6 +61,13 @@ test("confirmation gates a fixture, rework is visible and evidence goes stale", 
   writeFileSync(summaryPath, JSON.stringify({ ...summary, energyWh: 0 }));
   assert.match(pack(1), /energy disagrees/);
   writeFileSync(summaryPath, original);
+  const request = join(study, "planning/2-request.json");
+  const beforeRequest = readFileSync(request);
+  const wrong = JSON.parse(beforeRequest);
+  wrong.input.receipts = [];
+  writeFileSync(request, JSON.stringify(wrong));
+  assert.match(pack(1), /Planner inputs/);
+  writeFileSync(request, beforeRequest);
   pack(0);
   const receipts = JSON.parse(
     readFileSync(join(folder, "study", "plate-receipt.json")),

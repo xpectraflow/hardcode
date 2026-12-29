@@ -933,6 +933,35 @@ function projectView(id: string, entries: Entry[]) {
     attachments.push(...amendment.attachments);
   }
   const active = activeFields(cards);
+  const dwell = cards.stationaryDwell.value;
+  const total = cards.duration.value;
+  if (
+    active.includes("stationaryDwell") &&
+    typeof dwell === "string" &&
+    cards.concurrency.value === "same-trip" &&
+    total &&
+    typeof total !== "string" &&
+    total.max !== undefined
+  ) {
+    const intervals = thresholds("duration", dwell, true);
+    const route = cards.routeDistance.value;
+    const needsTransit =
+      route && typeof route !== "string" && (route.min ?? 0) > 0;
+    if (
+      intervals.some(
+        ({ value: { min } }) =>
+          min !== undefined &&
+          (min > total.max! || (needsTransit && min === total.max)),
+      )
+    ) {
+      cards.stationaryDwell = {
+        ...cards.stationaryDwell,
+        status: "disputed",
+        uncertainty:
+          "Stationary dwell exceeds the time available for this trip including travel. Revise dwell or mission duration.",
+      };
+    }
+  }
   const unresolved = active.filter(
     (key) =>
       cards[key].status !== "user-confirmed" && cards[key].status !== "derived",

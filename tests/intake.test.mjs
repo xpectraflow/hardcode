@@ -339,3 +339,22 @@ test("spelled duration preserves its source", (t) => {
   assert.equal(card(view, "duration").value.min, 2);
   assert.equal(card(view, "duration").source.text, "two hours");
 });
+test("dwell cannot exceed available mission time", (t) => {
+  const { ok, run } = fixture(t);
+  let view = ok("new", "20 kg payload, two hours endurance, 50 km range");
+  for (const [field, value] of Object.entries({
+    payloadKind: "imaging",
+    imagingMode: "stationary",
+    concurrency: "same-trip",
+    duration: "2 hours",
+    stationaryDwell: "3 hours over one point, maximum drift 1 m",
+  }))
+    view = ok("answer", view.id, field, value);
+  assert.equal(run("confirm", view.id, view.digest).status, 5);
+  view = ok("answer", view.id, "stationaryDwell", "30 minutes");
+  assert.equal(view.conflicts.length, 0);
+  assert.equal(
+    ok("confirm", view.id, view.digest).confirmation.mode,
+    "conditional",
+  );
+});

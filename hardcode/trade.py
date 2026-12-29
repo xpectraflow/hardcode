@@ -43,7 +43,12 @@ def evaluate(scenario, variant):
     if scenario.get("over_budget", travel > seconds):
         raise ValueError("transit exceeds duration")
     travel = min(travel, seconds)
-    battery = 0
+    # Start at the lowest loaded mass covered by both the pack and the curve.
+    battery = max(0, curve[0][0] - mass)
+    pack_limit = positive(variant["max_pack_kg"])
+    upper = min(pack_limit, curve[-1][0] - mass)
+    if battery > upper:
+        raise ValueError("outside fixture power curve")
     for iteration in range(1, 65):
         demand = power(curve, mass + battery)
         phases = [
@@ -66,11 +71,15 @@ def evaluate(scenario, variant):
         if 0 <= battery - required <= 1e-6:
             break
         # Conservative rounding keeps the estimated capacity above demand.
-        battery = required + 1e-7
+        if required > upper:
+            raise ValueError(
+                "pack mass limit"
+                if upper == pack_limit
+                else "outside fixture power curve"
+            )
+        battery = min(required + 1e-7, upper)
     else:
         raise ValueError("mass and energy did not converge")
-    if battery > positive(variant["max_pack_kg"]):
-        raise ValueError("pack mass limit")
     fixed["battery"] = battery
     return {
         "parts": [{"id": k, "mass_g": v * 1000} for k, v in fixed.items()],

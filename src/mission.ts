@@ -278,9 +278,10 @@ async function run(
   try {
     const trade = await task("budget", [], () => {
       const input = read("examples/trade/case.json");
-      const result = JSON.parse(
-        py("trade", record("budget-input.json", input)),
-      );
+      const source = record("budget-input.json", input);
+      const inputSha256 = hash(source);
+      const result = JSON.parse(py("trade", source));
+      result.inputSha256 = inputSha256;
       if (!result.preferred) throw Error("No converged budget");
       return result;
     });
@@ -361,12 +362,20 @@ async function run(
         "manufacturer-snapshot",
         "fixture-offers",
         "fixture-request",
-      ].map((name) => "examples/sourcing/" + name + ".json");
-      const comparison = JSON.parse(
-        call(process.execPath, ["src/sourcing.ts", "compare", ...sources]),
+      ].map((name) => name + ".json");
+      for (const name of sources)
+        copyFileSync(join("examples/sourcing", name), path(name));
+      const inputSha256 = Object.fromEntries(
+        sources.map((name) => [name, hash(path(name))]),
       );
-      for (const source of sources)
-        copyFileSync(source, path(source.split("/").at(-1)!));
+      const comparison = JSON.parse(
+        call(process.execPath, [
+          "src/sourcing.ts",
+          "compare",
+          ...sources.map(path),
+        ]),
+      );
+
       const selected = comparison.cities.find(
         (c: { destination: { city: string } }) =>
           c.destination.city === decision.city,
@@ -374,6 +383,7 @@ async function run(
       if (!selected) throw Error("Missing destination comparison");
       return {
         selected,
+        inputSha256,
         destination: decision.city,
         comparison,
         scope: "Fixture price comparison, physical fit unknown",

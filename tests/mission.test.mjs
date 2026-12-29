@@ -49,6 +49,23 @@ test("confirmation gates a fixture, rework is visible and evidence goes stale", 
     assert.equal(r.status, expected, r.stderr);
     return r.stderr;
   };
+  for (const name of [
+    "budget-input",
+    "fixture-offers",
+    "fixture-request",
+    "manufacturer-snapshot",
+  ]) {
+    const file = join(study, name + ".json");
+    const saved = readFileSync(file);
+    const edit = JSON.parse(saved);
+    if (name === "budget-input") edit.scenario.speed_kmh = 10;
+    else if (name === "fixture-offers")
+      for (const offer of edit.offers) offer.stock = 0;
+    else edit.version = 2;
+    writeFileSync(file, JSON.stringify(edit));
+    assert.match(pack(1), /input digest/i);
+    writeFileSync(file, saved);
+  }
   const drawing = join(study, "assembly/drawings/mount.svg");
   const svg = readFileSync(drawing);
   rmSync(drawing);

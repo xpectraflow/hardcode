@@ -605,6 +605,10 @@ def verify_study(archive, hashes, shelf):
         {"solver-input.json", "case.json", "mission-raw.json", "structural-raw.json"},
     )
     budget = read("budget-receipt")
+    require(
+        budget.get("inputSha256") == hashes["study/budget-input.json"],
+        "Budget input digest mismatch",
+    )
     case = read("case")
     oracle = read("verification-receipt")
     require(
@@ -709,6 +713,18 @@ def verify_study(archive, hashes, shelf):
             f"Brief and {key} disagree",
         )
     sourcing = read("sourcing-receipt")
+    require(
+        sourcing.get("inputSha256")
+        == {
+            name: hashes["study/" + name]
+            for name in (
+                "fixture-offers.json",
+                "fixture-request.json",
+                "manufacturer-snapshot.json",
+            )
+        },
+        "Sourcing input digest mismatch",
+    )
     matches = [
         row
         for row in sourcing["comparison"]["cities"]

@@ -1,0 +1,826 @@
+{
+  "commit": "b7f31bb86b4ffa8ae9091746eb23de369b380e46",
+  "changes": "",
+  "folder": "D:\\Projects\\Hardcode\\output\\studies\\b7f31bb8-mr1L1m",
+  "command": [
+    "node",
+    "--test",
+    "tests/studies.test.mjs",
+    "tests/study-review.test.mjs",
+    "tests/study-studio.test.mjs",
+    "tests/study-page.test.mjs"
+  ],
+  "exit": 0,
+  "node": "v22.23.4",
+  "python": "3.12.10",
+  "basis": "fixture",
+  "results": [
+    {
+      "id": "A1",
+      "change": "Swap the controller mass",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "A1/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "b06e5ac2d4f0a5e84971124f050dcb0c44f4ce610af4293fdc23b80dc7d5e33a",
+          "files": [
+            "input.json",
+            "response.csv",
+            "result.json"
+          ]
+        },
+        {
+          "path": "A1/changed",
+          "basis": "user-unverified",
+          "decision": "candidate",
+          "manifestSha256": "90e92a5031b11d9d87e945c17aaf881f58358639e3c2dc9e61eb74fb5fa42a04",
+          "files": [
+            "input.json",
+            "response.csv",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "change": "Move the USB port",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "A2/original",
+          "basis": "fixture",
+          "decision": "rework",
+          "manifestSha256": "2468565afe640080e2b346ce1ff92f464e5f31ecb338edb073d7236a907ac80e",
+          "files": [
+            "input.json",
+            "result.json",
+            "section.svg"
+          ]
+        },
+        {
+          "path": "A2/changed",
+          "basis": "user-unverified",
+          "decision": "candidate",
+          "manifestSha256": "26c64db9c5d62345ef683b687767c22d0e8af7e704a942245c7fd8985636ffae",
+          "files": [
+            "input.json",
+            "result.json",
+            "section.svg",
+            "shell.step",
+            "shell.stl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "change": "Halve the minimum detectable change",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "A3/original",
+          "basis": "fixture",
+          "decision": "shortlist",
+          "manifestSha256": "566cf3618f020b0b12e00c3e416471524e9872c29bb9c298994ccb68d7f35396",
+          "files": [
+            "calibration.csv",
+            "input.json",
+            "result.json",
+            "shortlist.csv"
+          ]
+        },
+        {
+          "path": "A3/changed",
+          "basis": "user-unverified",
+          "decision": "no match",
+          "manifestSha256": "da816d895bc46c167acf3da620b00a082b52a5fbbaa0c07f9a73a16de678538d",
+          "files": [
+            "input.json",
+            "result.json",
+            "shortlist.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "change": "Require stationary observation",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "A4/original",
+          "basis": "fixture",
+          "decision": "coverage only",
+          "manifestSha256": "23cd40b4ebf4163b08b4b6c6e25f004a83d0e06b6132143eab7f9239779faca0",
+          "files": [
+            "concepts.csv",
+            "input.json",
+            "result.json"
+          ]
+        },
+        {
+          "path": "A4/changed",
+          "basis": "user-unverified",
+          "decision": "coverage only",
+          "manifestSha256": "bc997d88eaf93f1c4f59efbc4792d36bec2f5ac4b614f03e0a67c27eaade82b6",
+          "files": [
+            "concepts.csv",
+            "input.json",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "change": "Change the support span",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "A5/original",
+          "basis": "fixture",
+          "decision": "screened",
+          "manifestSha256": "666d4e5dc1f6ec5a981d1f9c4c17b0af21f32358145f8c44497c28c4ead058df",
+          "files": [
+            "deflection.svg",
+            "input.json",
+            "layout.txt",
+            "readings.csv",
+            "result.json"
+          ]
+        },
+        {
+          "path": "A5/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "fe33c0d18d158bf78af8bf7b02458a61ffd4a05ba6862ae53d8048676a85ea5f",
+          "files": [
+            "deflection.svg",
+            "input.json",
+            "layout.txt",
+            "readings.csv",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "change": "Move the locating edge",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "M1/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "4813dacd05dd8a902916e201ef9c2537a9172f6b091838f61f7a1a0b738f1502",
+          "files": [
+            "centers.csv",
+            "input.json",
+            "jig.svg",
+            "result.json"
+          ]
+        },
+        {
+          "path": "M1/changed",
+          "basis": "user-unverified",
+          "decision": "candidate",
+          "manifestSha256": "ce28b4e473a97e9f376b9c6058d22fecab378677a0735ef48dc0add5b9df7f2e",
+          "files": [
+            "centers.csv",
+            "input.json",
+            "jig.svg",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "change": "Add a smaller cup",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "M2/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "374c1b4b3578903da6b832af15fe78848a0ab814289153164bb8ae32ed32c499",
+          "files": [
+            "input.json",
+            "limits.csv",
+            "result.json",
+            "sweep.csv"
+          ]
+        },
+        {
+          "path": "M2/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "d988ae94d5d86069cb3dc2ae33f2ad09f0e7dbbcdbaa795b15dd19d77fcc0d02",
+          "files": [
+            "input.json",
+            "limits.csv",
+            "result.json",
+            "sweep.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "change": "Reduce drawer depth",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "M3/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "dcdd8fcddf9fa7c32b6da4073e2b223e401e602b02f6298993de2d2a3961ea25",
+          "files": [
+            "input.json",
+            "layout.csv",
+            "layout.svg",
+            "result.json",
+            "tray-1.step",
+            "tray-1.stl",
+            "tray-2.step",
+            "tray-2.stl",
+            "tray-3.step",
+            "tray-3.stl"
+          ]
+        },
+        {
+          "path": "M3/changed",
+          "basis": "user-unverified",
+          "decision": "repack",
+          "manifestSha256": "212b89f8ae8cf49cda4446e0a5859ed1eca369bc629a1006e880f5cbcdf003e8",
+          "files": [
+            "input.json",
+            "layout.csv",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "change": "Remove a common datum",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "M5/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "ea5eda1d7748ab4f19a703848a45f8969495bdecef1ee51e6347494a60595466",
+          "files": [
+            "input.json",
+            "nest.svg",
+            "result.json",
+            "stops.csv"
+          ]
+        },
+        {
+          "path": "M5/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "1c06a7eaed61b45963b0c16d6c7add388dc505308b38e377db511c82cf9c14bf",
+          "files": [
+            "input.json",
+            "result.json",
+            "stops.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "change": "Replace the display board",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "V1/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "a95a34d317b92b9a262d1301dda19b2591e1a7ef35c4ef156d146245b617362a",
+          "files": [
+            "bezel.step",
+            "bezel.stl",
+            "clearance.svg",
+            "input.json",
+            "result.json"
+          ]
+        },
+        {
+          "path": "V1/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "34a6e6fa02b2c8af536e7ec8f28845ab1a7716109452a3be28180f82826832c7",
+          "files": [
+            "clearance.svg",
+            "input.json",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "change": "Invert two pin assignments",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "V2/original",
+          "basis": "fixture",
+          "decision": "consistent",
+          "manifestSha256": "6d5bc50d8c272e349979cae5b88b50923a9e637ac9c48fc7be0b5231f5a6a2ff",
+          "files": [
+            "continuity.csv",
+            "cut-list.csv",
+            "input.json",
+            "pin-map.txt",
+            "result.json"
+          ]
+        },
+        {
+          "path": "V2/changed",
+          "basis": "user-unverified",
+          "decision": "pin mismatch",
+          "manifestSha256": "60c4c66d108a39663a5e3ba576625f24a7eb6b954c228bf17fd4f43ef4f56c60",
+          "files": [
+            "continuity.csv",
+            "cut-list.csv",
+            "input.json",
+            "pin-map.txt",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "change": "Move one pickup point",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "V3/original",
+          "basis": "fixture",
+          "decision": "joint flags",
+          "manifestSha256": "0af224fb226fd119a4528068178babc040133ec93bed09ecc4f54fd9617bd405",
+          "files": [
+            "camber.svg",
+            "input.json",
+            "result.json",
+            "sweep.csv"
+          ]
+        },
+        {
+          "path": "V3/changed",
+          "basis": "user-unverified",
+          "decision": "joint flags",
+          "manifestSha256": "260ba97ed2a341694fba20eb381dd75663714d7b2d553c7574dfdef6066c00e7",
+          "files": [
+            "camber.svg",
+            "input.json",
+            "result.json",
+            "sweep.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "change": "Reduce inlet area",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "V4/original",
+          "basis": "fixture",
+          "decision": "compare",
+          "manifestSha256": "00f1f9f85865de2fcdfcd84c62b0b232f3ec04a43c653913360ddfc8f0f51cab",
+          "files": [
+            "ducts.csv",
+            "input.json",
+            "result.json"
+          ]
+        },
+        {
+          "path": "V4/changed",
+          "basis": "user-unverified",
+          "decision": "compare",
+          "manifestSha256": "c3a7c6cd730e49c31a759de4e34ac8f5eda5a9f0e3aac910d60d4c21547d9466",
+          "files": [
+            "ducts.csv",
+            "input.json",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "change": "Add a shorter driver",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "V5/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "6afacd1725eb5e30a07a28a1bf79023e123d133cfc84ae86ed596727d1284380",
+          "files": [
+            "buck.svg",
+            "input.json",
+            "result.json",
+            "stops.csv"
+          ]
+        },
+        {
+          "path": "V5/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "379e892675261ee0591ede5e1cff147ac5283f978afade272988282a28857ce3",
+          "files": [
+            "buck.svg",
+            "input.json",
+            "result.json",
+            "stops.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "change": "Include cloudy periods",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "S1/original",
+          "basis": "fixture",
+          "decision": "tracking",
+          "manifestSha256": "1642e6c8bbbfa58d0b72363b4bca2dbf79b22bc81f020021666ea32cdd277be2",
+          "files": [
+            "day.csv",
+            "input.json",
+            "motion.svg",
+            "result.json"
+          ]
+        },
+        {
+          "path": "S1/changed",
+          "basis": "user-unverified",
+          "decision": "fixed",
+          "manifestSha256": "7cdb71c314742521a2d1929c149dd412aa6143838b4f35ddeebbb737125c362c",
+          "files": [
+            "day.csv",
+            "input.json",
+            "motion.svg",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "change": "Change sensor board width",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "S2/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "c93f91e9b0c396a7cdd2b9604f9f3af8c6b13fbe8a552a076d288eecd174a7be",
+          "files": [
+            "carrier.step",
+            "carrier.stl",
+            "input.json",
+            "result.json",
+            "trials.csv"
+          ]
+        },
+        {
+          "path": "S2/changed",
+          "basis": "user-unverified",
+          "decision": "candidate",
+          "manifestSha256": "7d16059f6c83e60d15da30d92b9c2b6f8e7842643a76321f01b382d2c167dca8",
+          "files": [
+            "carrier.step",
+            "carrier.stl",
+            "input.json",
+            "result.json",
+            "trials.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "change": "Change the desk thickness",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "S3/original",
+          "basis": "fixture",
+          "decision": "fit trial",
+          "manifestSha256": "92197ea6f78cafc2603b767053defadd7db0da1b5a14e0ddaf7a503a181f4e91",
+          "files": [
+            "fit.csv",
+            "input.json",
+            "mount.svg",
+            "result.json"
+          ]
+        },
+        {
+          "path": "S3/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "65aaf9b2d9f80ce53c09ed96fd3a134d754f5bf676b5019d73b2807d56c7b9fc",
+          "files": [
+            "fit.csv",
+            "input.json",
+            "mount.svg",
+            "result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "change": "Test in still air",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "S4/original",
+          "basis": "fixture",
+          "decision": "reference test required",
+          "manifestSha256": "6eaead1217d0791db06da0c986f553d7592625dfa5dc240bb8cee5e7da0d4e7e",
+          "files": [
+            "assembly.txt",
+            "comparison.csv",
+            "input.json",
+            "lid.step",
+            "lid.stl",
+            "result.json",
+            "ring.step",
+            "ring.stl"
+          ]
+        },
+        {
+          "path": "S4/changed",
+          "basis": "user-unverified",
+          "decision": "still air test required",
+          "manifestSha256": "99b985d5a7b830fcdf1dd595e69fa0b5eaae0eb4944cade668ef7e2aab3ce41e",
+          "files": [
+            "assembly.txt",
+            "comparison.csv",
+            "input.json",
+            "lid.step",
+            "lid.stl",
+            "result.json",
+            "ring.step",
+            "ring.stl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "change": "Double the exposure time",
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2
+      ],
+      "bundles": [
+        {
+          "path": "S5/original",
+          "basis": "fixture",
+          "decision": "candidate",
+          "manifestSha256": "90db861ce18da84304d7325f61dd597e3994f567a10f812eb7ea12908f7f682f",
+          "files": [
+            "drive.csv",
+            "input.json",
+            "result.json"
+          ]
+        },
+        {
+          "path": "S5/changed",
+          "basis": "user-unverified",
+          "decision": "rework",
+          "manifestSha256": "7968c02977704166129fdc3a1bb1833cd008a99da21860b0117d2b50804711ab",
+          "files": [
+            "drive.csv",
+            "input.json",
+            "result.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

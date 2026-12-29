@@ -1,0 +1,340 @@
+TAP version 13
+# D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\studies-cWIq30
+# Subtest: A1 nominal, amendment, invalid input, retry and stale evidence
+ok 1 - A1 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 4252.2023
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\0571e0d9-5d51-46a8-ac4b-df12f167ca97","decision":"candidate","files":["input.json","response.csv","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\c062e82d-1e7f-4fa8-a602-42f2c3221b5b","decision":"candidate","files":["input.json","response.csv","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\e731ba4f-a44e-41e5-8803-4019ad5834ab","decision":"candidate","files":["input.json","response.csv","result.json"]}
+# Subtest: A2 nominal, amendment, invalid input, retry and stale evidence
+ok 2 - A2 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 11299.1297
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\d1ff8bf0-82ae-4689-b842-3bcc47c136b9","decision":"rework","files":["input.json","result.json","section.svg"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\1f101081-5a97-4a47-a4b8-c38a29e6a58a","decision":"candidate","files":["input.json","result.json","section.svg","shell.step","shell.stl"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\035f8f29-d6f3-4425-8647-d55edd7577fb","decision":"rework","files":["input.json","result.json","section.svg"]}
+# Subtest: A3 nominal, amendment, invalid input, retry and stale evidence
+ok 3 - A3 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 5027.6788
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\bf3b0395-2d40-4b3d-8585-cc2432f3d118","decision":"shortlist","files":["calibration.csv","input.json","result.json","shortlist.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\e7feb893-039a-428e-92f7-8e7aede5136e","decision":"no match","files":["input.json","result.json","shortlist.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\60e5bd78-9c2d-4f9f-8cf4-94105e8393b1","decision":"shortlist","files":["calibration.csv","input.json","result.json","shortlist.csv"]}
+# Subtest: A4 nominal, amendment, invalid input, retry and stale evidence
+ok 4 - A4 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 5882.5364
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\a54265f8-33e5-491c-a34e-9109ee949f84","decision":"coverage only","files":["concepts.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\4d1444c7-ad9d-4ece-b260-bc66222c3ca4","decision":"coverage only","files":["concepts.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\8d039388-f3e5-427a-8141-b845cc2d7471","decision":"coverage only","files":["concepts.csv","input.json","result.json"]}
+# Subtest: A5 nominal, amendment, invalid input, retry and stale evidence
+ok 5 - A5 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 6254.109
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\5641a11f-3f56-4e38-9ebd-168d12a25a68","decision":"screened","files":["deflection.svg","input.json","layout.txt","readings.csv","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\86c075f2-8e78-49ff-8e5b-c5cc78d72e08","decision":"rework","files":["deflection.svg","input.json","layout.txt","readings.csv","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\476b074d-e8c7-484b-bef8-f1a9ea5d2c7c","decision":"screened","files":["deflection.svg","input.json","layout.txt","readings.csv","result.json"]}
+# Subtest: M1 nominal, amendment, invalid input, retry and stale evidence
+ok 6 - M1 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 5408.9801
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\ecd9b373-aa72-41d0-860d-fad693a150f9","decision":"candidate","files":["centers.csv","input.json","jig.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\392330e5-27b8-4713-8f40-65cb1e229149","decision":"candidate","files":["centers.csv","input.json","jig.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\602de1f8-488a-4dfc-83e4-c03657830679","decision":"candidate","files":["centers.csv","input.json","jig.svg","result.json"]}
+# Subtest: M2 nominal, amendment, invalid input, retry and stale evidence
+ok 7 - M2 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 4811.9406
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\7789acc1-b36b-4bd2-a265-d971912888cd","decision":"candidate","files":["input.json","limits.csv","result.json","sweep.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\6f20b66c-1bde-494f-ba0d-e30ad6a8e12d","decision":"rework","files":["input.json","limits.csv","result.json","sweep.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\65f9af62-15fc-4b7d-807e-2c3e3c502306","decision":"candidate","files":["input.json","limits.csv","result.json","sweep.csv"]}
+# Subtest: M3 nominal, amendment, invalid input, retry and stale evidence
+ok 8 - M3 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 9477.7154
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\a35112eb-7f29-4daa-b676-926544a16ba2","decision":"candidate","files":["input.json","layout.csv","layout.svg","result.json","tray-1.step","tray-1.stl","tray-2.step","tray-2.stl","tray-3.step","tray-3.stl"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\6efef5b6-fb49-455b-8cad-46d53a226fd6","decision":"repack","files":["input.json","layout.csv","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\68ab5ebc-7baf-49ef-bf1a-0714ed58abcb","decision":"candidate","files":["input.json","layout.csv","layout.svg","result.json","tray-1.step","tray-1.stl","tray-2.step","tray-2.stl","tray-3.step","tray-3.stl"]}
+# Subtest: M5 nominal, amendment, invalid input, retry and stale evidence
+ok 9 - M5 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3950.496
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\7e3d3d32-e112-42fd-b562-35e0f8e52d98","decision":"candidate","files":["input.json","nest.svg","result.json","stops.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\75251711-7415-436d-9b75-7e14d19b155d","decision":"rework","files":["input.json","result.json","stops.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\c024b946-f2f3-4339-8043-8912abd810a9","decision":"candidate","files":["input.json","nest.svg","result.json","stops.csv"]}
+# Subtest: S1 nominal, amendment, invalid input, retry and stale evidence
+ok 10 - S1 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3764.4355
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\80d30e1d-98d8-414d-97b5-72cfc94566ee","decision":"tracking","files":["day.csv","input.json","motion.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\f938e11c-3b78-4de6-ae60-85cf9afb975d","decision":"fixed","files":["day.csv","input.json","motion.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\3acf4dec-0e44-4d55-971d-fb22a0c0fcd2","decision":"tracking","files":["day.csv","input.json","motion.svg","result.json"]}
+# Subtest: S2 nominal, amendment, invalid input, retry and stale evidence
+ok 11 - S2 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 8928.7743
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\ed0eb9b4-680e-45b0-9350-9a0b65497fd5","decision":"candidate","files":["carrier.step","carrier.stl","input.json","result.json","trials.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\64e7eb40-b8d3-47a1-970b-f01c44e0424d","decision":"candidate","files":["carrier.step","carrier.stl","input.json","result.json","trials.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\b3c5146b-7e4a-402a-940f-5d91f70fd189","decision":"candidate","files":["carrier.step","carrier.stl","input.json","result.json","trials.csv"]}
+# Subtest: S3 nominal, amendment, invalid input, retry and stale evidence
+ok 12 - S3 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3175.066
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\65f4dea2-237f-4cc5-82e9-3fa6fdffa8e5","decision":"fit trial","files":["fit.csv","input.json","mount.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\db6b5360-46c5-4df3-8589-24c64cc596cb","decision":"rework","files":["fit.csv","input.json","mount.svg","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\c95493c2-91a1-4c15-b602-fd7aa9efb415","decision":"fit trial","files":["fit.csv","input.json","mount.svg","result.json"]}
+# Subtest: S4 nominal, amendment, invalid input, retry and stale evidence
+ok 13 - S4 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 8714.2979
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\8cd78487-4f40-42a7-bae2-41dc06f96fe9","decision":"reference test required","files":["assembly.txt","comparison.csv","input.json","lid.step","lid.stl","result.json","ring.step","ring.stl"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\7e2dadbe-5346-4742-b47e-40c4eaa35932","decision":"still air test required","files":["assembly.txt","comparison.csv","input.json","lid.step","lid.stl","result.json","ring.step","ring.stl"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\02ff64e2-6531-478a-932b-1ee3a0b53132","decision":"reference test required","files":["assembly.txt","comparison.csv","input.json","lid.step","lid.stl","result.json","ring.step","ring.stl"]}
+# Subtest: S5 nominal, amendment, invalid input, retry and stale evidence
+ok 14 - S5 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3497.7402
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\c185e702-07ef-49f9-92cb-bb8c19ecbf5e","decision":"candidate","files":["drive.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\b15fe5b3-57ab-49ab-af91-e41b73721183","decision":"rework","files":["drive.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\1303f0e9-84f7-41e9-8328-82a5b1f6a0df","decision":"candidate","files":["drive.csv","input.json","result.json"]}
+# Subtest: V1 nominal, amendment, invalid input, retry and stale evidence
+ok 15 - V1 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 6461.3857
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\1799ad81-41c9-4132-8495-169baab004e4","decision":"candidate","files":["bezel.step","bezel.stl","clearance.svg","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\c5c0077d-7f54-4caa-88e7-f479abab68f3","decision":"rework","files":["clearance.svg","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\08abf3b7-643f-424d-9245-9eb58d1b176f","decision":"candidate","files":["bezel.step","bezel.stl","clearance.svg","input.json","result.json"]}
+# Subtest: V2 nominal, amendment, invalid input, retry and stale evidence
+ok 16 - V2 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3523.7043
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\41f7d370-afc7-4d10-9d16-c03ab1a936fd","decision":"consistent","files":["continuity.csv","cut-list.csv","input.json","pin-map.txt","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\133cad68-241c-4bcd-bc56-00a5dd0ee386","decision":"pin mismatch","files":["continuity.csv","cut-list.csv","input.json","pin-map.txt","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\7807b5fa-9970-492c-bb75-94a60b27c5be","decision":"consistent","files":["continuity.csv","cut-list.csv","input.json","pin-map.txt","result.json"]}
+# Subtest: V3 nominal, amendment, invalid input, retry and stale evidence
+ok 17 - V3 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3982.7691
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\854cdab4-2acd-4b9d-8ca3-78ab58183d7d","decision":"joint flags","files":["camber.svg","input.json","result.json","sweep.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\cb25150a-a20a-4dc1-9941-0d1275a866e5","decision":"joint flags","files":["camber.svg","input.json","result.json","sweep.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\2270a778-22bd-4f29-ba5c-582c0a129266","decision":"joint flags","files":["camber.svg","input.json","result.json","sweep.csv"]}
+# Subtest: V4 nominal, amendment, invalid input, retry and stale evidence
+ok 18 - V4 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3496.8446
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\952182d7-30b4-4bbb-acc1-5ca2e492d1e4","decision":"compare","files":["ducts.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\ce2095c6-418f-4e69-b9de-d4128f21a46f","decision":"compare","files":["ducts.csv","input.json","result.json"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\38c8be96-9873-4685-b3e8-66189483ace6","decision":"compare","files":["ducts.csv","input.json","result.json"]}
+# Subtest: V5 nominal, amendment, invalid input, retry and stale evidence
+ok 19 - V5 nominal, amendment, invalid input, retry and stale evidence
+  ---
+  duration_ms: 3460.2944
+  type: 'test'
+  ...
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\572c5d2e-e0df-4dc7-9e2f-c353d4395563","decision":"candidate","files":["buck.svg","input.json","result.json","stops.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\1ae68cdb-0218-49ee-bfa7-3700bf368656","decision":"rework","files":["buck.svg","input.json","result.json","stops.csv"]}
+# {"folder":"D:\\\\Projects\\\\.tools\\\\Hardcode-v0-reproduction\\\\.tools\\\\studies-cWIq30\\\\projects\\\\f3593e17-3f56-49a5-95b5-153998b3ecdb","decision":"candidate","files":["buck.svg","input.json","result.json","stops.csv"]}
+# {"afterFormEdit":"rework","basis":"Edited · unverified","files":["clearance.svg","input.json","result.json","manifest.json"]}
+# Subtest: Studies page clears rejected downloads and reruns edits
+ok 20 - Studies page clears rejected downloads and reruns edits
+  ---
+  duration_ms: 3291.9312
+  type: 'test'
+  ...
+# Subtest: A2 reviewer {"port_center_z_mm":95.99999}
+ok 21 - A2 reviewer {"port_center_z_mm":95.99999}
+  ---
+  duration_ms: 2588.9536
+  type: 'test'
+  ...
+# Subtest: A3 reviewer {"min_change_N":0.0265,"reference_uncertainty_N":0}
+ok 22 - A3 reviewer {"min_change_N":0.0265,"reference_uncertainty_N":0}
+  ---
+  duration_ms: 800.5269
+  type: 'test'
+  ...
+# Subtest: A4 reviewer {"length_m":100,"footprint_along_m":40,"forward_overlap":0.9}
+ok 23 - A4 reviewer {"length_m":100,"footprint_along_m":40,"forward_overlap":0.9}
+  ---
+  duration_ms: 616.0408
+  type: 'test'
+  ...
+# Subtest: A4 reviewer {"forward_overlap":0.9999999999,"side_overlap":0.9999999999}
+ok 24 - A4 reviewer {"forward_overlap":0.9999999999,"side_overlap":0.9999999999}
+  ---
+  duration_ms: 622.6707
+  type: 'test'
+  ...
+# Subtest: A5 reviewer {"zero_reference":"Zero gauge only at 10 N on each specimen"}
+ok 25 - A5 reviewer {"zero_reference":"Zero gauge only at 10 N on each specimen"}
+  ---
+  duration_ms: 639.5218
+  type: 'test'
+  ...
+# Subtest: M1 reviewer {"datum_offset_mm":0,"hole_diameter_mm":0.6,"locator_error_mm":0,"bushing_error_mm":0,"diametral_play_mm":0,"plate_width_mm":0.9,"hole_offsets_mm":[0.6]}
+ok 26 - M1 reviewer {"datum_offset_mm":0,"hole_diameter_mm":0.6,"locator_error_mm":0,"bushing_error_mm":0,"diametral_play_mm":0,"plate_width_mm":0.9,"hole_offsets_mm":[0.6]}
+  ---
+  duration_ms: 595.7935
+  type: 'test'
+  ...
+# Subtest: M1 reviewer {"datum_offset_mm":0,"hole_diameter_mm":0.6,"locator_error_mm":0,"bushing_error_mm":0,"diametral_play_mm":0,"hole_offsets_mm":[0.5,1.1]}
+ok 27 - M1 reviewer {"datum_offset_mm":0,"hole_diameter_mm":0.6,"locator_error_mm":0,"bushing_error_mm":0,"diametral_play_mm":0,"hole_offsets_mm":[0.5,1.1]}
+  ---
+  duration_ms: 650.6768
+  type: 'test'
+  ...
+# Subtest: M2 reviewer {"friction":5e-324}
+ok 28 - M2 reviewer {"friction":5e-324}
+  ---
+  duration_ms: 681.1818
+  type: 'test'
+  ...
+# Subtest: M2 reviewer {"max_open_mm":79,"insertion_gap_mm":4.000000000000001}
+ok 29 - M2 reviewer {"max_open_mm":79,"insertion_gap_mm":4.000000000000001}
+  ---
+  duration_ms: 781.8174
+  type: 'test'
+  ...
+# Subtest: M3 reviewer {"wall_mm":0.000001}
+ok 30 - M3 reviewer {"wall_mm":0.000001}
+  ---
+  duration_ms: 2292.4222
+  type: 'test'
+  ...
+# Subtest: M3 reviewer {"tools":[{"id":"Tiny","length_mm":1e-20,"width_mm":1e-20,"height_mm":1e-20}]}
+ok 31 - M3 reviewer {"tools":[{"id":"Tiny","length_mm":1e-20,"width_mm":1e-20,"height_mm":1e-20}]}
+  ---
+  duration_ms: 2458.869
+  type: 'test'
+  ...
+# Subtest: M5 reviewer {"variants":[{"id":"RevA","width_mm":80,"depth_mm":60,"datums":["base","left","front"]},{"id":"RevB","width_mm":100.1,"depth_mm":60,"datums":["base","left","front"]}],"stop_travel_mm":20.099999999999998}
+ok 32 - M5 reviewer {"variants":[{"id":"RevA","width_mm":80,"depth_mm":60,"datums":["base","left","front"]},{"id":"RevB","width_mm":100.1,"depth_mm":60,"datums":["base","left","front"]}],"stop_travel_mm":20.099999999999998}
+  ---
+  duration_ms: 746.2185
+  type: 'test'
+  ...
+# Subtest: V1 reviewer {"board_width_mm":110.4,"plug_reach_mm":21.8}
+ok 33 - V1 reviewer {"board_width_mm":110.4,"plug_reach_mm":21.8}
+  ---
+  duration_ms: 2485.608
+  type: 'test'
+  ...
+# Subtest: V2 reviewer {"source_signals":["Data","Data ","Enable"],"destination_signals":["Data ","Data","Enable"]}
+ok 34 - V2 reviewer {"source_signals":["Data","Data ","Enable"],"destination_signals":["Data ","Data","Enable"]}
+  ---
+  duration_ms: 758.7686
+  type: 'test'
+  ...
+# Subtest: V3 reviewer {"joint_swing_limit_deg":15}
+ok 35 - V3 reviewer {"joint_swing_limit_deg":15}
+  ---
+  duration_ms: 711.3884
+  type: 'test'
+  ...
+# Subtest: V4 reviewer {"required_W":1458,"ducts":[{"id":"A","width_mm":100,"height_mm":81,"total_loss_K":2},{"id":"B","width_mm":80,"height_mm":60,"total_loss_K":2.5}]}
+ok 36 - V4 reviewer {"required_W":1458,"ducts":[{"id":"A","width_mm":100,"height_mm":81,"total_loss_K":2},{"id":"B","width_mm":80,"height_mm":60,"total_loss_K":2.5}]}
+  ---
+  duration_ms: 912.366
+  type: 'test'
+  ...
+# Subtest: V5 reviewer {"first_stop_mm":700.3,"pitch_mm":25.1,"drivers":[{"id":"A","min_mm":770.6,"max_mm":781.6}]}
+ok 37 - V5 reviewer {"first_stop_mm":700.3,"pitch_mm":25.1,"drivers":[{"id":"A","min_mm":770.6,"max_mm":781.6}]}
+  ---
+  duration_ms: 899.1356
+  type: 'test'
+  ...
+# Subtest: V5 reviewer {"drivers":[{"id":"A","min_mm":770,"max_mm":774}]}
+ok 38 - V5 reviewer {"drivers":[{"id":"A","min_mm":770,"max_mm":774}]}
+  ---
+  duration_ms: 1026.4315
+  type: 'test'
+  ...
+# Subtest: S1 reviewer {"normal_beam_W":[4.4,0,0,0,4.4]}
+ok 39 - S1 reviewer {"normal_beam_W":[4.4,0,0,0,4.4]}
+  ---
+  duration_ms: 1089.6663
+  type: 'test'
+  ...
+# Subtest: S2 reviewer {"fastener_clearance_diameter_mm":3}
+ok 40 - S2 reviewer {"fastener_clearance_diameter_mm":3}
+  ---
+  duration_ms: 3666.7993
+  type: 'test'
+  ...
+# Subtest: S3 reviewer {"desk_mm":26.2,"pad_mm":2.3,"jaw_max_mm":30.8}
+ok 41 - S3 reviewer {"desk_mm":26.2,"pad_mm":2.3,"jaw_max_mm":30.8}
+  ---
+  duration_ms: 1178.0395
+  type: 'test'
+  ...
+# Subtest: S3 reviewer {"desk_mm":26.2,"pad_mm":2.3,"jaw_min_mm":30.8}
+ok 42 - S3 reviewer {"desk_mm":26.2,"pad_mm":2.3,"jaw_min_mm":30.8}
+  ---
+  duration_ms: 882.0062
+  type: 'test'
+  ...
+# Subtest: S4 reviewer {"gap_mm":30,"rings":3,"min_sun_elevation_deg":10}
+ok 43 - S4 reviewer {"gap_mm":30,"rings":3,"min_sun_elevation_deg":10}
+  ---
+  duration_ms: 4104.5523
+  type: 'test'
+  ...
+# Subtest: S5 reviewer {"clock_ppm":5000,"max_pulse_hz":6.7,"exposure_s":10}
+ok 44 - S5 reviewer {"clock_ppm":5000,"max_pulse_hz":6.7,"exposure_s":10}
+  ---
+  duration_ms: 946.9768
+  type: 'test'
+  ...
+# Subtest: Studio lists the studies, runs each worker, serves artifacts and blocks stale data
+ok 45 - Studio lists the studies, runs each worker, serves artifacts and blocks stale data
+  ---
+  duration_ms: 24158.3155
+  type: 'test'
+  ...
+# Studio runs D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\studio-eval-Reo7HZ
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105538.2197

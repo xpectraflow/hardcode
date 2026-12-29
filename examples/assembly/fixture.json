@@ -1,0 +1,15 @@
+{
+  "fixture": "synthetic-civil-imaging-payload",
+  "frame_mm": [120, 90, 8],
+  "opening_mm": [84, 58],
+  "mount_mm": [104, 46, 5],
+  "sensor_mm": [56, 32, 24],
+  "bolt_pattern_mm": [94, 30, 4],
+  "mount_offset_mm": [0, 0, 0],
+  "sensor_offset_mm": [0, 0, 0],
+  "bom": [
+    {"part_id": "frame", "decision": "make", "quantity": 1},
+    {"part_id": "mount", "decision": "make", "quantity": 1},
+    {"part_id": "sensor", "decision": "buy", "quantity": 1}
+  ]
+}

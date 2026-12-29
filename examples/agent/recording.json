@@ -1,0 +1,20 @@
+[
+  {
+    "role": "mechanical",
+    "tool": "evaluate_plate",
+    "thickness_mm": 4,
+    "rationale": "Test the minimum available thickness first to establish a baseline for deflection, stress, price and stock availability."
+  },
+  {
+    "role": "mechanical",
+    "tool": "evaluate_plate",
+    "thickness_mm": 8,
+    "rationale": "The 4 mm plate failed deflection. Inverse-cubic scaling predicts 3.62 mm at 6 mm and 1.53 mm at 8 mm. Test 8 mm as the thinnest option expected to meet the 2 mm limit, and verify stress, price and stock."
+  },
+  {
+    "role": "mechanical",
+    "tool": "evaluate_plate",
+    "thickness_mm": 10,
+    "rationale": "The 8 mm plate passed mechanical checks but is out of stock. The 6 mm option predicts 3.62 mm deflection, exceeding the limit. Test 10 mm, with predicted deflection of 0.78 mm and stress of 9 MPa, and verify stock and price within $25."
+  }
+]

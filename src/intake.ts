@@ -653,12 +653,41 @@ function makeCard(
   };
 }
 
+function payloadThresholds(
+  brief: string,
+  matches: ReturnType<typeof thresholds>,
+) {
+  const separator = /[.;,\n]|\b(?:and|but|while|with)\b/i;
+  return matches.filter(({ start, text }, i) => {
+    const previous = matches[i - 1];
+    const left = brief
+      .slice(previous ? previous.start + previous.text.length : 0, start)
+      .split(separator)
+      .at(-1)!;
+    const right = brief
+      .slice(start + text.length, matches[i + 1]?.start)
+      .split(separator)[0];
+    const context = left + " " + right;
+    if (
+      !/\b(?:mount|bracket|battery|frame|chassis|enclosure|airframe|adapter)\b/i.test(
+        context,
+      )
+    )
+      return true;
+    return (
+      /\b(?:payload|cargo)\b/i.test(context) &&
+      /\b(?:including|includes|inclusive)\b/i.test(context)
+    );
+  });
+}
+
 function rawCards(brief: string): RequirementCard[] {
   return measures.flatMap((key) => {
     const dimension = definition(key).dimension!;
     let matches: ReturnType<typeof thresholds>;
     try {
       matches = thresholds(dimension, brief, true);
+      if (key === "payloadMass") matches = payloadThresholds(brief, matches);
     } catch (error) {
       if (error instanceof IntakeError) return [];
       throw error;

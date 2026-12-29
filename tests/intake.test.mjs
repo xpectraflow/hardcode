@@ -358,3 +358,19 @@ test("dwell cannot exceed available mission time", (t) => {
     "conditional",
   );
 });
+
+test("payload thresholds exclude unrelated mount mass", (t) => {
+  const { ok } = fixture(t);
+  for (const brief of [
+    "Carry at least 2 kg of payload. The removable mount must weigh at most 3 kg.",
+    "Mount at most 3 kg, payload at least 2 kg.",
+    "At least 2 kg of payload and at most 3 kg for the bracket.",
+  ]) {
+    const c = card(ok("new", brief, "--type", "mission"), "payloadMass");
+    assert.deepEqual(c.value, { min: 2, unit: "kg" });
+    assert.equal(
+      c.source.text,
+      "at least 2 kg".replace(/^a/, brief.startsWith("At") ? "A" : "a"),
+    );
+  }
+});

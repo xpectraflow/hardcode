@@ -1,0 +1,20 @@
+{
+  "project": "V3",
+  "basis": "fixture",
+  "inputs": {
+    "track_half_mm": 300,
+    "upright_mm": 200,
+    "travel_mm": 40,
+    "joint_swing_limit_deg": 9,
+    "upper_pivots_mm": [
+      [
+        0,
+        200
+      ],
+      [
+        40,
+        220
+      ]
+    ]
+  }
+}

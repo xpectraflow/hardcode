@@ -1,0 +1,25 @@
+{
+  "project": "V4",
+  "basis": "fixture",
+  "inputs": {
+    "density_kg_m3": 1.2,
+    "pressure_budget_Pa": 120,
+    "air_cp_J_kgK": 1000,
+    "air_rise_K": 15,
+    "required_W": 2500,
+    "ducts": [
+      {
+        "id": "Standard",
+        "width_mm": 200,
+        "height_mm": 100,
+        "total_loss_K": 2
+      },
+      {
+        "id": "compact",
+        "width_mm": 160,
+        "height_mm": 100,
+        "total_loss_K": 2.5
+      }
+    ]
+  }
+}

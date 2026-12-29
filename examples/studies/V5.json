@@ -1,0 +1,23 @@
+{
+  "project": "V5",
+  "basis": "fixture",
+  "inputs": {
+    "seat_datum": "Seat back center",
+    "first_stop_mm": 700,
+    "pitch_mm": 25,
+    "stops": 10,
+    "scatter_mm": 5,
+    "drivers": [
+      {
+        "id": "A",
+        "min_mm": 740,
+        "max_mm": 790
+      },
+      {
+        "id": "B",
+        "min_mm": 860,
+        "max_mm": 910
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "project": "V1",
+  "basis": "fixture",
+  "inputs": {
+    "bay_width_mm": 160,
+    "bay_height_mm": 94,
+    "plate_mm": 3,
+    "board_width_mm": 110,
+    "board_height_mm": 70,
+    "screen_width_mm": 92,
+    "screen_height_mm": 55,
+    "plug_reach_mm": 18,
+    "min_gap_mm": 3
+  }
+}

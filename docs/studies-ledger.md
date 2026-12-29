@@ -17,3 +17,14 @@ Each ID owns examples/studies/ID.json, hardcode/studies/id.py (lowercase), tests
 | M5 | Missing shared datum blocks nest | dd1792b passed. Compare decimal travel |
 
 Aerospace and mechanical handoffs. Reviewer reproductions under .tools/auditA and .tools/auditM. Corrected all four aerospace errors and seven mechanical cases. A3 fixture threshold adjusted from 0.04 to 0.05 N to bracket the corrected floor. A1 remains discrete spectral lines only. Local .tools/repairs.log has nine scenario passes and twelve reviewer cases, exit 0. Next groups are automotive then student projects, then Studio and clean reproduction.
+
+
+| Task | Acceptance on amendment | Verification |
+|---|---|---|
+| V1 | Board swap changes bezel fit and clearance | Local CLI pass |
+| V2 | Swapped nets fail independent pin map | Local CLI pass |
+| V3 | Pickup movement changes camber and limit flags | Local CLI pass |
+| V4 | Smaller inlet fails air budget | Local CLI pass |
+| V5 | Shorter driver needs more stop travel | Local CLI pass |
+
+Automotive handoff after d3f3e1b. Each .tools/ID-study.log exited 0. Next run reviewer counterexamples on the automotive commit.

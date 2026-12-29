@@ -1,4 +1,4 @@
-from . import Nonnegative, Positive, Spec, require
+from . import Nonnegative, Positive, Spec, dec, require
 from .draw import drawing
 
 
@@ -16,9 +16,10 @@ class Input(Spec):
 
 def solve(s, o):
     require(s.jaw_max_mm > s.jaw_min_mm, "Invalid jaw range")
-    stack = s.desk_mm + 2 * s.pad_mm
+    stack = dec(s.desk_mm) + 2 * dec(s.pad_mm)
     force = s.lock_torque_Nm * 1000 / s.lever_mm
-    fit = s.jaw_min_mm < stack < s.jaw_max_mm
+    fit = dec(s.jaw_min_mm) < stack < dec(s.jaw_max_mm)
+    stack = float(stack)
     adjust = force <= s.available_force_N
     r = s.switch_diameter_mm / 2
     require(s.reach_mm > r, "Invalid switch overlap with pivot")

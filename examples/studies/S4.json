@@ -10,6 +10,7 @@
     "hole_mm": 4,
     "thickness_mm": 2,
     "gap_mm": 10,
+    "min_sun_elevation_deg": 20,
     "rings": 5,
     "wind_m_s": 1,
     "max_bias_C": 0.5

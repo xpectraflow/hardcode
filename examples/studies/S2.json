@@ -9,6 +9,8 @@
     "travel_mm": 30,
     "fastener_clearance_diameter_mm": 3.4,
     "thickness_mm": 3,
+    "fastener_mm": 3,
+    "diametral_allowance_mm": 0.2,
     "edge_mm": 4,
     "chassis_width_limit_mm": 86
   }

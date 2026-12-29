@@ -28,6 +28,7 @@ def solve(s, o):
     for ratio in s.ratios:
         steps = s.steps_per_rev * s.microsteps * ratio
         pulse = steps / day
+        fast = pulse * (1 + s.clock_ppm / 1e6)
         margin = s.motor_Nm * ratio * s.efficiency - torque
         quantum = revolution / steps
         trail = quantum + s.mechanism_error_arcsec + rate_error * s.exposure_s
@@ -35,6 +36,7 @@ def solve(s, o):
             {
                 "ratio": ratio,
                 "pulse_hz": pulse,
+                "max_actual_hz": fast,
                 "torque_margin_Nm": margin,
                 "step_arcsec": quantum,
                 "drift_arcsec": rate_error * s.exposure_s,
@@ -42,7 +44,7 @@ def solve(s, o):
                 "trail_bound_arcsec": trail,
                 "within_budget": trail <= s.allowed_trail_arcsec
                 and margin >= 0
-                and pulse <= s.max_pulse_hz,
+                and fast <= s.max_pulse_hz,
             }
         )
     o.table("drive", rows)

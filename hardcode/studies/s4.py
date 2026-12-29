@@ -1,4 +1,4 @@
-from math import cos, pi, sin, sqrt
+from math import cos, pi, radians, sin, sqrt, tan
 
 from pydantic import Field
 
@@ -14,6 +14,7 @@ class Input(Spec):
     hole_mm: Positive
     thickness_mm: Positive
     gap_mm: Positive
+    min_sun_elevation_deg: float = Field(ge=0, lt=90)
     rings: int = Field(ge=3, le=24)
     wind_m_s: Nonnegative
     max_bias_C: Positive
@@ -44,6 +45,11 @@ def solve(s, o):
     )
     height = s.rings * (t + s.gap_mm)
     require(height > s.sensor_length_mm, "Invalid sensor length for stack")
+    slope = tan(radians(s.min_sun_elevation_deg))
+    # Radial ray toward the sun between rods, sensor starting at lid underside.
+    exposed = (r - b) * slope < s.gap_mm and (
+        r - s.sensor_diameter_mm / 2
+    ) * slope < s.sensor_length_mm
     lid = cylinder(0, 0, 0, r, t)
     for i in range(3):
         angle = i * 2 * pi / 3
@@ -72,13 +78,18 @@ def solve(s, o):
         ],
     )
     return o.result(
-        "still air test required" if not s.wind_m_s else "reference test required",
+        "rework"
+        if exposed
+        else "still air test required"
+        if not s.wind_m_s
+        else "reference test required",
         {
             "stack_mm": height + t,
             "solid_mm3": lid_volume + s.rings * ring_volume,
             "wind_m_s": s.wind_m_s,
             "allowable_abs_bias_C": s.max_bias_C,
+            "direct_sun_path": exposed,
             "bias_verified": False,
         },
-        "Passive open stack. No temperature prediction. Compare simultaneous stabilized readings against a calibrated shaded reference at the same height. Record actual airflow. Require absolute differences within the specified bias on all trials. Repeat with sensors exchanged.",
+        "Radial ray at minimum elevation with sensor top flush below lid. Direct path requires rework. Passive open stack. No temperature prediction. Compare simultaneous stabilized readings against a calibrated shaded reference at the same height. Record actual airflow. Require absolute differences within the specified bias on all trials. Repeat with sensors exchanged.",
     )

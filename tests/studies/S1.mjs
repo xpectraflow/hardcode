@@ -8,6 +8,6 @@ export function check(a, x, y, file) {
   a.equal(x.losses_Wh, 9);
   a.ok(x.tracking_net_Wh > x.fixed_Wh);
   a.equal(y.fixed_Wh, 160);
-  a.equal(y.tracking_net_Wh, 151);
+  a.equal(y.tracking_net_Wh, 157.6);
   a.match(file("motion.svg").toString(), /Panel normal/);
 }

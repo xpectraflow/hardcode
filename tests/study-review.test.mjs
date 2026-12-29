@@ -113,3 +113,22 @@ probe(
   "rework",
   (v) => assert.equal(v[0].action, "reduce scatter"),
 );
+
+probe("S1", { normal_beam_W: [4.4, 0, 0, 0, 4.4] }, "tracking", (v) =>
+  assert.ok(v.tracking_net_Wh > 39.24),
+);
+probe("S2", { fastener_clearance_diameter_mm: 3 }, null);
+probe("S3", { desk_mm: 26.2, pad_mm: 2.3, jaw_max_mm: 30.8 }, "rework");
+probe("S3", { desk_mm: 26.2, pad_mm: 2.3, jaw_min_mm: 30.8 }, "rework");
+probe(
+  "S4",
+  { gap_mm: 30, rings: 3, min_sun_elevation_deg: 10 },
+  "rework",
+  (v) => assert.ok(v.direct_sun_path),
+);
+probe(
+  "S5",
+  { clock_ppm: 5000, max_pulse_hz: 6.7, exposure_s: 10 },
+  "rework",
+  (v) => assert.ok(v[1].max_actual_hz > 6.7),
+);

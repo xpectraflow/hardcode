@@ -391,7 +391,11 @@ function answerForm(field, question, card) {
       question?.allowsUnknown &&
         button("I don’t know", () => send("unknown"), "button small"),
       question?.choices?.map((choice) =>
-        button(words(choice), () => send(choice), "button small"),
+        button(
+          field === "focus" ? projectOptions[choice] : words(choice),
+          () => send(choice),
+          "button small",
+        ),
       ),
     ),
   );

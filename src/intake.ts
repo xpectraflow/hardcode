@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   projectDetails,
   projectOptions,
-  suggestProject,
+  suggestProjects,
   type ProjectKind,
 } from "./projects.ts";
 const flight = [
@@ -318,6 +318,14 @@ const part = (
   impacts: readonly Impact[] = [...mechanical, "verification"],
 ) => field(prompt, why, method, impacts, rank, { blocker: true });
 const projectFields = {
+  focus: field(
+    "Which part of the project do you want to work on first?",
+    "The other items may be existing equipment. Changing focus reopens the technical questions.",
+    "Confirm the interview scope",
+    mission,
+    120,
+    { priority: "context", blocker: true },
+  ),
   datum: part(
     "Which face, hole or reference point locates the part or person?",
     "A common datum lets the setup be reproduced across variants.",
@@ -466,6 +474,7 @@ type Entry =
       rawBrief: string;
       attachments: string[];
       projectKind?: ProjectKind;
+      candidates?: ProjectKind[];
       proposals: RequirementCard[];
       at: string;
     }
@@ -1050,9 +1059,11 @@ function projectView(id: string, entries: Entry[]) {
     answers.push(amendment);
     attachments.push(...amendment.attachments);
   }
-  const kind = first.projectKind;
+  const kind =
+    first.candidates?.find((k) => k === cards.focus.value) ?? first.projectKind;
   const active: IntakeField[] = kind
     ? [
+        ...(first.candidates ? ["focus" as const] : []),
         ...projectDetails(kind).inputs,
         "acceptance",
         "fabrication",
@@ -1123,7 +1134,11 @@ function projectView(id: string, entries: Entry[]) {
         field: key,
         prompt,
         why,
-        ...(choices ? { choices } : {}),
+        ...(key === "focus"
+          ? { choices: first.candidates }
+          : choices
+            ? { choices }
+            : {}),
         allowsUnknown: true,
       };
     });
@@ -1290,12 +1305,13 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
         !Object.hasOwn(projectOptions, requestedKind))
     )
       throw new IntakeError("Unknown project type");
-    const projectKind =
+    const candidates =
       requestedKind === undefined
-        ? suggestProject(rawBrief)
+        ? suggestProjects(rawBrief)
         : requestedKind === "mission"
-          ? undefined
-          : (requestedKind as ProjectKind);
+          ? []
+          : [requestedKind as ProjectKind];
+    const projectKind = candidates[0];
     const attachments = strings(providedAttachments, "attachments");
     const id = randomUUID();
     const entry: Entry = {
@@ -1304,6 +1320,7 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
       rawBrief,
       attachments,
       ...(projectKind ? { projectKind } : {}),
+      ...(candidates.length > 1 ? { candidates } : {}),
       proposals: projectKind ? [] : rawCards(rawBrief),
       at: new Date().toISOString(),
     };
@@ -1336,6 +1353,21 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
       );
     const revision = current.revision + 1;
     const { card, attachments } = parseAnswer(key, input, revision, previous);
+    const first = entries[0];
+    if (
+      key === "focus" &&
+      card.value !== null &&
+      (first.kind !== "new" || !first.candidates?.some((k) => k === card.value))
+    )
+      throw new IntakeError("Choose one of the suggested interview types");
+    if (
+      current.project &&
+      definition(key).blocker &&
+      (card.value === "not applicable" || card.priority !== previous.priority)
+    )
+      throw new IntakeError(
+        "Give the required input or answer unknown to leave it open",
+      );
     const freshAttachments = attachments.filter(
       (attachment) => !current.attachments.includes(attachment),
     );
@@ -1348,14 +1380,28 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
       digest([previous.value, previous.status]) !==
       digest([card.value, card.status]);
     const reopened =
-      interpretationChanged && previous.source !== null
-        ? (branches[key] ?? []).filter((dependent) =>
-            current.cards.some(
-              (candidate) =>
-                candidate.field === dependent && candidate.source !== null,
-            ),
-          )
-        : [];
+      key === "focus" &&
+      current.project &&
+      first.kind === "new" &&
+      (card.value ?? first.projectKind) !== current.project.kind
+        ? current.cards
+            .filter(
+              (c) =>
+                c.source !== null &&
+                (c.field === "acceptance" ||
+                  projectDetails(current.project!.kind).inputs.some(
+                    (input) => input === c.field,
+                  )),
+            )
+            .map((c) => c.field)
+        : interpretationChanged && previous.source !== null
+          ? (branches[key] ?? []).filter((dependent) =>
+              current.cards.some(
+                (candidate) =>
+                  candidate.field === dependent && candidate.source !== null,
+              ),
+            )
+          : [];
     const amendment: Amendment = {
       revision,
       field: key,

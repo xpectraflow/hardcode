@@ -26,7 +26,7 @@ const families = {
   mount: {
     label: "Mount or bracket",
     match:
-      /\b(mounts?|mounting (plate|bracket)|brackets?|holder|isolator|adapter plate)s?\b/i,
+      /\b(mount|mounting (plate|bracket)|bracket|holder|isolator|adapter plate)s?\b/i,
     inputs: ["attachment", "serviceLoads"],
   },
   enclosure: {
@@ -62,15 +62,30 @@ export const projectOptions = {
   ),
 };
 export const projectDetails = (kind: ProjectKind) => families[kind];
-export function suggestProject(brief: string): ProjectKind | undefined {
+export function suggestProjects(brief: string): ProjectKind[] {
   // Preserve the mission interview for a trip that mentions components in passing.
   if (
     /\b(?:fly|carry|deliver|transport|survey|map)\b.*\b(?:km|kilomet(?:er|re)s?|route|corridor|payload)\b/is.test(
       brief,
     )
   )
-    return;
-  return (Object.keys(families) as ProjectKind[]).find((k) =>
-    families[k].match.test(brief),
-  );
+    return [];
+  const matches = (text: string) =>
+    (Object.keys(families) as ProjectKind[])
+      .filter((k) => k !== "hardware" && families[k].match.test(text))
+      .sort(
+        (a, b) =>
+          text.search(families[a].match) - text.search(families[b].match),
+      );
+  // Give the requested object precedence over equipment named in the background.
+  const task = brief.match(
+    /\b(?:build|design|make|create|need|want|replace|develop)\b[^.!?\n]*/i,
+  )?.[0];
+  const candidates = [
+    ...new Set([...(task ? matches(task) : []), ...matches(brief)]),
+  ];
+  if (candidates.length) return candidates;
+  if (/\b(payload|endurance|flight|mission|aircraft|drone)\b/i.test(brief))
+    return [];
+  return families.hardware.match.test(brief) || task ? ["hardware"] : [];
 }

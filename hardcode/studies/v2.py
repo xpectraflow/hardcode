@@ -13,6 +13,10 @@ class Input(Spec):
 
 def solve(s, o):
     n = len(s.source_signals)
+    require(
+        all(v.strip() == v for v in s.source_signals + s.destination_signals),
+        "Invalid whitespace in signal",
+    )
     distinct(s.source_signals)
     distinct(s.destination_signals)
     require(

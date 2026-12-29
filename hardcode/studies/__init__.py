@@ -2,6 +2,7 @@
 
 import csv
 import json
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated
 
@@ -10,6 +11,11 @@ from pydantic import BaseModel, ConfigDict, Field
 Positive = Annotated[float, Field(gt=0, le=1e9)]
 Nonnegative = Annotated[float, Field(ge=0, le=1e9)]
 Name = Annotated[str, Field(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_. -]{0,47}$")]
+
+
+def dec(value):
+    """Compare dimensions at the shortest round-trip decimal representation."""
+    return Decimal(str(value))
 
 
 class Spec(BaseModel):

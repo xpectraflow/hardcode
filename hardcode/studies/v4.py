@@ -2,7 +2,7 @@ from math import sqrt
 
 from pydantic import Field
 
-from . import Name, Positive, Spec, distinct
+from . import Name, Positive, Spec, dec, distinct
 
 
 class Duct(Spec):
@@ -28,7 +28,21 @@ def solve(s, o):
         area = d.width_mm * d.height_mm / 1e6
         velocity = sqrt(2 * s.pressure_budget_Pa / (s.density_kg_m3 * d.total_loss_K))
         mass = s.density_kg_m3 * velocity * area
-        heat = mass * s.air_cp_J_kgK * s.air_rise_K
+        flux = (
+            dec(d.width_mm)
+            * dec(d.height_mm)
+            / 1000000
+            * dec(s.air_cp_J_kgK)
+            * dec(s.air_rise_K)
+        )
+        heat2 = (
+            2
+            * dec(s.pressure_budget_Pa)
+            * dec(s.density_kg_m3)
+            * flux**2
+            / dec(d.total_loss_K)
+        )
+        heat = float(heat2.sqrt())
         rows.append(
             {
                 "id": d.id,
@@ -37,7 +51,7 @@ def solve(s, o):
                 "mass_kg_s": mass,
                 "air_capacity_W": heat,
                 "required_Pa": s.pressure_budget_Pa * (s.required_W / heat) ** 2,
-                "meets_air_budget": heat >= s.required_W,
+                "meets_air_budget": heat2 >= dec(s.required_W) ** 2,
             }
         )
     o.table("ducts", rows)

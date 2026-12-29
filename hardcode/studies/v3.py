@@ -74,7 +74,12 @@ def solve(s, o):
         )
     o.table("sweep", rows)
     plot(
-        o, "camber", "Wheel travel (mm)", "Camber, positive outboard (degrees)", series
+        o,
+        "camber",
+        "Wheel travel (mm)",
+        "Camber, positive outboard (degrees)",
+        series,
+        [r["warning_at_mm"] for r in result],
     )
     return o.result(
         "joint flags" if any(r["warning_at_mm"] for r in result) else "sampled",

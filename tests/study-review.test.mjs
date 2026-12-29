@@ -73,3 +73,43 @@ probe(
 const { variants } = JSON.parse(example("M5")).inputs;
 variants[1].width_mm = 100.1;
 probe("M5", { variants, stop_travel_mm: 20.099999999999998 }, "rework");
+
+probe("V1", { board_width_mm: 110.4, plug_reach_mm: 21.8 }, "candidate", (v) =>
+  assert.equal(v.right_gap_mm, 3),
+);
+probe(
+  "V2",
+  {
+    source_signals: ["Data", "Data ", "Enable"],
+    destination_signals: ["Data ", "Data", "Enable"],
+  },
+  null,
+);
+probe("V3", { joint_swing_limit_deg: 15 }, "sampled");
+probe(
+  "V4",
+  {
+    required_W: 1458,
+    ducts: [
+      { id: "A", width_mm: 100, height_mm: 81, total_loss_K: 2 },
+      { id: "B", width_mm: 80, height_mm: 60, total_loss_K: 2.5 },
+    ],
+  },
+  "compare",
+  (v) => assert.equal(v[0].air_capacity_W, 1458),
+);
+probe(
+  "V5",
+  {
+    first_stop_mm: 700.3,
+    pitch_mm: 25.1,
+    drivers: [{ id: "A", min_mm: 770.6, max_mm: 781.6 }],
+  },
+  "candidate",
+);
+probe(
+  "V5",
+  { drivers: [{ id: "A", min_mm: 770, max_mm: 774 }] },
+  "rework",
+  (v) => assert.equal(v[0].action, "reduce scatter"),
+);

@@ -12,7 +12,7 @@ export const invalid = {
 };
 export function check(a, x, y, file) {
   a.ok(Math.abs(x[0].bump_deg) < 1e-7);
-  a.equal(x[0].warning_at_mm.length, 0);
+  a.match(file("camber.svg").toString(),/joint limit at/);a.equal(x[0].warning_at_mm.length, 0);
   a.ok(x[1].bump_deg > 0);
   a.ok(y[1].bump_deg > x[1].bump_deg);
   a.ok(y[1].warning_at_mm.length > 0);

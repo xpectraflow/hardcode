@@ -1,4 +1,4 @@
-from . import Positive, Spec, require
+from . import Positive, Spec, dec, require
 from .draw import drawing
 
 
@@ -19,9 +19,10 @@ def solve(s, o):
     b, c = s.board_width_mm, s.board_height_mm
     x, y = s.screen_width_mm, s.screen_height_mm
     require(x < b and y < c, "Invalid display aperture")
-    right = (w - b) / 2 - s.plug_reach_mm
-    vertical = (h - c) / 2
-    ok = min(right, vertical) >= s.min_gap_mm
+    right = (dec(w) - dec(b)) / 2 - dec(s.plug_reach_mm)
+    vertical = (dec(h) - dec(c)) / 2
+    ok = min(right, vertical) >= dec(s.min_gap_mm)
+    right, vertical = float(right), float(vertical)
     values = {"right_gap_mm": right, "vertical_gap_mm": vertical, "fit": ok}
     drawing(
         o,

@@ -39,3 +39,5 @@ Automotive handoff after d3f3e1b. Each .tools/ID-study.log exited 0. Next run re
 | S5 | Doubling exposure exhausts angular error budget | CLI pass |
 
 Student handoff after 7f4552d. Each .tools/ID-study.log exited 0. Next review model limits and add Studio access.
+
+Automotive review of 7f4552d. See .tools/auditV. Fixed decimal boundaries at clearance, thermal budget and reach, distinct wiring labels, clipped interference, plotted joint warnings and cockpit advice. Re-ran all automotive and accumulated reviewer cases in .tools/auto-repairs.log, 23 passed, exit 0.

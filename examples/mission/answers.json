@@ -1,0 +1,21 @@
+{
+  "objective": "Synthetic imaging bench study",
+  "payloadKind": "imaging",
+  "imagingMode": "stationary",
+  "payloadBasis": "Sensor assembly including enclosure",
+  "payloadMass": "0.2 kg",
+  "concurrency": "same-trip",
+  "platform": "compare",
+  "stability": "1 degree pointing error during dwell",
+  "routeBasis": "total route",
+  "routeDistance": "3 km",
+  "duration": "15 minutes",
+  "stationaryDwell": "5 minutes over one point, drift below 1 m",
+  "site": "Synthetic proving ground",
+  "siteElevation": "100 m MSL",
+  "operatingHeight": "15 m AGL",
+  "imagingGoal": "Resolve a laboratory target",
+  "weather": "Dry, still, 20 C",
+  "shipCity": "Bengaluru",
+  "shipPin": "560001"
+}

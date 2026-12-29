@@ -1,0 +1,119 @@
+[
+  {
+    "zip": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521265697\\runs\\studies\\3d720cfd-4d5a-4c35-9861-49f3d879a223\\study.zip",
+    "sha256": "2f38563eee8bf5193e082bbf3ce21bc92735ea345dea7f7a2b374ee2fa2b902e",
+    "commit": "9002caac586e76ed97fac4c0c24e61929ff495df",
+    "mode": "replay",
+    "brief": "747b510d02b1702a150917df65480ebe37c957950afa5c987604808fae13cae5",
+    "extracted": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521265697\\unpacked0",
+    "verified": "Verified 113 entries. Engineering study only.",
+    "pilot": [
+      {
+        "provider": "recording",
+        "thickness": 4,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x4",
+          "checks": {
+            "SHELF-DEFLECTION": false,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "32ef4f2345b0ce3bbb7a472dd67ffc40eb6702e460bb15f8798f04b6be785347",
+          "analysis": {
+            "deflection_mm": 12.228260869565222,
+            "stress_mpa": 56.24999999999999,
+            "step_sha256": "32ef4f2345b0ce3bbb7a472dd67ffc40eb6702e460bb15f8798f04b6be785347"
+          },
+          "bom": {
+            "sku": "AL-300x100x4",
+            "quantity": 1,
+            "stock": {
+              "available": 2,
+              "price_usd": 9
+            },
+            "step_sha256": "32ef4f2345b0ce3bbb7a472dd67ffc40eb6702e460bb15f8798f04b6be785347"
+          }
+        }
+      },
+      {
+        "provider": "recording",
+        "thickness": 8,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x8",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": false
+          },
+          "step_sha256": "874383fd87a6e6956416001ae866a3b49200e7753ab6b94a59c7bcde3fb09fbf",
+          "analysis": {
+            "deflection_mm": 1.5285326086956528,
+            "stress_mpa": 14.062499999999998,
+            "step_sha256": "874383fd87a6e6956416001ae866a3b49200e7753ab6b94a59c7bcde3fb09fbf"
+          },
+          "bom": {
+            "sku": "AL-300x100x8",
+            "quantity": 1,
+            "stock": {
+              "available": 0,
+              "price_usd": 17
+            },
+            "step_sha256": "874383fd87a6e6956416001ae866a3b49200e7753ab6b94a59c7bcde3fb09fbf"
+          }
+        }
+      },
+      {
+        "provider": "recording",
+        "thickness": 10,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "9e7ae74a59cdbb9ae8a4361d34b593d9b7ecbed2d4e1e5a70c8078a0d1454247",
+          "analysis": {
+            "deflection_mm": 0.7826086956521744,
+            "stress_mpa": 9,
+            "step_sha256": "9e7ae74a59cdbb9ae8a4361d34b593d9b7ecbed2d4e1e5a70c8078a0d1454247"
+          },
+          "bom": {
+            "sku": "AL-300x100x10",
+            "quantity": 1,
+            "stock": {
+              "available": 1,
+              "price_usd": 21
+            },
+            "step_sha256": "9e7ae74a59cdbb9ae8a4361d34b593d9b7ecbed2d4e1e5a70c8078a0d1454247"
+          }
+        }
+      }
+    ],
+    "rebuild": {
+      "status": "awaiting_review",
+      "passed": true,
+      "attempts": [
+        {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "e3c0b1fc36ffab7b416a77fb05dbb7c028950d415ef06d6fab036e8de25b73f4",
+          "deflection_mm": "0.78260869565217391304347826086956521739130434782609",
+          "stress_mpa": "9"
+        }
+      ]
+    }
+  }
+]

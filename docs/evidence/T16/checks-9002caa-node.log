@@ -1,0 +1,646 @@
+TAP version 13
+# Subtest: worker responses reject invalid dimensions and nonfinite results
+ok 1 - worker responses reject invalid dimensions and nonfinite results
+  ---
+  duration_ms: 18.0816
+  type: 'test'
+  ...
+# Subtest: previous Windows paths, one review and missing evidence
+ok 2 - previous Windows paths, one review and missing evidence
+  ---
+  duration_ms: 39.0426
+  type: 'test'
+  ...
+# Subtest: role boundary and replay with real local workers
+ok 3 - role boundary and replay with real local workers
+  ---
+  duration_ms: 8503.1385
+  type: 'test'
+  ...
+# Subtest: reopens the native fixture, assembly STEP and individual STEP exports
+ok 4 - reopens the native fixture, assembly STEP and individual STEP exports
+  ---
+  duration_ms: 4680.9679
+  type: 'test'
+  ...
+# Subtest: reports displaced mount, missing part and orphan BOM row and preserves the rejected attempt
+ok 5 - reports displaced mount, missing part and orphan BOM row and preserves the rejected attempt
+  ---
+  duration_ms: 4832.3607
+  type: 'test'
+  ...
+# Subtest: detects positive-volume interference while exact contact is allowed
+ok 6 - detects positive-volume interference while exact contact is allowed
+  ---
+  duration_ms: 1963.0529
+  type: 'test'
+  ...
+# Subtest: reports an unavailable worker as an execution error
+ok 7 - reports an unavailable worker as an execution error
+  ---
+  duration_ms: 119.6203
+  type: 'test'
+  ...
+# Subtest: no seating on a bore
+ok 8 - no seating on a bore
+  ---
+  duration_ms: 3163.3479
+  type: 'test'
+  ...
+# Subtest: validate through CLI, reject mutations and retry
+ok 9 - validate through CLI, reject mutations and retry
+  ---
+  duration_ms: 4346.2515
+  type: 'test'
+  ...
+# Subtest: shortlists Bengaluru from published machine dimensions and labels the RFQ UNSENT
+ok 10 - shortlists Bengaluru from published machine dimensions and labels the RFQ UNSENT
+  ---
+  duration_ms: 218.2325
+  type: 'test'
+  ...
+# Subtest: records Delhi machine evidence and order quantity gaps for the same BOM
+ok 11 - records Delhi machine evidence and order quantity gaps for the same BOM
+  ---
+  duration_ms: 313.0132
+  type: 'test'
+  ...
+# Subtest: rejects a verified assembly that exceeds every published Bengaluru machine envelope
+ok 12 - rejects a verified assembly that exceeds every published Bengaluru machine envelope
+  ---
+  duration_ms: 2487.2838
+  type: 'test'
+  ...
+# Subtest: records a missing drawing, protects the failed attempt, and allows a fresh retry
+ok 13 - records a missing drawing, protects the failed attempt, and allows a fresh retry
+  ---
+  duration_ms: 679.5116
+  type: 'test'
+  ...
+# Subtest: rejects a modified export and a rehashed drawing with inconsistent callouts
+ok 14 - rejects a modified export and a rehashed drawing with inconsistent callouts
+  ---
+  duration_ms: 628.3142
+  type: 'test'
+  ...
+# Subtest: rejects a rehashed BOM that disagrees with the approved make/buy list
+ok 15 - rejects a rehashed BOM that disagrees with the approved make/buy list
+  ---
+  duration_ms: 353.9392
+  type: 'test'
+  ...
+# Subtest: a passing label cannot override a contradictory BOM finding
+ok 16 - a passing label cannot override a contradictory BOM finding
+  ---
+  duration_ms: 331.071
+  type: 'test'
+  ...
+# Subtest: raw brief opens a short interview and survives process restart
+ok 17 - raw brief opens a short interview and survives process restart
+  ---
+  duration_ms: 1464.9764
+  type: 'test'
+  ...
+# Subtest: corridor and stationary imaging ask different questions and reopen platform and stability
+ok 18 - corridor and stationary imaging ask different questions and reopen platform and stability
+  ---
+  duration_ms: 2760.36
+  type: 'test'
+  ...
+# Subtest: cargo branch and derived trip-average speed use the explicit scenario
+ok 19 - cargo branch and derived trip-average speed use the explicit scenario
+  ---
+  duration_ms: 1969.201
+  type: 'test'
+  ...
+# Subtest: shipping changes affect sourcing only and site elevation preserves offers
+ok 20 - shipping changes affect sourcing only and site elevation preserves offers
+  ---
+  duration_ms: 3103.7158
+  type: 'test'
+  ...
+# Subtest: unknown and disputed thresholds get distinct decisions and stale digests are refused
+ok 21 - unknown and disputed thresholds get distinct decisions and stale digests are refused
+  ---
+  duration_ms: 4714.8057
+  type: 'test'
+  ...
+# Subtest: no blockers permits confirmation for a prescribed platform outside imaging
+ok 22 - no blockers permits confirmation for a prescribed platform outside imaging
+  ---
+  duration_ms: 4678.775
+  type: 'test'
+  ...
+# Subtest: untrusted brief, attachments and answers remain data in JSON and StrictDoc
+ok 23 - untrusted brief, attachments and answers remain data in JSON and StrictDoc
+  ---
+  duration_ms: 1484.6665
+  type: 'test'
+  ...
+# Subtest: concurrent edits using the same digest publish once and are importable
+ok 24 - concurrent edits using the same digest publish once and are importable
+  ---
+  duration_ms: 484.2118
+  type: 'test'
+  ...
+# Subtest: spelled duration preserves its source
+ok 25 - spelled duration preserves its source
+  ---
+  duration_ms: 341.7814
+  type: 'test'
+  ...
+# Subtest: dwell cannot exceed available mission time
+ok 26 - dwell cannot exceed available mission time
+  ---
+  duration_ms: 3684.114
+  type: 'test'
+  ...
+# (node:12656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CLI recovers a worker killed between staging and publish and fences every replay
+ok 27 - CLI recovers a worker killed between staging and publish and fences every replay
+  ---
+  duration_ms: 5360.8276
+  type: 'test'
+  ...
+# Subtest: CLI invalidates only declared dependents on evidence revision or modified output
+ok 28 - CLI invalidates only declared dependents on evidence revision or modified output
+  ---
+  duration_ms: 12247.8719
+  type: 'test'
+  ...
+# Subtest: importable API validates the DAG, retries failures, renews and cancels leases
+ok 29 - importable API validates the DAG, retries failures, renews and cancels leases
+  ---
+  duration_ms: 272.2788
+  type: 'test'
+  ...
+# Subtest: confirmation gates a fixture, rework is visible and evidence goes stale
+ok 30 - confirmation gates a fixture, rework is visible and evidence goes stale
+  ---
+  duration_ms: 27284.2594
+  type: 'test'
+  ...
+# Subtest: case CLI independently verifies mass and energy at the inclusive capacity boundary
+ok 31 - case CLI independently verifies mass and energy at the inclusive capacity boundary
+  ---
+  duration_ms: 325.1349
+  type: 'test'
+  ...
+# Subtest: case CLI rejects inconsistent evidence
+    # Subtest: grams reported as kilograms
+    ok 1 - grams reported as kilograms
+      ---
+      duration_ms: 108.4817
+      type: 'test'
+      ...
+    # Subtest: kilograms put in a gram field
+    ok 2 - kilograms put in a gram field
+      ---
+      duration_ms: 115.7264
+      type: 'test'
+      ...
+    # Subtest: unit field replaced
+    ok 3 - unit field replaced
+      ---
+      duration_ms: 115.141
+      type: 'test'
+      ...
+    # Subtest: double counted energy
+    ok 4 - double counted energy
+      ---
+      duration_ms: 116.0874
+      type: 'test'
+      ...
+    # Subtest: missing required part
+    ok 5 - missing required part
+      ---
+      duration_ms: 106.696
+      type: 'test'
+      ...
+    # Subtest: missing part mass
+    ok 6 - missing part mass
+      ---
+      duration_ms: 116.9666
+      type: 'test'
+      ...
+    # Subtest: extra part
+    ok 7 - extra part
+      ---
+      duration_ms: 162.6366
+      type: 'test'
+      ...
+    # Subtest: duplicate part ID
+    ok 8 - duplicate part ID
+      ---
+      duration_ms: 250.0056
+      type: 'test'
+      ...
+    # Subtest: duplicate required ID
+    ok 9 - duplicate required ID
+      ---
+      duration_ms: 225.5239
+      type: 'test'
+      ...
+    # Subtest: duplicate phase ID
+    ok 10 - duplicate phase ID
+      ---
+      duration_ms: 269.7826
+      type: 'test'
+      ...
+    # Subtest: blank ID
+    ok 11 - blank ID
+      ---
+      duration_ms: 286.4163
+      type: 'test'
+      ...
+    # Subtest: zero seconds
+    ok 12 - zero seconds
+      ---
+      duration_ms: 270.2312
+      type: 'test'
+      ...
+    # Subtest: negative watts
+    ok 13 - negative watts
+      ---
+      duration_ms: 231.5704
+      type: 'test'
+      ...
+    # Subtest: quoted numeric value
+    ok 14 - quoted numeric value
+      ---
+      duration_ms: 257.245
+      type: 'test'
+      ...
+    # Subtest: boolean number
+    ok 15 - boolean number
+      ---
+      duration_ms: 255.5381
+      type: 'test'
+      ...
+    # Subtest: integer verdict
+    ok 16 - integer verdict
+      ---
+      duration_ms: 262.8083
+      type: 'test'
+      ...
+    # Subtest: stale STEP digest
+    ok 17 - stale STEP digest
+      ---
+      duration_ms: 246.8629
+      type: 'test'
+      ...
+    1..17
+ok 32 - case CLI rejects inconsistent evidence
+  ---
+  duration_ms: 3404.2616
+  type: 'test'
+  ...
+# Subtest: case CLI rejects nonfinite numbers and duplicate JSON keys
+ok 33 - case CLI rejects nonfinite numbers and duplicate JSON keys
+  ---
+  duration_ms: 1038.111
+  type: 'test'
+  ...
+# Subtest: CLI returns a usage error for an unexpected second argument
+ok 34 - CLI returns a usage error for an unexpected second argument
+  ---
+  duration_ms: 271.2274
+  type: 'test'
+  ...
+# Subtest: shelf CLI independently verifies the historical run and rejects mutations
+    # Subtest: baseline checks reproduce all four attempts
+    ok 1 - baseline checks reproduce all four attempts
+      ---
+      duration_ms: 527.8257
+      type: 'test'
+      ...
+    # Subtest: stale STEP from another revision fails its digest
+    ok 2 - stale STEP from another revision fails its digest
+      ---
+      duration_ms: 455.2044
+      type: 'test'
+      ...
+    # Subtest: permuted STEP revisions fail even when every digest is updated
+    ok 3 - permuted STEP revisions fail even when every digest is updated
+      ---
+      duration_ms: 500.3869
+      type: 'test'
+      ...
+    # Subtest: permuted geometric axes fail with fresh digests and the same total volume
+    ok 4 - permuted geometric axes fail with fresh digests and the same total volume
+      ---
+      duration_ms: 513.418
+      type: 'test'
+      ...
+    # Subtest: passing summary with failing raw beam output
+    ok 5 - passing summary with failing raw beam output
+      ---
+      duration_ms: 413.8204
+      type: 'test'
+      ...
+    # Subtest: passing summary with zero available stock
+    ok 6 - passing summary with zero available stock
+      ---
+      duration_ms: 500.08
+      type: 'test'
+      ...
+    # Subtest: passing summary with an over-budget price
+    ok 7 - passing summary with an over-budget price
+      ---
+      duration_ms: 439.7316
+      type: 'test'
+      ...
+    # Subtest: inconsistent geometry report
+    ok 8 - inconsistent geometry report
+      ---
+      duration_ms: 426.2286
+      type: 'test'
+      ...
+    # Subtest: inconsistent inspection report
+    ok 9 - inconsistent inspection report
+      ---
+      duration_ms: 280.7742
+      type: 'test'
+      ...
+    1..9
+ok 35 - shelf CLI independently verifies the historical run and rejects mutations
+  ---
+  duration_ms: 4061.2418
+  type: 'test'
+  ...
+# Subtest: CLI reproduces independent coupon and mission benchmarks with refinement evidence
+ok 36 - CLI reproduces independent coupon and mission benchmarks with refinement evidence
+  ---
+  duration_ms: 764.3619
+  type: 'test'
+  ...
+# Subtest: failed numerical check preserves raw evidence and corrected case retries in a new directory
+ok 37 - failed numerical check preserves raw evidence and corrected case retries in a new directory
+  ---
+  duration_ms: 1481.2549
+  type: 'test'
+  ...
+# Subtest: unsupported boundaries and unavailable solver both block the numerical claim
+ok 38 - unsupported boundaries and unavailable solver both block the numerical claim
+  ---
+  duration_ms: 217.4025
+  type: 'test'
+  ...
+# Subtest: unseen and original briefs ask before assigning a platform or operating geography
+ok 39 - unseen and original briefs ask before assigning a platform or operating geography
+  ---
+  duration_ms: 3795.3741
+  type: 'test'
+  ...
+# Subtest: contradictory cargo thresholds gate the mission until corrected and reviewed
+ok 40 - contradictory cargo thresholds gate the mission until corrected and reviewed
+  ---
+  duration_ms: 2298.562
+  type: 'test'
+  ...
+# Subtest: intake resumes exactly once after the CLI exits before journal publication
+ok 41 - intake resumes exactly once after the CLI exits before journal publication
+  ---
+  duration_ms: 1068.0577
+  type: 'test'
+  ...
+# Subtest: payload and imaging edits reopen affected downstream decisions
+ok 42 - payload and imaging edits reopen affected downstream decisions
+  ---
+  duration_ms: 3450.0625
+  type: 'test'
+  ...
+# Subtest: delivery and operating altitude invalidate different work and unknown shipping stays unknown
+ok 43 - delivery and operating altitude invalidate different work and unknown shipping stays unknown
+  ---
+  duration_ms: 5700.6962
+  type: 'test'
+  ...
+# Subtest: prescribed unsupported platforms cannot start a synthetic study
+ok 44 - prescribed unsupported platforms cannot start a synthetic study
+  ---
+  duration_ms: 5166.8069
+  type: 'test'
+  ...
+# Subtest: a hard platform exclusion cannot silently qualify for the synthetic study
+ok 45 - a hard platform exclusion cannot silently qualify for the synthetic study
+  ---
+  duration_ms: 1881.5103
+  type: 'test'
+  ...
+# Subtest: a stale published study retains delivery impacts after the new digest is confirmed
+ok 46 - a stale published study retains delivery impacts after the new digest is confirmed
+  ---
+  duration_ms: 34970.3444
+  type: 'test'
+  ...
+# Subtest: packaging preserves raw evidence and the verifier works on its own
+ok 47 - packaging preserves raw evidence and the verifier works on its own
+  ---
+  duration_ms: 820.1619
+  type: 'test'
+  ...
+# Subtest: missing shelf evidence blocks publication
+ok 48 - missing shelf evidence blocks publication
+  ---
+  duration_ms: 335.7983
+  type: 'test'
+  ...
+# Subtest: modified shelf evidence blocks publication
+ok 49 - modified shelf evidence blocks publication
+  ---
+  duration_ms: 448.818
+  type: 'test'
+  ...
+# Subtest: optional study trees cannot follow directory links
+ok 50 - optional study trees cannot follow directory links
+  ---
+  duration_ms: 593.3611
+  type: 'test'
+  ...
+# Subtest: stale run state and inconsistent events block publication
+ok 51 - stale run state and inconsistent events block publication
+  ---
+  duration_ms: 888.5339
+  type: 'test'
+  ...
+# Subtest: same verdict and refreshed hash cannot hide a wrong beam result
+ok 52 - same verdict and refreshed hash cannot hide a wrong beam result
+  ---
+  duration_ms: 313.6313
+  type: 'test'
+  ...
+# Subtest: independent verifier rejects mutations before creating an extraction folder
+ok 53 - independent verifier rejects mutations before creating an extraction folder
+  ---
+  duration_ms: 3209.0206
+  type: 'test'
+  ...
+# Subtest: imports the two evidenced manufacturer parts in native Node
+ok 54 - imports the two evidenced manufacturer parts in native Node
+  ---
+  duration_ms: 131.0377
+  type: 'test'
+  ...
+# Subtest: rejects invented catalog IDs, missing evidence and nonmanufacturer provenance
+ok 55 - rejects invented catalog IDs, missing evidence and nonmanufacturer provenance
+  ---
+  duration_ms: 439.8176
+  type: 'test'
+  ...
+# Subtest: rejects invalid offers through the CLI
+    # Subtest: invented part
+    ok 1 - invented part
+      ---
+      duration_ms: 182.7701
+      type: 'test'
+      ...
+    # Subtest: incompatible data interface
+    ok 2 - incompatible data interface
+      ---
+      duration_ms: 283.6692
+      type: 'test'
+      ...
+    # Subtest: incompatible mass
+    ok 3 - incompatible mass
+      ---
+      duration_ms: 279.4982
+      type: 'test'
+      ...
+    # Subtest: expired at evaluation instant
+    ok 4 - expired at evaluation instant
+      ---
+      duration_ms: 260.9295
+      type: 'test'
+      ...
+    # Subtest: out of stock
+    ok 5 - out of stock
+      ---
+      duration_ms: 269.9262
+      type: 'test'
+      ...
+    # Subtest: insufficient stock
+    ok 6 - insufficient stock
+      ---
+      duration_ms: 278.9017
+      type: 'test'
+      ...
+    # Subtest: wrong PIN
+    ok 7 - wrong PIN
+      ---
+      duration_ms: 230.6586
+      type: 'test'
+      ...
+    # Subtest: different quantity
+    ok 8 - different quantity
+      ---
+      duration_ms: 122.7009
+      type: 'test'
+      ...
+    # Subtest: late delivery
+    ok 9 - late delivery
+      ---
+      duration_ms: 130.2265
+      type: 'test'
+      ...
+    # Subtest: fixture in live validation
+    ok 10 - fixture in live validation
+      ---
+      duration_ms: 128.2375
+      type: 'test'
+      ...
+    1..10
+ok 56 - rejects invalid offers through the CLI
+  ---
+  duration_ms: 2302.0233
+  type: 'test'
+  ...
+# Subtest: unknown technical or commercial data blocks eligibility
+ok 57 - unknown technical or commercial data blocks eligibility
+  ---
+  duration_ms: 408.6396
+  type: 'test'
+  ...
+# Subtest: compares the same requirements with different shipping terms by city
+ok 58 - compares the same requirements with different shipping terms by city
+  ---
+  duration_ms: 133.219
+  type: 'test'
+  ...
+# Subtest: returns an unresolved live comparison and does not accept fixture relabelling
+ok 59 - returns an unresolved live comparison and does not accept fixture relabelling
+  ---
+  duration_ms: 390.3405
+  type: 'test'
+  ...
+# Subtest: retry ranks a replacement after a failed city comparison and preserves the original record
+ok 60 - retry ranks a replacement after a failed city comparison and preserves the original record
+  ---
+  duration_ms: 549.2205
+  type: 'test'
+  ...
+# Subtest: serves the local workspace and refuses confirmation without a T04 adapter
+ok 61 - serves the local workspace and refuses confirmation without a T04 adapter
+  ---
+  duration_ms: 204.371
+  type: 'test'
+  ...
+# Subtest: lists real-format revisions, timeline and exact evidence with reloadable endpoints
+ok 62 - lists real-format revisions, timeline and exact evidence with reloadable endpoints
+  ---
+  duration_ms: 357.1136
+  type: 'test'
+  ...
+# Subtest: flags changes and missing evidence, and keeps unaffected check history
+ok 63 - flags changes and missing evidence, and keeps unaffected check history
+  ---
+  duration_ms: 111.0951
+  type: 'test'
+  ...
+# Subtest: a running shelf report reloads when the producer publishes a revision
+ok 64 - a running shelf report reloads when the producer publishes a revision
+  ---
+  duration_ms: 95.3248
+  type: 'test'
+  ...
+# Subtest: keeps private paths, Windows junctions and cross-origin mutations out of the API
+ok 65 - keeps private paths, Windows junctions and cross-origin mutations out of the API
+  ---
+  duration_ms: 42.2398
+  type: 'test'
+  ...
+# Subtest: forwards the exact brief and digest and lets the adapter decide confirmations
+ok 66 - forwards the exact brief and digest and lets the adapter decide confirmations
+  ---
+  duration_ms: 15.8211
+  type: 'test'
+  ...
+# Subtest: parses binary STL even when the header begins with solid
+ok 67 - parses binary STL even when the header begins with solid
+  ---
+  duration_ms: 0.6647
+  type: 'test'
+  ...
+# Subtest: reads review artifacts and a failed check from HARDCODE_RUNS
+ok 68 - reads review artifacts and a failed check from HARDCODE_RUNS
+  ---
+  duration_ms: 520.1592
+  type: 'test'
+  ...
+# Run d41a278d37fd4b41a356d13edd5f78d1, revision 1: SHELF-DEFLECTION, rev-1/analysis.json, rev-1/preview.stl
+# Subtest: synthetic budget under substitution, impossible input and retry
+ok 69 - synthetic budget under substitution, impossible input and retry
+  ---
+  duration_ms: 609.8216
+  type: 'test'
+  ...
+1..69
+# tests 105
+# suites 0
+# pass 105
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191077.7839

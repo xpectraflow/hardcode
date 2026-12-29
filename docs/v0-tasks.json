@@ -45,7 +45,7 @@
       "acceptance": "Initial brief cannot select a platform. Hover imaging and corridor mapping prompt different questions. Changing delivery city reopens sourcing only unless dependencies change.",
       "scope": "src/intake.ts, hardcode/intake.py, tests/intake.*, examples/intake/*",
       "verify": "node --test tests/intake.test.mjs",
-      "state": "passed CLI interview"
+      "state": "Passed CLI and Studio interview including restart and stale answer rejection"
     },
     {
       "id": "T05",
@@ -82,7 +82,7 @@
       "acceptance": "Live model proposes a plan, calls a worker, receives a failure and revises. Recorded replay runs offline. Scripted replay cannot count as live.",
       "scope": "src/agent.ts, hardcode/agent.py, tests/agent.*, examples/agent/*",
       "verify": "node --test tests/agent.test.mjs",
-      "state": "passed shelf pilot"
+      "state": "Passed three live Codex shelf trials at 9002caa. Other discipline planners pending"
     },
     {
       "id": "T08",
@@ -122,7 +122,7 @@
       "acceptance": "Compare against known solutions, refine time step and mesh, verify load balance. Invalid boundary conditions or missing solver block the claim.",
       "scope": "src/physics.ts, hardcode/physics.py, tests/physics.*, examples/physics/*",
       "verify": "node --test tests/physics.test.mjs",
-      "state": "passed coupon and prescribed mission only"
+      "state": "Blocked for physical mount. Coupon mesh, refinement and prescribed energy tests passed"
     },
     {
       "id": "T11",
@@ -148,7 +148,7 @@
       "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats.",
       "scope": "src/studio.ts, studio/*, tests/studio.test.mjs",
       "verify": "node --test tests/studio.test.mjs",
-      "state": "List and detail now agree on accepted and stale, eight tests passed"
+      "state": "Passed local intake and saved shelf review. Full study dispatch and review still use CLI"
     },
     {
       "id": "T13",
@@ -163,7 +163,7 @@
       "acceptance": "Force two failures from different disciplines. The agent changes relevant variables, reruns affected checks and retains rejected attempts.",
       "scope": "src/mission.ts, hardcode/mission.py, tests/mission.*, examples/mission/*",
       "verify": "node --test tests/mission.test.mjs",
-      "state": "Integrated synthetic replay passed, live reruns pending"
+      "state": "Passed live shelf feedback and separate fixture replay, vehicle integration blocked"
     },
     {
       "id": "T14",
@@ -177,7 +177,7 @@
       "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim.",
       "scope": "hardcode/release.py, hardcode/verify_release.py, tests/release.test.mjs",
       "verify": "node --test tests/release.test.mjs",
-      "state": "Cross-checks BOM, packets, trial evidence, drawing hashes and energy. Mutation suite passed"
+      "state": "Passed study packaging, verified extraction and mutation tests. Full system trace blocked"
     },
     {
       "id": "T15",
@@ -189,7 +189,7 @@
       "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently.",
       "scope": "tests/redteam.test.mjs, docs/evidence/T15",
       "verify": "node --test tests/redteam.test.mjs",
-      "state": "Passed eight acceptance regressions and three live shelf planner trials. Final archive repair ready"
+      "state": "Passed eight red-team regressions, three clean live planner trials and one replay at 9002caa"
     },
     {
       "id": "T16",
@@ -201,7 +201,7 @@
       "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label.",
       "scope": "scripts/reproduce.mjs, docs/evidence/T16, docs/ledger.md, README.md",
       "verify": "node scripts/reproduce.mjs",
-      "state": "Final independent finding reproduced, repaired and tested. Clean rerun pending"
+      "state": "Passed clean supported benchmark at 9002caa. See docs/v0-verification.md for production blockers"
     }
   ],
   "integrationOwner": "Astra"

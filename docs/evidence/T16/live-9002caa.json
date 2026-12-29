@@ -1,0 +1,353 @@
+[
+  {
+    "zip": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\runs\\studies\\89a5d2c2-b655-4c12-8746-90141eeb025e\\study.zip",
+    "sha256": "e7ecc85fbd0eaa790ca11e4ae12c5f2010b2df1fdd03edaac7e991787b47f7f9",
+    "commit": "9002caac586e76ed97fac4c0c24e61929ff495df",
+    "mode": "live",
+    "brief": "e9e746b943af8a87c96d8729f7350f117bd6f1847a0e1d9d53cbd412f3e6fee9",
+    "extracted": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\unpacked1",
+    "verified": "Verified 113 entries. Engineering study only.",
+    "pilot": [
+      {
+        "provider": "codex",
+        "thickness": 4,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x4",
+          "checks": {
+            "SHELF-DEFLECTION": false,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "294529aa0bc725211f47ed58b98c5a5ba29f6bb48d096c49e7f3e8306658b352",
+          "analysis": {
+            "deflection_mm": 12.228260869565222,
+            "stress_mpa": 56.24999999999999,
+            "step_sha256": "294529aa0bc725211f47ed58b98c5a5ba29f6bb48d096c49e7f3e8306658b352"
+          },
+          "bom": {
+            "sku": "AL-300x100x4",
+            "quantity": 1,
+            "stock": {
+              "available": 2,
+              "price_usd": 9
+            },
+            "step_sha256": "294529aa0bc725211f47ed58b98c5a5ba29f6bb48d096c49e7f3e8306658b352"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 8,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x8",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": false
+          },
+          "step_sha256": "71938fddc6541834922a2ba856e2d25c716c1d1cb879a035bff3a4a52f1d4e57",
+          "analysis": {
+            "deflection_mm": 1.5285326086956528,
+            "stress_mpa": 14.062499999999998,
+            "step_sha256": "71938fddc6541834922a2ba856e2d25c716c1d1cb879a035bff3a4a52f1d4e57"
+          },
+          "bom": {
+            "sku": "AL-300x100x8",
+            "quantity": 1,
+            "stock": {
+              "available": 0,
+              "price_usd": 17
+            },
+            "step_sha256": "71938fddc6541834922a2ba856e2d25c716c1d1cb879a035bff3a4a52f1d4e57"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 10,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "3ecdca8e064914878a6f7ef24c791d7047032f98c990f4a34832d2a7a9461f8f",
+          "analysis": {
+            "deflection_mm": 0.7826086956521744,
+            "stress_mpa": 9,
+            "step_sha256": "3ecdca8e064914878a6f7ef24c791d7047032f98c990f4a34832d2a7a9461f8f"
+          },
+          "bom": {
+            "sku": "AL-300x100x10",
+            "quantity": 1,
+            "stock": {
+              "available": 1,
+              "price_usd": 21
+            },
+            "step_sha256": "3ecdca8e064914878a6f7ef24c791d7047032f98c990f4a34832d2a7a9461f8f"
+          }
+        }
+      }
+    ],
+    "rebuild": {
+      "status": "awaiting_review",
+      "passed": true,
+      "attempts": [
+        {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "0f8f05ecec49fbd74e0c0fc8f927d7e7f9606326b9026f829a4b155089458297",
+          "deflection_mm": "0.78260869565217391304347826086956521739130434782609",
+          "stress_mpa": "9"
+        }
+      ]
+    }
+  },
+  {
+    "zip": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\runs\\studies\\f3976caf-16b9-4b5a-b8b0-1fbc45aa0c8a\\study.zip",
+    "sha256": "c7775518fb9dac67fcf50521af0cf54ea840e7cf719206a45088de4acf195f4c",
+    "commit": "9002caac586e76ed97fac4c0c24e61929ff495df",
+    "mode": "live",
+    "brief": "e9e746b943af8a87c96d8729f7350f117bd6f1847a0e1d9d53cbd412f3e6fee9",
+    "extracted": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\unpacked2",
+    "verified": "Verified 113 entries. Engineering study only.",
+    "pilot": [
+      {
+        "provider": "codex",
+        "thickness": 4,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x4",
+          "checks": {
+            "SHELF-DEFLECTION": false,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "ade0a361bc264718374e1102d66e879ddf29c9a2650e18cb966b14b021fcf069",
+          "analysis": {
+            "deflection_mm": 12.228260869565222,
+            "stress_mpa": 56.24999999999999,
+            "step_sha256": "ade0a361bc264718374e1102d66e879ddf29c9a2650e18cb966b14b021fcf069"
+          },
+          "bom": {
+            "sku": "AL-300x100x4",
+            "quantity": 1,
+            "stock": {
+              "available": 2,
+              "price_usd": 9
+            },
+            "step_sha256": "ade0a361bc264718374e1102d66e879ddf29c9a2650e18cb966b14b021fcf069"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 8,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x8",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": false
+          },
+          "step_sha256": "b40bc57246e0b340f6c9465c801ba81e2d13bc31008c18075b57c380f4dc75d7",
+          "analysis": {
+            "deflection_mm": 1.5285326086956528,
+            "stress_mpa": 14.062499999999998,
+            "step_sha256": "b40bc57246e0b340f6c9465c801ba81e2d13bc31008c18075b57c380f4dc75d7"
+          },
+          "bom": {
+            "sku": "AL-300x100x8",
+            "quantity": 1,
+            "stock": {
+              "available": 0,
+              "price_usd": 17
+            },
+            "step_sha256": "b40bc57246e0b340f6c9465c801ba81e2d13bc31008c18075b57c380f4dc75d7"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 10,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "8c946b2d63641b8e05fcac47e4e3852a3f75b6c92a862050cb0ce851b63ee3c9",
+          "analysis": {
+            "deflection_mm": 0.7826086956521744,
+            "stress_mpa": 9,
+            "step_sha256": "8c946b2d63641b8e05fcac47e4e3852a3f75b6c92a862050cb0ce851b63ee3c9"
+          },
+          "bom": {
+            "sku": "AL-300x100x10",
+            "quantity": 1,
+            "stock": {
+              "available": 1,
+              "price_usd": 21
+            },
+            "step_sha256": "8c946b2d63641b8e05fcac47e4e3852a3f75b6c92a862050cb0ce851b63ee3c9"
+          }
+        }
+      }
+    ],
+    "rebuild": {
+      "status": "awaiting_review",
+      "passed": true,
+      "attempts": [
+        {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "0ecac80548db4bb2d7abe42c1d347e71d69dfe3be1dcbc0095307ddc58efb211",
+          "deflection_mm": "0.78260869565217391304347826086956521739130434782609",
+          "stress_mpa": "9"
+        }
+      ]
+    }
+  },
+  {
+    "zip": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\runs\\studies\\b91ce17b-f972-4736-bbda-a76a2f2fd7e3\\study.zip",
+    "sha256": "b95d3c05168bed2341e3cfe3a830e0c7efea50ef926820854c5b2ec72ed548c7",
+    "commit": "9002caac586e76ed97fac4c0c24e61929ff495df",
+    "mode": "live",
+    "brief": "e9e746b943af8a87c96d8729f7350f117bd6f1847a0e1d9d53cbd412f3e6fee9",
+    "extracted": "D:\\Projects\\.tools\\Hardcode-v0-reproduction\\.tools\\verification-1798521262142\\unpacked3",
+    "verified": "Verified 113 entries. Engineering study only.",
+    "pilot": [
+      {
+        "provider": "codex",
+        "thickness": 4,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x4",
+          "checks": {
+            "SHELF-DEFLECTION": false,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "91a2562bc4605b7c520cdc81091ba647e207a78bd0ec0516a1b2f6b38662a08f",
+          "analysis": {
+            "deflection_mm": 12.228260869565222,
+            "stress_mpa": 56.24999999999999,
+            "step_sha256": "91a2562bc4605b7c520cdc81091ba647e207a78bd0ec0516a1b2f6b38662a08f"
+          },
+          "bom": {
+            "sku": "AL-300x100x4",
+            "quantity": 1,
+            "stock": {
+              "available": 2,
+              "price_usd": 9
+            },
+            "step_sha256": "91a2562bc4605b7c520cdc81091ba647e207a78bd0ec0516a1b2f6b38662a08f"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 8,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x8",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": false
+          },
+          "step_sha256": "9aa82eefd9d123430a9f420f388893ef65beca3fe2d509ffe4484ee47767e9db",
+          "analysis": {
+            "deflection_mm": 1.5285326086956528,
+            "stress_mpa": 14.062499999999998,
+            "step_sha256": "9aa82eefd9d123430a9f420f388893ef65beca3fe2d509ffe4484ee47767e9db"
+          },
+          "bom": {
+            "sku": "AL-300x100x8",
+            "quantity": 1,
+            "stock": {
+              "available": 0,
+              "price_usd": 17
+            },
+            "step_sha256": "9aa82eefd9d123430a9f420f388893ef65beca3fe2d509ffe4484ee47767e9db"
+          }
+        }
+      },
+      {
+        "provider": "codex",
+        "thickness": 10,
+        "result": {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "93760ba5125aa9ad36971f0ed99fb3a5fafde002028899ea0bb25efdf3b24259",
+          "analysis": {
+            "deflection_mm": 0.7826086956521744,
+            "stress_mpa": 9,
+            "step_sha256": "93760ba5125aa9ad36971f0ed99fb3a5fafde002028899ea0bb25efdf3b24259"
+          },
+          "bom": {
+            "sku": "AL-300x100x10",
+            "quantity": 1,
+            "stock": {
+              "available": 1,
+              "price_usd": 21
+            },
+            "step_sha256": "93760ba5125aa9ad36971f0ed99fb3a5fafde002028899ea0bb25efdf3b24259"
+          }
+        }
+      }
+    ],
+    "rebuild": {
+      "status": "awaiting_review",
+      "passed": true,
+      "attempts": [
+        {
+          "revision": 1,
+          "sku": "AL-300x100x10",
+          "checks": {
+            "SHELF-DEFLECTION": true,
+            "SHELF-STRESS": true,
+            "SHELF-PRICE": true,
+            "SHELF-STOCK": true
+          },
+          "step_sha256": "3075296d0c0a4316b90d60552eed4ba940f7cf5dcd45be86bf1a8f90835fd5a7",
+          "deflection_mm": "0.78260869565217391304347826086956521739130434782609",
+          "stress_mpa": "9"
+        }
+      ]
+    }
+  }
+]

@@ -280,6 +280,8 @@ def shelf_trace(archive, hashes):
         )
     statements = requirement_statements(read("requirements.sdoc"), spec)
     thicknesses = list(dict.fromkeys(spec["thicknesses_mm"]))
+    if state.get("objective") == "lightest":
+        require(thicknesses == sorted(thicknesses), "M4 must check lighter stock first")
     attempts = state["attempts"]
     require(
         isinstance(attempts, list) and 0 < len(attempts) <= len(thicknesses),

@@ -32,7 +32,8 @@ async function serve() {
   server.registerTool(
     "design",
     {
-      description: "Try plate thicknesses in order until feasible",
+      description:
+        "Try plate thicknesses in order until feasible. Set lightest for M4 to try the thinnest first.",
       inputSchema: designSchema,
     },
     async (input) => response(await design(input)),
@@ -88,7 +89,11 @@ async function main() {
       const { values, positionals } = parseArgs({
         args,
         allowPositionals: true,
-        options: { cad: { type: "string" }, inventory: { type: "string" } },
+        options: {
+          cad: { type: "string" },
+          inventory: { type: "string" },
+          lightest: { type: "boolean" },
+        },
       });
       if (positionals.length !== 1)
         throw Error("Expected one specification file");

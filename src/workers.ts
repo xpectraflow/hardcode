@@ -14,6 +14,7 @@ export const specSchema = z.strictObject({
 export const cad = z.enum(["freecad", "build123d"]);
 export const inventory = z.enum(["catalog", "odoo"]);
 export const designSchema = z.strictObject({
+  lightest: z.boolean().optional(),
   spec: specSchema,
   cad: cad.default("freecad"),
   inventory: inventory.default("catalog"),

@@ -41,6 +41,7 @@ type Attempt = {
   };
 };
 type State = {
+  objective?: "lightest";
   id: string;
   status: string;
   cad: string;
@@ -71,7 +72,7 @@ function requirements(s: Design["spec"]) {
   );
 }
 export async function design(
-  { spec, cad, inventory }: Design,
+  { spec, cad, inventory, lightest }: Design,
   catalogSnapshot?: string,
 ) {
   const id = randomUUID().replaceAll("-", ""),
@@ -87,7 +88,14 @@ export async function design(
       join(run, "events.jsonl"),
       JSON.stringify({ time: new Date(), from, to, action, ...data }) + "\n",
     );
+  if (lightest) {
+    spec = {
+      ...spec,
+      thicknesses_mm: [...spec.thicknesses_mm].sort((a, b) => a - b),
+    };
+  }
   const state: State = {
+    ...(lightest ? { objective: "lightest" } : {}),
     id,
     status: "running",
     cad,

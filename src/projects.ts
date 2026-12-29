@@ -63,6 +63,12 @@ export const projectOptions = {
 };
 export const projectDetails = (kind: ProjectKind) => families[kind];
 export function suggestProjects(brief: string): ProjectKind[] {
+  if (
+    /\b(?:design|build|make|create|need|want|replace|develop|only)\s+(?:(?:an?|the|new|custom|mounting|payload)\s+)*brackets?\b/i.test(
+      brief,
+    )
+  )
+    return ["mount"];
   // Preserve the mission interview for a trip that mentions components in passing.
   if (
     /\b(?:fly|carry|deliver|transport|survey|map)\b.*\b(?:km|kilomet(?:er|re)s?|route|corridor|payload)\b/is.test(

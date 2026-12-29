@@ -185,3 +185,27 @@ test("the requested test bench takes priority over a reused locating fixture", a
     "acceptance",
   ]);
 });
+
+test("explicit bracket scope wins over incidental mission language", async (t) => {
+  const { send } = await studio(t);
+  for (const brief of [
+    "Design a bracket to carry a payload on our existing test bench. Only the bracket is in scope.",
+    "Design a bracket to carry a payload on our test bench.",
+  ]) {
+    const view = await send("/api/intake", { brief }, 201);
+    assert.equal(view.project?.kind, "mount");
+    assert.equal(
+      view.questions.some((q) => q.field === "payloadKind"),
+      false,
+    );
+  }
+  const trip = await send(
+    "/api/intake",
+    {
+      brief:
+        "Design a drone to carry a payload with a bracket over a 50 km route.",
+    },
+    201,
+  );
+  assert.equal(trip.project?.kind ?? "mission", "mission");
+});

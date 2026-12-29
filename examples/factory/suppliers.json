@@ -1,0 +1,32 @@
+{
+  "Bengaluru": {
+    "name": "Alpha Precision Inc",
+    "source_url": "https://alphaprecisioninc.co.in/about.html",
+    "retrieved_at": "2026-12-29T04:46:00Z",
+    "source_section": "Company Profile / Facilities",
+    "contact": "admin@alphaprecisioninc.co.in",
+    "process_evidence": "The supplier lists three-axis vertical machining centres.",
+    "machines": [
+      {"model": "DMC 103 V", "table_mm": [1200, 600], "travel_mm": [1000, 600, 600]},
+      {"model": "DMC 63V", "table_mm": [800, 500], "travel_mm": [630, 450, 400]},
+      {"model": "Leadwell", "table_mm": [650, 450], "travel_mm": [600, 400, 400]}
+    ],
+    "published_material_families": [],
+    "published_tolerance_range_mm": null,
+    "published_minimum_order_quantity": null,
+    "limitations": "The two listed DMC 103 V machines share the same published dimensions. The page provides no part-specific setup, tolerance, alloy, finish, inspection, or order quantity evidence."
+  },
+  "Delhi": {
+    "name": "Vimal Engineering Works",
+    "source_url": "https://www.vimalengineeringworks.com/cnc-machining-services.html",
+    "retrieved_at": "2026-12-29T04:46:00Z",
+    "source_section": "Cnc Milling Job Works Services",
+    "contact": "Supplier enquiry form on the source page",
+    "process_evidence": "The milling listing identifies a two-axis service. Confirm the setup required for these parts.",
+    "machines": [],
+    "published_material_families": ["aluminium"],
+    "published_tolerance_range_mm": [0.02, 0.05],
+    "published_minimum_order_quantity": 200,
+    "limitations": "The milling listing advertises aluminium and Ra 0.8–1.6, but supplies no axis travel or table dimensions. Other listings on the page mention prototype production without tying it to this milling offer."
+  }
+}

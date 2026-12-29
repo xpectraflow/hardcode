@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { spawnSync } from "node:child_process";
 import {
+  cpSync,
   readFileSync,
   writeFileSync,
   mkdirSync,
@@ -16,7 +17,30 @@ const cases =
     .map((n) => n.split(".")[0])
     .sort();
 mkdirSync(".tools", { recursive: true });
+const output = process.env.STUDY_EVIDENCE;
 const root = mkdtempSync(resolve(".tools/studies-"));
+const decisions = {
+  A1: ["candidate", "candidate"],
+  A2: ["rework", "candidate"],
+  A3: ["shortlist", "no match"],
+  A4: ["coverage only", "coverage only"],
+  A5: ["screened", "rework"],
+  M1: ["candidate", "candidate"],
+  M2: ["candidate", "rework"],
+  M3: ["candidate", "repack"],
+  M5: ["candidate", "rework"],
+  V1: ["candidate", "rework"],
+  V2: ["consistent", "pin mismatch"],
+  V3: ["joint flags", "joint flags"],
+  V4: ["compare", "compare"],
+  V5: ["candidate", "rework"],
+  S1: ["tracking", "fixed"],
+  S2: ["candidate", "candidate"],
+  S3: ["fit trial", "rework"],
+  S4: ["reference test required", "still air test required"],
+  S5: ["candidate", "rework"],
+};
+let commands;
 console.log(root);
 function cli(expected, ...args) {
   const r = spawnSync(process.execPath, ["src/studies.ts", ...args], {
@@ -25,6 +49,7 @@ function cli(expected, ...args) {
     timeout: 200000,
     windowsHide: true,
   });
+  commands.push({ argv: ["node", "src/studies.ts", ...args], exit: r.status });
   assert.ifError(r.error);
   assert.equal(r.status, expected, args.join(" ") + " " + r.stderr);
   return expected === 1 ? r.stderr : JSON.parse(r.stdout);
@@ -33,6 +58,7 @@ for (const id of cases)
   test(
     id + " nominal, amendment, invalid input, retry and stale evidence",
     async (t) => {
+      commands = [];
       const { change, check, invalid } = await import(
         "./studies/" + id + ".mjs"
       );
@@ -61,6 +87,10 @@ for (const id of cases)
       assert.deepEqual(cli(2, "inspect", initial.folder, file).changed, [
         "source",
       ]);
+      assert.deepEqual(
+        [initial.result.decision, updated.result.decision],
+        decisions[id],
+      );
       assert.notDeepEqual(updated.result.values, initial.result.values);
       const artifact = (s, name) => {
         const b = readFileSync(join(s.folder, name));
@@ -87,6 +117,32 @@ for (const id of cases)
       assert.deepEqual(cli(2, "inspect", retry.folder).changed, [
         "result.json",
       ]);
+      if (output) {
+        const folder = join(output, id);
+        mkdirSync(folder);
+        for (const [name, s] of [
+          ["original", initial],
+          ["changed", updated],
+        ])
+          cpSync(s.folder, join(folder, name), { recursive: true });
+        writeFileSync(
+          join(folder, "invalid.json"),
+          JSON.stringify(bad, null, 2),
+        );
+        writeFileSync(
+          join(folder, "trace.json"),
+          JSON.stringify(
+            {
+              id,
+              commands,
+              decisions: decisions[id],
+              retryTamperFolder: retry.folder,
+            },
+            null,
+            2,
+          ),
+        );
+      }
       assert.ok(existsSync(join(initial.folder, "manifest.json")));
     },
   );

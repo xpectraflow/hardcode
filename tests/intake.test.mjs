@@ -374,3 +374,35 @@ test("payload thresholds exclude unrelated mount mass", (t) => {
     );
   }
 });
+
+test("unchanged Studio answer retains measurement provenance", async (t) => {
+  const store = intakeStore(fixture(t).root);
+  let view = await store.create("payload mission");
+  view = await store.answer(
+    view.id,
+    "payloadMass",
+    {
+      value: "3 kg",
+      reference: "scale-log-17.csv",
+      date: "2026-12-29",
+      uncertainty: "Scale accuracy +/- 0.05 kg",
+    },
+    view.digest,
+  );
+  const same = await store.answer(
+    view.id,
+    "payloadMass",
+    { value: "3 kg", attachments: [] },
+    view.digest,
+  );
+  assert.deepEqual(card(same, "payloadMass"), card(view, "payloadMass"));
+  assert.equal(same.digest, view.digest);
+  const changed = await store.answer(
+    view.id,
+    "payloadMass",
+    { value: "4 kg" },
+    same.digest,
+  );
+  assert.equal(card(changed, "payloadMass").source.reference, undefined);
+  assert.equal(card(changed, "payloadMass").uncertainty, null);
+});

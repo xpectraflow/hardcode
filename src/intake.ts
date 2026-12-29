@@ -894,8 +894,16 @@ function parseAnswer(
     value.min !== undefined &&
     value.max !== undefined &&
     value.min > value.max;
+  const unchanged =
+    previous.status === "user-confirmed" &&
+    previous.source?.kind === "answer" &&
+    digest(previous.value) === digest(value);
   const uncertainty =
-    typeof data.uncertainty === "string" ? data.uncertainty : null;
+    typeof data.uncertainty === "string"
+      ? data.uncertainty
+      : unchanged
+        ? previous.uncertainty
+        : null;
   const reason = "The lower threshold exceeds the upper threshold.";
   const compareStability =
     key === "stability" &&
@@ -910,7 +918,13 @@ function parseAnswer(
         : value === null || compareStability
           ? "unknown"
           : "user-confirmed",
-      source,
+      unchanged
+        ? {
+            ...previous.source,
+            ...source,
+            text: previous.source?.text ?? source.text,
+          }
+        : source,
       revision,
       priority,
       disputed

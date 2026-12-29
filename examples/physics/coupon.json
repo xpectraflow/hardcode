@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "coupon": {
+    "support": "clamped-free",
+    "load": "uniform-transverse",
+    "lengthM": 0.2,
+    "widthM": 0.025,
+    "thicknessM": 0.006,
+    "youngsModulusPa": 69000000000,
+    "materialSource": "Synthetic elastic modulus for analytical replay. No certified material or coupon measurements.",
+    "lineLoadNPerM": 40
+  },
+  "meshElements": [4, 8, 16, 32],
+  "phases": [
+    { "id": "transit", "seconds": 95.5, "watts": 240 },
+    { "id": "imaging", "seconds": 170.25, "watts": 185 },
+    { "id": "return", "seconds": 82.75, "watts": 210 },
+    { "id": "off", "seconds": 15.25, "watts": 0 }
+  ],
+  "timeStepSeconds": 25,
+  "tolerances": {
+    "benchmarkRelative": 0.001,
+    "meshRelative": 0.001,
+    "balanceRelative": 0.000001,
+    "energyAbsoluteWh": 0.000000001
+  }
+}

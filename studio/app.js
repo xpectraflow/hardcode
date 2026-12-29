@@ -217,6 +217,7 @@ async function intakeMutation(path, input, focusId) {
     intake = await request(path, input);
     if (path === "/api/intake") {
       toLocal("studio.rawBrief", "");
+      toLocal("studio.projectKind", "");
       toLocal("studio.references", "");
     }
     setQuery("intake", intake.id);
@@ -253,6 +254,11 @@ function renderStart() {
   );
   const attached = textArea(2, 10_240, "One reference per line");
   draft.value = fromLocal("studio.rawBrief");
+  const savedKind = fromLocal("studio.projectKind");
+  if (Object.hasOwn(projectOptions ?? {}, savedKind)) type.value = savedKind;
+  type.addEventListener("change", () =>
+    toLocal("studio.projectKind", type.value),
+  );
   attached.value = fromLocal("studio.references");
   const studyLink = el("a", "");
   function updateStudyLink() {
@@ -282,6 +288,7 @@ function renderStart() {
     updateStudyLink();
     attached.value = "";
     type.value = "";
+    toLocal("studio.projectKind", "");
     toLocal("studio.rawBrief", draft.value);
     toLocal("studio.references", "");
     draft.focus();
@@ -725,6 +732,7 @@ function renderIntake() {
         )
           return;
         toLocal("studio.rawBrief", intake.rawBrief);
+        toLocal("studio.projectKind", "");
         toLocal("studio.references", intake.attachments.join("\n"));
         location.href = "?view=brief";
       }),

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -110,6 +111,44 @@ def check_drawing(data, part, spec):
             )
         ):
             raise ValueError("unexpected drawing element or attribute")
+
+    scale = min(400 / width, 160 / height)
+    w, h = width * scale, height * scale
+    rects = [(45, 60, w, h)]
+    if part == "frame":
+        ox, oy = dimensions(spec, "opening_mm", 2)
+        rects.append(
+            (
+                45 + (w - ox * scale) / 2,
+                60 + (h - oy * scale) / 2,
+                ox * scale,
+                oy * scale,
+            )
+        )
+    circles = [
+        (
+            45 + (width + dx * pitch_x) * scale / 2,
+            60 + (height - dy * pitch_y) * scale / 2,
+            diameter * scale / 2,
+        )
+        for dx, dy in itertools.product((-1, 1), repeat=2)
+    ]
+
+    def matches(nodes, fields, expected):
+        return len(nodes) == len(expected) and all(
+            math.isclose(float(node.get(field, "nan")), value, rel_tol=0, abs_tol=1e-6)
+            for node, row in zip(nodes, expected, strict=True)
+            for field, value in zip(fields, row, strict=True)
+        )
+
+    if (
+        drawing.get("viewBox") != "0 0 640 395"
+        or not matches(
+            list(drawing.iter(SVG + "rect"))[1:], ("x", "y", "width", "height"), rects
+        )
+        or not matches(list(drawing.iter(SVG + "circle")), ("cx", "cy", "r"), circles)
+    ):
+        raise ValueError("drawing geometry disagrees with assembly spec")
 
     labels = [element.text for element in drawing.iter(SVG + "text")]
     expected = [
@@ -226,7 +265,10 @@ def verify_assembly(root, report):
 
     if checks["bom"] != check_bom(bom):
         gaps.append(
-            {"path": "report.json", "reason": "reported BOM check disagrees with bom.json"}
+            {
+                "path": "report.json",
+                "reason": "reported BOM check disagrees with bom.json",
+            }
         )
         return None
 

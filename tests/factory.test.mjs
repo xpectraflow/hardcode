@@ -199,3 +199,19 @@ test('a passing label cannot override a contradictory BOM finding', () => {
   const {output} = factory(copy, 'rejected-bom', 'Bengaluru', 1);
   assert.equal(existsSync(join(output,'supplier-packet')), false);
 });
+
+test('rejects rehashed geometry changes even when dimension text stays correct', () => {
+  const input = join(scratch, 'wrong-geometry');
+  cpSync(reference, input, { recursive: true });
+  const drawing = 'drawings/frame.svg';
+  const original = readFileSync(join(input, drawing), 'utf8');
+  for (const field of ['r', 'cx', 'cy', 'x']) {
+    const changed = original.replace(new RegExp(' ' + field + '="[^"]+"'), ' ' + field + '="9"');
+    assert.notEqual(changed, original);
+    writeFileSync(join(input, drawing), changed);
+    rehash(input, drawing);
+    const result = factory(input, 'geometry-' + field, 'Bengaluru', 1);
+    assert.match(result.report.gaps.find(({ path }) => path === drawing).reason, /geometry/);
+    assert.deepEqual(readdirSync(result.output), ['report.json']);
+  }
+});

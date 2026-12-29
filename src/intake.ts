@@ -527,11 +527,15 @@ const numberWords = [
   "eleven",
   "twelve",
 ];
-const measurement = (s: string) =>
-  numberWords.includes(s.toLowerCase())
-    ? numberWords.indexOf(s.toLowerCase())
-    : Number(s);
-const numberPattern = "-?\\d+(?:\\.\\d+)?";
+function measurement(s: string) {
+  const word = numberWords.indexOf(s.toLowerCase());
+  if (word >= 0) return word;
+  const number = Number(s);
+  if (number === 0 && /[1-9]/.test(s.split(/[eE]/)[0]))
+    throw new IntakeError("Threshold is too small to represent");
+  return number;
+}
+const numberPattern = "-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?";
 const boundsPattern =
   "at\\s+least|at\\s+most|minimum(?:\\s+of)?|maximum(?:\\s+of)?|no\\s+more\\s+than|no\\s+less\\s+than|[<>]=";
 const unknownText = /^(?:unknown|i\s+don['’]?t\s+know|unsure|tbd)\.?$/i;
@@ -566,6 +570,7 @@ function quantity(
     const converted = value * factor;
     if (
       !Number.isFinite(converted) ||
+      (converted === 0 && value !== 0) ||
       (converted < 0 && dimension !== "height")
     ) {
       throw new IntakeError(`Invalid ${dimension} threshold`);

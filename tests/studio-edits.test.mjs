@@ -240,3 +240,43 @@ test("M5 lets the user remove and restore the last datum", async () => {
   ).json();
   assert.deepEqual(retry.values.missing, ["front", "left"]);
 });
+
+async function post(path, input, status = 201) {
+  const response = await local(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const result = await response.json();
+  assert.equal(response.status, status, JSON.stringify(result));
+  return result;
+}
+test("Studio can resubmit the scientific notation it displays", async () => {
+  const mission = await post("/api/intake", {
+    brief: "A drone mission carrying a sensor.",
+    projectKind: "mission",
+  });
+  const path = "/api/intake/" + mission.id;
+  const small = await post(
+    path + "/answer",
+    { field: "operatingHeight", value: "0.0000001 m", digest: mission.digest },
+    200,
+  );
+  const smallDOM = await app("?intake=" + small.id, "quantity");
+  const smallArea = labeled(smallDOM, "Edit operating height", "textarea");
+  assert.equal(smallArea.value, "1e-7 m");
+  parentForm(smallDOM, smallArea).dispatch("submit");
+  await waitFor(
+    () =>
+      smallDOM.querySelector("#notice").textContent ||
+      !smallDOM.querySelectorAll("textarea").includes(smallArea),
+  );
+  assert.equal(smallDOM.querySelector("#notice").textContent, "");
+  assert.equal((await (await local(path)).json()).digest, small.digest);
+  for (const value of ["1e999 m", "1e-999 m", "1e+ m"])
+    await post(
+      path + "/answer",
+      { field: "operatingHeight", value, digest: small.digest },
+      400,
+    );
+});

@@ -19,3 +19,24 @@ Research needed on primary parts, vendor capabilities and calibration. Model CLI
 ## T02 passed at 334c9a94208d1bd608a75cd771fe5bdfd552ab15
 
 Independent Sol audit at 5f7eda0 found an invisible source was accepted. node src/main.ts validate .tools/audit02/invisible-source.json now returns 1. Repro included in tests/contracts.test.mjs. node --test tests/contracts.test.mjs and npm run check exited 0. Fixture examples/contracts/sample.json transits TS and Python. Provenance presence does not establish source authenticity. T03 to T06 and T09 unblocked. Run node --test tests/jobs.test.mjs on runtime handoff.
+
+## T03 and T07 review in progress
+
+Runtime 34a3449 integrated fa91ee22aa53f12880860f292dc879c7b0af949d. node --test tests/jobs.test.mjs passed 3 tests including killed publisher, duplicate finish and stale evidence. npm run check exited 1 for formatting. Pending audit and rerun.
+
+Pilot 5b577c9ec445e1121d98361b2af5285b3feb03e9. node src/agent.ts live examples/shelf.json exited 0. Session runs/sessions/218ec5f1-bdc9-445a-9355-fb3d622d59cf/summary.json used authenticated Codex, real FreeCAD, SciPy and fixture stock. Proposals 4, 8 and 10 mm encountered deflection and stock failures before review. node --test tests/agent.test.mjs exited 0 for separate recorded replay and invalid tools. Next run node --test tests/jobs.test.mjs. No agent acceptance until audit and integration.
+
+## Integrated tests at cabd467d46634855ab881a9a1485da0729c54c85
+
+Handoffs T04 3d8f849, T05 316ed26, T06 5a74399, T09 932a061, T10 939dbc9. Run node --test tests/contracts.test.mjs tests/jobs.test.mjs tests/intake.test.mjs tests/sourcing.test.mjs tests/oracle.test.mjs tests/agent.test.mjs tests/trade.test.mjs tests/assembly.test.mjs tests/physics.test.mjs. Exit 0, 71 passes in .tools/cabd467.log. npm run check exited 0 after fixing formatting. Repros use .venv/Scripts/python.exe on Windows.
+
+- T03 reviewer found stale/conflicting completion exits, corrupt status and failed same-byte retry. CLI now exits 2 for noncurrent results, audits on status, quarantines corruption and permits repair. Kill and retry tests passed.
+- T04 reviewer confirmed an invalid three-hour dwell in a two-hour mission. Added cross-check and spelled-number handling. Initial interview asks objective, payload kind and mass basis. CLI confirmation now exits 5 for the contradiction and permits conditional status after correction. Rule-based intake cannot resolve arbitrary narrative contradictions.
+- T06 reviewer split a STEP edge with coincident coordinates and renewed hashes. python -m hardcode.oracle shelf .tools/audit6810/shelf-split-edge now exits 1. Corrected orientation using FACE_BOUND, including reversed faces. Original shelf control passes.
+- T07 changed-spec replay was accepted by the first pilot. node src/agent.ts replay .tools/audit37/shelf-1mm.json examples/agent/recording.json now exits 1. Recording bound to spec and catalog. Live trials remain for integrated commit.
+- T08 python -m hardcode.trade .tools/audit6810/trade-over-boundary.json exits 0 with no preferred option after exact rational boundary comparison. Synthetic only.
+- T10 python -m hardcode.physics .tools/audit6810/physics-two-supports.json .tools/duplicate-test-2 rejects duplicate keys at input, exit 2. Solver verifies a coupon and prescribed energy only.
+- T05 and T09 independent reviewer reproduced synthetic offer relabelling and seating over an empty bore. Fixes in f38d6e0. Next run node --test tests/assembly.test.mjs tests/sourcing.test.mjs. Earlier isolated T09 pytest was interrupted during MCP. Full integrated suite still required.
+- T14 2ab9a32 independent package module awaits integration and review. Fixture studies only.
+
+T05 and T09 at f38d6e065077e2d06814cc770c34365416a1fcc1 passed 22 tests including both reviewer mutations, exit 0. npm run check exit 0. Log .tools/f38.log. Next run node --test tests/release.test.mjs.

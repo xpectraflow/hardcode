@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "kind": "manufacturer-snapshot",
+  "parts": [
+    {
+      "id": "raspberry-pi.SC0874",
+      "identityEvidence": {
+        "url": "https://pip.raspberrypi.com/categories/786-raspberry-pi-camera-module-3",
+        "retrievedAt": "2026-12-29T04:37:28.000Z",
+        "locator": "Camera Module 3 family SKU list includes SC0874. Farnell mapping for the visible-light Wide variant is linked in README.md.",
+        "revision": null
+      },
+      "massG": {
+        "value": 4,
+        "evidence": {
+          "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Hardware specifications, Camera Module 3 Wide column, Weight row",
+          "revision": null
+        }
+      },
+      "dataInterface": {
+        "value": "MIPI CSI-2",
+        "evidence": {
+          "url": "https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf#page=3",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Specifications, CSI-2 output and 15-contact, 1 mm FPC",
+          "revision": "RP-008151-DS-1"
+        }
+      },
+      "supplyV": {
+        "value": 3.3,
+        "evidence": {
+          "url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008969-SD-3-Raspberry%20Pi%20Camera%20Module%203%20Reference%20Schematic.pdf#page=2",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Sheet 2, 3V3 host supply on J1",
+          "revision": "RP-008969-SD, R1"
+        }
+      },
+      "maxPowerW": {
+        "value": null,
+        "reason": "Product brief and hardware table give no whole-camera maximum. The schematic lists internal rail load limits."
+      },
+      "stillResolutionPx": {
+        "value": {
+          "width": 4608,
+          "height": 2592
+        },
+        "evidence": {
+          "url": "https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf#page=3",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Specifications, horizontal and vertical pixel counts",
+          "revision": "RP-008151-DS-1"
+        }
+      },
+      "diagonalFovDeg": {
+        "value": 120,
+        "evidence": {
+          "url": "https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf#page=5",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Variants, Camera Module 3 Wide column, diagonal field of view",
+          "revision": "RP-008151-DS-1"
+        }
+      }
+    },
+    {
+      "id": "arducam.B031102",
+      "identityEvidence": {
+        "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+        "retrievedAt": "2026-12-29T04:37:28.000Z",
+        "locator": "Product header and SKU B031102, wide autofocus with IR cut filter",
+        "revision": null
+      },
+      "massG": {
+        "value": 13,
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Electrical and Mechanical, published overall net weight. The scope of included accessories is unspecified.",
+          "revision": null
+        }
+      },
+      "dataInterface": {
+        "value": "MIPI CSI-2",
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Functional and Compatibility, Camera Interface and two-lane driver",
+          "revision": null
+        }
+      },
+      "supplyV": {
+        "value": 3.3,
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Electrical and Mechanical, operating voltage",
+          "revision": null
+        }
+      },
+      "maxPowerW": {
+        "value": 1.1,
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Electrical and Mechanical, maximum power consumption. Operating mode is unspecified.",
+          "revision": null
+        }
+      },
+      "stillResolutionPx": {
+        "value": {
+          "width": 4608,
+          "height": 2592
+        },
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Camera Module, sensor active area",
+          "revision": null
+        }
+      },
+      "diagonalFovDeg": {
+        "value": 120,
+        "evidence": {
+          "url": "https://www.arducam.com/arducam-12mp-imx708-autofocus-120-dfov-camera-module-3-with-hdr-mode-and-pdaf-function-for-raspberry-pi.html",
+          "retrievedAt": "2026-12-29T04:37:28.000Z",
+          "locator": "Lens, diagonal field of view",
+          "revision": null
+        }
+      }
+    }
+  ]
+}

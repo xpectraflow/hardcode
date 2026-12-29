@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "mode": "live",
+  "asOf": "2026-12-29T12:00:00.000Z",
+  "requirements": {
+    "partIds": [
+      "raspberry-pi.SC0874",
+      "arducam.B031102"
+    ],
+    "quantity": 2,
+    "dataInterface": "MIPI CSI-2",
+    "supplyV": 3.3,
+    "maxMassG": 15,
+    "maxPowerW": null
+  },
+  "destinations": [
+    {
+      "city": "Delhi",
+      "pin": "110001",
+      "deadlineAt": null
+    },
+    {
+      "city": "Bengaluru",
+      "pin": "560001",
+      "deadlineAt": null
+    }
+  ]
+}

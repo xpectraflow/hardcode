@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "mode": "fixture",
+  "offers": [
+    {
+      "version": 1,
+      "id": "pi-delhi",
+      "partId": "raspberry-pi.SC0874",
+      "mode": "fixture",
+      "vendor": "Synthetic Camera Supplier",
+      "evidence": {
+        "url": "https://supplier.invalid/offers/pi-delhi",
+        "retrievedAt": "2026-12-29T10:00:00.000Z",
+        "locator": "Synthetic offer for CLI replay",
+        "revision": null
+      },
+      "expiresAt": "2027-01-02T12:00:00.000Z",
+      "stock": 8,
+      "stockObservedAt": "2026-12-29T09:00:00.000Z",
+      "shipTo": {
+        "city": "Delhi",
+        "pin": "110001"
+      },
+      "shipsToDestination": true,
+      "quotedQuantity": 2,
+      "minQuantity": 1,
+      "currency": "INR",
+      "unitPriceMinor": 300000,
+      "freightMinor": 8000,
+      "taxesMinor": 108000,
+      "leadTimeDays": 3
+    },
+    {
+      "version": 1,
+      "id": "arducam-delhi",
+      "partId": "arducam.B031102",
+      "mode": "fixture",
+      "vendor": "Synthetic Camera Supplier",
+      "evidence": {
+        "url": "https://supplier.invalid/offers/arducam-delhi",
+        "retrievedAt": "2026-12-29T10:00:00.000Z",
+        "locator": "Synthetic offer for CLI replay",
+        "revision": null
+      },
+      "expiresAt": "2027-01-02T12:00:00.000Z",
+      "stock": 8,
+      "stockObservedAt": "2026-12-29T09:00:00.000Z",
+      "shipTo": {
+        "city": "Delhi",
+        "pin": "110001"
+      },
+      "shipsToDestination": true,
+      "quotedQuantity": 2,
+      "minQuantity": 1,
+      "currency": "INR",
+      "unitPriceMinor": 290000,
+      "freightMinor": 35000,
+      "taxesMinor": 104400,
+      "leadTimeDays": 5
+    },
+    {
+      "version": 1,
+      "id": "pi-bengaluru",
+      "partId": "raspberry-pi.SC0874",
+      "mode": "fixture",
+      "vendor": "Synthetic Camera Supplier",
+      "evidence": {
+        "url": "https://supplier.invalid/offers/pi-bengaluru",
+        "retrievedAt": "2026-12-29T10:00:00.000Z",
+        "locator": "Synthetic offer for CLI replay",
+        "revision": null
+      },
+      "expiresAt": "2027-01-02T12:00:00.000Z",
+      "stock": 8,
+      "stockObservedAt": "2026-12-29T09:00:00.000Z",
+      "shipTo": {
+        "city": "Bengaluru",
+        "pin": "560001"
+      },
+      "shipsToDestination": true,
+      "quotedQuantity": 2,
+      "minQuantity": 1,
+      "currency": "INR",
+      "unitPriceMinor": 300000,
+      "freightMinor": 16000,
+      "taxesMinor": 108000,
+      "leadTimeDays": 5
+    },
+    {
+      "version": 1,
+      "id": "arducam-bengaluru",
+      "partId": "arducam.B031102",
+      "mode": "fixture",
+      "vendor": "Synthetic Camera Supplier",
+      "evidence": {
+        "url": "https://supplier.invalid/offers/arducam-bengaluru",
+        "retrievedAt": "2026-12-29T10:00:00.000Z",
+        "locator": "Synthetic offer for CLI replay",
+        "revision": null
+      },
+      "expiresAt": "2027-01-02T12:00:00.000Z",
+      "stock": 8,
+      "stockObservedAt": "2026-12-29T09:00:00.000Z",
+      "shipTo": {
+        "city": "Bengaluru",
+        "pin": "560001"
+      },
+      "shipsToDestination": true,
+      "quotedQuantity": 2,
+      "minQuantity": 1,
+      "currency": "INR",
+      "unitPriceMinor": 290000,
+      "freightMinor": 5000,
+      "taxesMinor": 104400,
+      "leadTimeDays": 2
+    }
+  ]
+}

@@ -10,7 +10,7 @@
       "acceptance": "Reopen existing shelf evidence. Run native and build123d smoke tests. No writes to old runs.",
       "scope": "scripts/baseline.py, docs/evidence/T01",
       "verify": ".venv\\Scripts\\python.exe scripts/baseline.py",
-      "state": "running"
+      "state": "passed"
     },
     {
       "id": "T02",
@@ -20,7 +20,7 @@
       "acceptance": "Round-trip units and tolerances across TS and Python. Reject dimension mismatch, unknown unit, duplicate ID and missing provenance.",
       "scope": "src/contracts.ts, hardcode/contracts.py, tests/contracts.*, examples/contracts/*",
       "verify": "node --test tests/contracts.test.mjs",
-      "state": "running"
+      "state": "review"
     },
     {
       "id": "T03",
@@ -57,7 +57,7 @@
       "acceptance": "Verify two competing part choices from primary sources. Reject incompatible, expired, unavailable and invented part IDs. Fixtures visibly labelled.",
       "scope": "src/sourcing.ts, hardcode/sourcing.py, tests/sourcing.*, examples/sourcing/*",
       "verify": "node --test tests/sourcing.test.mjs",
-      "state": "pending"
+      "state": "isolated development"
     },
     {
       "id": "T06",
@@ -69,7 +69,7 @@
       "acceptance": "Catch kg versus g, double counted energy, missing mass, stale STEP and passing summaries paired with failing raw data.",
       "scope": "src/oracle.ts, hardcode/oracle.py, tests/oracle.*, examples/oracle/*",
       "verify": "node --test tests/oracle.test.mjs",
-      "state": "pending"
+      "state": "isolated development"
     },
     {
       "id": "T07",
@@ -109,7 +109,7 @@
       "acceptance": "Native reopen and STEP round trip agree on part counts and geometry. Detect interference, a displaced mount and an orphan BOM row.",
       "scope": "src/assembly.ts, hardcode/assembly.py, tests/assembly.*, examples/assembly/*",
       "verify": "node --test tests/assembly.test.mjs",
-      "state": "pending"
+      "state": "isolated development"
     },
     {
       "id": "T10",

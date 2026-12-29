@@ -11,3 +11,7 @@ Independent Sol reviewer swapped a 4 mm STEP into revision 4 of copied c992887ac
 T02 sample is synthetic and checks schema interchange only. Initial CLI mutation suite passed. Independent review pending. First command for reproduction is node --test tests/contracts.test.mjs.
 
 Research needed on primary parts, vendor capabilities and calibration. Model CLI reports authenticated, no live trial counted. No external solver verified. Outstanding work and evals are listed per task.
+
+## T01 passed at 5f7eda02d9c6e9268b90b48835d830d3c8c6bb47
+
+.venv\Scripts\python.exe scripts/baseline.py exited 0. See [retry log](evidence/T01/retry.log). Both live CAD providers and the local solver ran against a synthetic catalog. Swapping the STEP returned strict exit 2 and approval exit 1. Restoration returned 0 on both runs. All previous files unchanged. T02 node --test tests/contracts.test.mjs, npm run check and .venv\Scripts\python.exe -m ruff check exited 0. Await independent audit. T03, T04, T05, T06 and T09 have isolated implementations in progress, gated on T02. Next command is node src/main.ts validate examples/contracts/sample.json.

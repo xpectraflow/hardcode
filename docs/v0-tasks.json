@@ -135,7 +135,7 @@
       "acceptance": "Each custom part links to drawing, material, process and candidate or explicit gap. An incompatible machine envelope rejects the vendor.",
       "scope": "src/factory.ts, hardcode/factory.py, tests/factory.*, examples/factory/*",
       "verify": "node --test tests/factory.test.mjs",
-      "state": "isolated development"
+      "state": "BOM false pass repaired at ba7c9f2, integrating"
     },
     {
       "id": "T12",
@@ -148,7 +148,7 @@
       "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats.",
       "scope": "src/studio.ts, hardcode/studio.py, tests/studio.*, examples/studio/*",
       "verify": "node --test tests/studio.test.mjs",
-      "state": "implementing"
+      "state": "List and detail now agree on accepted and stale, eight tests passed"
     },
     {
       "id": "T13",
@@ -163,7 +163,7 @@
       "acceptance": "Force two failures from different disciplines. The agent changes relevant variables, reruns affected checks and retains rejected attempts.",
       "scope": "src/mission.ts, hardcode/mission.py, tests/mission.*, examples/mission/*",
       "verify": "node --test tests/mission.test.mjs",
-      "state": "integrating"
+      "state": "441f51c replay successful, extra-file check failed audit"
     },
     {
       "id": "T14",
@@ -177,7 +177,7 @@
       "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim.",
       "scope": "src/release.ts, hardcode/release.py, tests/release.*, examples/release/*",
       "verify": "node --test tests/release.test.mjs",
-      "state": "isolated package tests passed, audit pending"
+      "state": "441f51c export accepted incomplete mission evidence, repair in progress"
     },
     {
       "id": "T15",
@@ -189,7 +189,7 @@
       "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently.",
       "scope": "src/redteam.ts, hardcode/redteam.py, tests/redteam.*, examples/redteam/*",
       "verify": "node --test tests/redteam.test.mjs",
-      "state": "pending"
+      "state": "Sol independent acceptance matrix underway"
     },
     {
       "id": "T16",
@@ -201,7 +201,7 @@
       "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label.",
       "scope": "src/reproduce.ts, hardcode/reproduce.py, tests/reproduce.*, examples/reproduce/*",
       "verify": "node --test tests/reproduce.test.mjs",
-      "state": "pending"
+      "state": "Clean checkout dependencies installed on D drive"
     }
   ],
   "integrationOwner": "Astra"

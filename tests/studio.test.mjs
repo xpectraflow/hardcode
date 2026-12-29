@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { request as httpRequest } from "node:http";
 import {
@@ -186,6 +186,8 @@ test("flags changes and missing evidence, and keeps unaffected check history", a
   const url = await serve(t, { runs: root });
   const report = await (await fetch(url + api)).json();
   assert.equal(report.status, "stale");
+  const [listed] = await (await fetch(url + "/api/runs")).json();
+  assert.equal(listed.status, report.status);
   assert.deepEqual(
     new Set(report.changed),
     new Set(["rev-1/analysis.json", "rev-2/preview.stl"]),

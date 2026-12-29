@@ -40,3 +40,11 @@ Handoffs T04 3d8f849, T05 316ed26, T06 5a74399, T09 932a061, T10 939dbc9. Run no
 - T14 2ab9a32 independent package module awaits integration and review. Fixture studies only.
 
 T05 and T09 at f38d6e065077e2d06814cc770c34365416a1fcc1 passed 22 tests including both reviewer mutations, exit 0. npm run check exit 0. Log .tools/f38.log. Next run node --test tests/release.test.mjs.
+
+## First integration review
+
+T11 a2691f9 integrated at 5140c76. T12 5092a86 integrated at 287b3ae. T13 and T14 at 441f51c passed node --test tests/mission.test.mjs tests/release.test.mjs, 7 passes, .tools/441f51c.log. Manual first replay command node src/mission.ts run 2db99950-537c-4c8e-a359-1e0459759f35 b6f251854c6f65b2ca0d8613277d016105723aa284e31e1642dfa5266c55f81b replay exited 0 with runs/studies/cfbf0b3d-c00a-4738-b702-c3b9bfc00818/study.zip. No live offers or real airframe.
+
+Review evidence in .tools/audit11/review.md and .tools/audit1314. Factory shortlisted an inconsistent BOM. Inspection accepted extra analysis. Archive creation accepted missing mount.svg and zero summary energy. First fix ba7c9f275fb2abf89d71240d5ca3aa95df010289. node --test tests/factory.test.mjs tests/studio.test.mjs tests/agent.test.mjs exited 0 with 15 passes and one Studio sample skipped (.tools/initial12.log). Re-run with HARDCODE_RUNS set to baseline runs for real saved-run coverage. Next run node scripts/reproduce.mjs checks.
+
+Studio audit .tools/audit12/repro.mjs demonstrated a wrong list after review and after evidence tampering. node .tools/audit12/rerun.mjs with corrected assertions exited 0, responses in .tools/audit12/replay-pGBD1i. HARDCODE_RUNS set to D:/Projects/Hardcode/runs. node --test tests/studio.test.mjs passed all eight, .tools/studio-fix.log. Prettier repaired src/studio.ts, npm run check and ruff check passed. Studio reviews saved shelf evidence and intake, job dispatch still uses CLI.

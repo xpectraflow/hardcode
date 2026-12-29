@@ -1,4 +1,4 @@
-﻿import { createHash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { lstat, open, readFile, readdir, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -187,16 +187,10 @@ async function listRuns(root: string) {
   );
   const runs = [];
   for (const { name: id } of candidates) {
-    const saved = await readState(root, id);
-    if (!saved) continue;
-    const { state, updated } = saved;
-    runs.push({
-      id,
-      updated,
-      status: label(state.status),
-      cad: label(state.cad),
-      attempts: Array.isArray(state.attempts) ? state.attempts.length : 0,
-    });
+    const run = await inspectRun(root, id);
+    if (!run) continue;
+    const { updated, status, cad, attempts } = run;
+    runs.push({ id, updated, status, cad, attempts: attempts.length });
   }
   return runs.sort(
     (a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id),

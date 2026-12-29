@@ -332,7 +332,9 @@ async function inspectRun(root: string, id: string) {
     if (integrity === "missing" || integrity === "changed") changed.add(path);
     files.set(path, {
       path,
-      url: `/api/runs/${id}/files/${path}`,
+      url:
+        `/api/runs/${id}/files/${path}` +
+        (expected ? "?sha256=" + expected : ""),
       integrity,
       sha256: expected,
     });
@@ -758,13 +760,22 @@ export function createStudio(options: StudioOptions = {}) {
         runId.test(id ?? "")
       ) {
         if (action === undefined) return json(res, await inspectRun(root, id));
-        if (
-          action === "files" &&
-          allowArtifact(parts) &&
-          (await readState(root, id))
-        ) {
+        if (action === "files" && allowArtifact(parts)) {
+          const saved = await readState(root, id);
+          if (!saved) throw new HttpError(404, "Run unavailable.");
           const file = await artifact(root, id, parts);
           if (!file) throw new HttpError(404, "Artifact unavailable.");
+          const hashes = record(saved.state.hashes);
+          const current = hashes[parts.join("/")] ?? hashes[parts.join("\\")];
+          const pinned = new URLSearchParams(req.url?.split("?")[1]).get(
+            "sha256",
+          );
+          const actual = createHash("sha256").update(file.bytes).digest("hex");
+          if (
+            (current !== undefined && current !== actual) ||
+            (pinned !== null && (pinned !== actual || current !== pinned))
+          )
+            throw new HttpError(409, "Evidence changed. Reload the report.");
           const name = parts.at(-1)!;
           const inline = /\.(?:jsonl?|sdoc|log)$/.test(name);
           res.writeHead(200, {

@@ -763,12 +763,22 @@ function artifactList(files) {
         "artifacts",
         files.map((file) => {
           const item =
-            file.integrity === "missing"
+            ["missing","changed"].includes(file.integrity)
               ? el("code", "", file.path)
               : link(file.path, file.url);
           if (item instanceof HTMLAnchorElement) {
             item.target = "_blank";
             item.rel = "noopener";
+            if(file.integrity==="verified")item.onclick=async event=>{
+              event.preventDefault();
+              const response=await fetch(file.url,{cache:"no-store"}).catch(()=>null);
+              if(!response?.ok){location.reload();return;}
+              const download=document.createElement("a");
+              download.href=URL.createObjectURL(await response.blob());
+              download.download=file.path.split("/").at(-1);
+              download.click();
+              setTimeout(()=>URL.revokeObjectURL(download.href),30000);
+            };
           }
           return el("li", "", item, badge(file.integrity));
         }),
@@ -872,6 +882,7 @@ function scene(attempt) {
       const response = await fetch(attempt.preview.url, {
         signal: controller.signal,
       });
+      if(response.status===409){location.reload();return;}
       if (!response.ok) throw new Error("The STL file could not be opened.");
       const vertices = parseStl(await response.arrayBuffer());
       if (controller.signal.aborted) return;

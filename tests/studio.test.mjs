@@ -399,3 +399,16 @@ test(
     );
   },
 );
+
+test("verified shelf links reject changed evidence", async (t) => {
+  const { run, root } = await fixture(t);
+  const url = await serve(t, { runs: root });
+  const report = await (await fetch(url + api)).json();
+  const link = url + report.attempts[0].checks[0].evidence[0].url;
+  assert.equal((await fetch(link)).status, 200);
+  await writeFile(
+    join(run, "rev-1", "analysis.json"),
+    '{"deflection_mm":0.01}',
+  );
+  assert.equal((await fetch(link)).status, 409);
+});

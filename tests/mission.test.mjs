@@ -26,6 +26,42 @@ test("confirmation gates a fixture, rework is visible and evidence goes stale", 
   const { folder } = cli("mission", ["run", id, digest, "replay"]);
   const inspect = (code = 0) => cli("mission", ["inspect", folder], code);
   assert.equal(inspect().status, "study_only");
+  const study = join(folder, "study");
+  const stale = join(study, "stale-analysis.json");
+  writeFileSync(
+    stale,
+    readFileSync(join(study, "trials/1/rev-1/analysis.json")),
+  );
+  assert.deepEqual(inspect(2).changed, ["stale-analysis.json"]);
+  rmSync(stale);
+  const pack = (expected) => {
+    const r = spawnSync(
+      ".venv/Scripts/python.exe",
+      [
+        "-m",
+        "hardcode.release",
+        join(study, "trials/3"),
+        join(folder, "review.zip"),
+        study,
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(r.status, expected, r.stderr);
+    return r.stderr;
+  };
+  const drawing = join(study, "assembly/drawings/mount.svg");
+  const svg = readFileSync(drawing);
+  rmSync(drawing);
+  assert.match(pack(1), /mount.svg/);
+  writeFileSync(drawing, svg);
+  const summaryPath = join(study, "summary.json");
+  const original = readFileSync(summaryPath);
+  const summary = JSON.parse(original);
+  assert.equal(summary.manufacturing, "shortlisted");
+  writeFileSync(summaryPath, JSON.stringify({ ...summary, energyWh: 0 }));
+  assert.match(pack(1), /energy disagrees/);
+  writeFileSync(summaryPath, original);
+  pack(0);
   const receipts = JSON.parse(
     readFileSync(join(folder, "study", "plate-receipt.json")),
   ).receipts;

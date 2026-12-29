@@ -502,6 +502,197 @@ def replay_instructions(commit, driver, state, archive):
     }
 
 
+def verify_study(archive, hashes, shelf):
+    """Cross-check the integrated study even when a new ZIP manifest was just made."""
+    if not any(
+        name.startswith(
+            (
+                "study/assembly/",
+                "study/trials/",
+                "study/summary.json",
+                "study/simulation/",
+                "study/brief.json",
+            )
+        )
+        for name in hashes
+    ):
+        return
+
+    def read(path):
+        return decode_json(archive.read("study/" + path + ".json"))
+
+    def check_files(folder, files, required):
+        require(required <= files.keys(), f"Incomplete {folder} evidence list")
+        for name, digest in files.items():
+            require(
+                hashes.get(f"study/{folder}/{name}") == digest,
+                f"Missing or changed {folder}/{name}",
+            )
+
+    summary = read("summary")
+    brief = read("brief")
+    cards = {c["field"]: c["value"] for c in brief["cards"]}
+    require(
+        summary["status"] == "study_only"
+        and summary["brief"] == brief["digest"] == brief["confirmation"]["digest"]
+        and brief["confirmation"]["mode"] == "confirmed"
+        and not brief["blockers"]
+        and not brief["conflicts"],
+        "Inconsistent confirmed brief",
+    )
+
+    assembly = read("assembly/report")
+    require(
+        assembly == read("assembly-receipt")
+        and assembly["status"] == summary["assembly"] == "pass",
+        "Assembly receipt disagrees",
+    )
+    attachments = {
+        "drawings/frame.svg",
+        "drawings/mount.svg",
+        "parts/frame.step",
+        "parts/mount.step",
+    }
+    check_files(
+        "assembly",
+        assembly["artifacts"],
+        attachments
+        | {
+            "assembly.FCStd",
+            "assembly.step",
+            "preview.stl",
+            "bom.json",
+            "parts/sensor.step",
+            "spec.json",
+        },
+    )
+    require(
+        read("assembly/bom") == read("assembly/spec")["bom"], "Conflicting assembly BOM"
+    )
+    simulation = read("simulation/result")
+    require(
+        simulation == read("simulation-receipt") and simulation["status"] == "pass",
+        "Simulation receipt disagrees",
+    )
+    check_files(
+        "simulation",
+        {name: meta["sha256"] for name, meta in simulation["artifacts"].items()},
+        {"solver-input.json", "case.json", "mission-raw.json", "structural-raw.json"},
+    )
+    budget = read("budget-receipt")
+    case = read("case")
+    oracle = read("verification-receipt")
+    require(
+        case["stepSha256"]
+        == oracle["stepSha256"]
+        == hashes["study/plate.step"]
+        == hashes["study/assembly/parts/mount.step"],
+        "Stale mount reference",
+    )
+    selected = [
+        c
+        for c in budget["candidates"]
+        if c["id"] == summary["preferred"] == budget["preferred"]
+    ]
+    require(
+        len(selected) == 1
+        and all(selected[0][k] == v for k, v in case.items() if k != "stepSha256")
+        and case["passed"] is True
+        and oracle["passed"] is True,
+        "Budget selection disagrees",
+    )
+    require(
+        read("simulation/case") == read("simulation-input")
+        and read("simulation-input")["phases"] == case["phases"],
+        "Simulation inputs disagree",
+    )
+    energy = math.fsum(p["watts"] * p["seconds"] / 3600 for p in case["phases"])
+    for value in (
+        summary["energyWh"],
+        case["energyWh"],
+        simulation["energyWh"],
+        read("simulation/mission-raw")["analyticalEnergyWh"],
+        float(oracle["energyWh"]),
+    ):
+        require(
+            math.isclose(energy, value, rel_tol=0, abs_tol=1e-8),
+            "Mission energy disagrees",
+        )
+    scenario = read("budget-input")["scenario"]
+    for key, field in (
+        ("payload_kg", "payloadMass"),
+        ("hours", "duration"),
+        ("distance_km", "routeDistance"),
+    ):
+        require(
+            scenario[key] == cards[field]["min"] == cards[field]["max"],
+            f"Brief and {key} disagree",
+        )
+    report = read("manufacturing/report")
+    packet = read("manufacturing/supplier-packet/packet")
+    require(
+        report == read("manufacturing-receipt")
+        and report["status"] == summary["manufacturing"]
+        and report["city"]
+        == packet["destination"]["city"]
+        == cards["assemblyCity"]
+        == summary["assemblyCity"]
+        and read("sourcing-receipt")["destination"]
+        == cards["shipCity"]
+        == summary["shipCity"],
+        "Supplier routing or status disagrees",
+    )
+    require(
+        packet["assembly_report_sha256"] == hashes["study/assembly/report.json"],
+        "Stale supplier packet",
+    )
+    check_files(
+        "manufacturing",
+        report["artifacts"],
+        {"supplier-packet/packet.json", "supplier-packet/UNSENT-rfq.md"},
+    )
+    check_files(
+        "manufacturing/supplier-packet", packet["attachment_sha256"], attachments
+    )
+    check_files("assembly", packet["attachment_sha256"], attachments)
+    pilot = read("plate-receipt")
+    require(
+        pilot == read("planning/summary")
+        and pilot["mode"] == summary["mode"]
+        and pilot["status"] == summary["plate"] == "awaiting_review"
+        and pilot["receipts"],
+        "Plate history disagrees",
+    )
+    provider = {"live": "codex", "replay": "recording"}[pilot["mode"]]
+    for i, receipt in enumerate(pilot["receipts"], 1):
+        prefix = f"study/trials/{i}/"
+        trial_files = {
+            "shelf/" + k[len(prefix) :]: v
+            for k, v in hashes.items()
+            if k.startswith(prefix)
+        }
+
+        class Trial:
+            def read(self, name, prefix=prefix):
+                return archive.read(prefix + name.removeprefix("shelf/"))
+
+        _, _, trial = shelf_trace(Trial(), trial_files)
+        require(
+            receipt == read(f"planning/{i}-receipt")
+            and receipt["provider"] == provider
+            and receipt["mode"] == pilot["mode"]
+            and trial["id"] == receipt["runId"]
+            and trial["status"] == receipt["status"]
+            and len(trial["attempts"]) == 1
+            and all(receipt["result"][k] == v for k, v in trial["attempts"][0].items())
+            and receipt["result"]["analysis"] == read(f"trials/{i}/rev-1/analysis")
+            and [receipt["proposal"]["thickness_mm"]]
+            == read(f"trials/{i}/spec")["thicknesses_mm"],
+            f"Trial {i} disagrees with planning receipt",
+        )
+    require(trial == shelf, "Final trial differs from shelf trace")
+
+
 def verify(archive):
     entries = zip_members(archive)
     require(MANIFEST in entries, "Missing manifest.json")
@@ -532,6 +723,7 @@ def verify(archive):
     for name, digest in actual.items():
         require(expected[name] == digest, f"Checksum mismatch: {name}")
     trace, stock, state = shelf_trace(archive, actual)
+    verify_study(archive, actual, state)
     require(
         encode_json(trace) == archive.read("trace-matrix.json"),
         "Trace matrix disagrees with shelf evidence",

@@ -14,6 +14,7 @@ import {
   cpSync,
   readdirSync,
   statSync,
+  existsSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -26,10 +27,9 @@ const save = (p: string, data: unknown) =>
 const hash = (p: string) =>
   createHash("sha256").update(readFileSync(p)).digest("hex");
 const answers = read("examples/mission/answers.json");
+const syntheticBrief = "Synthetic test only: 0.2 kg payload, 15 minutes, 3 km";
 export async function fixture() {
-  let v = await store.create(
-    "Synthetic test only: 0.2 kg payload, 15 minutes, 3 km",
-  );
+  let v = await store.create(syntheticBrief);
   for (const [key, value] of Object.entries(answers))
     v = await store.answer(v.id, key as IntakeField, String(value), v.digest);
   return {
@@ -72,12 +72,19 @@ function assess(v: IntakeView) {
       : undefined;
   };
   const city = value("shipCity"),
-    pin = value("shipPin");
+    pin = value("shipPin"),
+    assemblyCity = value("assemblyCity");
   const routes: Record<string, string> = {
     Bengaluru: "560001",
     Delhi: "110001",
   };
+  const outsideFixture = v.cards
+    .filter((c) => c.value !== null && !Object.hasOwn(answers, c.field))
+    .map((c) => c.field);
   const supported =
+    v.rawBrief === syntheticBrief &&
+    !v.attachments.length &&
+    !outsideFixture.length &&
     hover &&
     value("platform") === "compare" &&
     value("routeBasis") === "total route" &&
@@ -85,6 +92,8 @@ function assess(v: IntakeView) {
     typeof city === "string" &&
     Object.hasOwn(routes, city) &&
     routes[city] === pin &&
+    typeof assemblyCity === "string" &&
+    Object.hasOwn(routes, assemblyCity) &&
     exact("payloadMass") === 0.2 &&
     exact("duration") === 0.25 &&
     exact("routeDistance") === 3 &&
@@ -94,6 +103,7 @@ function assess(v: IntakeView) {
           ![
             "shipCity",
             "shipPin",
+            "assemblyCity",
             "payloadMass",
             "routeDistance",
             "duration",
@@ -107,19 +117,21 @@ function assess(v: IntakeView) {
   return {
     status: supported ? "fixture-only" : "unsupported",
     concepts,
+    outsideFixture,
     city,
+    assemblyCity,
     reason:
       "Only the nominal synthetic imaging fixture can run. No calibrated platform or flight evidence.",
   };
 }
-function call(exe: string, args: string[]) {
+function call(exe: string, args: string[], allowed = [0]) {
   const r = spawnSync(exe, args, {
     encoding: "utf8",
     windowsHide: true,
     timeout: 600000,
     maxBuffer: 10_000_000,
   });
-  if (r.error || r.status !== 0)
+  if (r.error || r.status === null || !allowed.includes(r.status))
     throw Error(
       args.join(" ") + " failed " + (r.error?.message ?? r.stderr.slice(-1200)),
     );
@@ -145,6 +157,7 @@ async function run(id: string, digest: string, mode: string) {
     v.digest !== digest ||
     decision.status !== "fixture-only" ||
     !decision.city ||
+    !decision.assemblyCity ||
     !["live", "replay"].includes(mode)
   )
     throw Error(
@@ -263,6 +276,33 @@ async function run(id: string, digest: string, mode: string) {
         scope: "Fixture price comparison, physical fit unknown",
       };
     });
+    const manufacturing = await task(
+      "manufacturing",
+      ["assembly", "sourcing"],
+      () => {
+        const report = JSON.parse(
+          call(
+            resolve(".venv/Scripts/python.exe"),
+            [
+              "-m",
+              "hardcode.factory",
+              path("assembly"),
+              path("manufacturing"),
+              "--city",
+              String(decision.assemblyCity),
+            ],
+            [0, 1],
+          ),
+        );
+        if (
+          !report.packet ||
+          !report.rfq ||
+          !["shortlisted", "gaps"].includes(report.status)
+        )
+          throw Error("Manufacturing evidence incomplete");
+        return report;
+      },
+    );
     const pilot = await task("plate", [], () =>
       study(
         mode,
@@ -287,12 +327,17 @@ async function run(id: string, digest: string, mode: string) {
       preferred: trade.preferred,
       energyWh: simulation.energyWh,
       assembly: assembly.status,
+      manufacturing: manufacturing.status,
+      assemblyCity: decision.assemblyCity,
+      shipCity: decision.city,
       plate: pilot.status,
       gaps: [
         "Uncalibrated mission and environment",
         "No validated vehicle, imaging stability or flight tests",
         "Assembly, coupon and shelf are separate benchmarks",
         "No live offers or component fit confirmation",
+        "No supplier confirmation. RFQ is unsent",
+        "Missing system interfaces, wiring, CG, assembly instructions, physical inspection and test results",
         "Not approved for manufacture",
       ],
     };
@@ -317,18 +362,30 @@ async function run(id: string, digest: string, mode: string) {
 async function inspectStudy(folder: string) {
   const index = read(join(folder, "published.json"));
   const v = await store.show(index.id);
+  const baseline = v.confirmations.find((c) => c.digest === index.digest);
+  if (!baseline) throw Error("Published brief confirmation not found");
   const current = hashes(join(folder, "study"));
-  const changed = Object.keys(index.files).filter(
-    (f) => current[f] !== index.files[f],
-  );
+  const changed = [
+    ...new Set([...Object.keys(index.files), ...Object.keys(current)]),
+  ].filter((f) => current[f] !== index.files[f]);
   if (v.digest !== index.digest || v.confirmation?.mode !== "confirmed")
     changed.push("brief");
-  if (hash(join(folder, "study.zip")) !== index.zip) changed.push("study.zip");
+  if (
+    !existsSync(join(folder, "study.zip")) ||
+    hash(join(folder, "study.zip")) !== index.zip
+  )
+    changed.push("study.zip");
   if (changed.length) process.exitCode = 2;
   return {
     status: changed.length ? "stale" : "study_only",
     changed,
-    impacts: v.changePreview.invalidatedSinceLastReview,
+    impacts: [
+      ...new Set(
+        v.answers
+          .filter((a) => a.revision > baseline.revision)
+          .flatMap((a) => a.invalidated),
+      ),
+    ],
   };
 }
 if (import.meta.main) {

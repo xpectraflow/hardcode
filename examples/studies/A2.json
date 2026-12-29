@@ -1,0 +1,17 @@
+{
+  "project": "A2",
+  "basis": "fixture",
+  "inputs": {
+    "diameter_mm": 66,
+    "height_mm": 100,
+    "wall_mm": 2,
+    "board_top_mm": 24,
+    "battery_width_mm": 20,
+    "battery_depth_mm": 26,
+    "battery_height_mm": 32,
+    "port_center_z_mm": 44,
+    "plug_width_mm": 12,
+    "plug_height_mm": 8,
+    "plug_inset_mm": 26
+  }
+}

@@ -256,7 +256,9 @@ function renderStart() {
   attached.value = fromLocal("studio.references");
   const studyLink = el("a", "");
   function updateStudyLink() {
-    const match = examples.find(p => p.id !== "M4" && p.brief === draft.value);
+    const match = examples.find(
+      (p) => p.id !== "M4" && p.brief === draft.value,
+    );
     studyLink.hidden = !match;
     if (match) {
       studyLink.href = "/studies.html?project=" + match.id;
@@ -762,23 +764,28 @@ function artifactList(files) {
         "ul",
         "artifacts",
         files.map((file) => {
-          const item =
-            ["missing","changed"].includes(file.integrity)
-              ? el("code", "", file.path)
-              : link(file.path, file.url);
+          const item = ["missing", "changed"].includes(file.integrity)
+            ? el("code", "", file.path)
+            : link(file.path, file.url);
           if (item instanceof HTMLAnchorElement) {
             item.target = "_blank";
             item.rel = "noopener";
-            if(file.integrity==="verified")item.onclick=async event=>{
-              event.preventDefault();
-              const response=await fetch(file.url,{cache:"no-store"}).catch(()=>null);
-              if(!response?.ok){location.reload();return;}
-              const download=document.createElement("a");
-              download.href=URL.createObjectURL(await response.blob());
-              download.download=file.path.split("/").at(-1);
-              download.click();
-              setTimeout(()=>URL.revokeObjectURL(download.href),30000);
-            };
+            if (file.integrity === "verified")
+              item.onclick = async (event) => {
+                event.preventDefault();
+                const response = await fetch(file.url, {
+                  cache: "no-store",
+                }).catch(() => null);
+                if (!response?.ok) {
+                  location.reload();
+                  return;
+                }
+                const download = document.createElement("a");
+                download.href = URL.createObjectURL(await response.blob());
+                download.download = file.path.split("/").at(-1);
+                download.click();
+                setTimeout(() => URL.revokeObjectURL(download.href), 30000);
+              };
           }
           return el("li", "", item, badge(file.integrity));
         }),
@@ -882,7 +889,10 @@ function scene(attempt) {
       const response = await fetch(attempt.preview.url, {
         signal: controller.signal,
       });
-      if(response.status===409){location.reload();return;}
+      if (response.status === 409) {
+        location.reload();
+        return;
+      }
       if (!response.ok) throw new Error("The STL file could not be opened.");
       const vertices = parseStl(await response.arrayBuffer());
       if (controller.signal.aborted) return;
@@ -1290,34 +1300,41 @@ async function loadRuns() {
             "ul",
             "run-list",
             runs.map((item) =>
-              el(
-                "li",
-                "",
-                link(
-                  el(
-                    "div",
-                    "stack-tight",
-                    el(
-                      "div",
-                      "row between",
-                      el("strong", "", `Shelf · ${item.id.slice(0, 8)}`),
-                      badge(item.status),
-                    ),
-                    el(
-                      "div",
-                      "row between",
-                      el("small", "mono", item.id),
+              item.status === "unreadable"
+                ? el(
+                    "li",
+                    "row between",
+                    el("small", "mono", item.id),
+                    badge(item.status),
+                  )
+                : el(
+                    "li",
+                    "",
+                    link(
                       el(
-                        "small",
-                        "",
-                        `${item.cad ?? "CAD unknown"} · ${item.attempts} ${item.attempts === 1 ? "revision" : "revisions"} · ${date(item.updated)}`,
+                        "div",
+                        "stack-tight",
+                        el(
+                          "div",
+                          "row between",
+                          el("strong", "", `Shelf · ${item.id.slice(0, 8)}`),
+                          badge(item.status),
+                        ),
+                        el(
+                          "div",
+                          "row between",
+                          el("small", "mono", item.id),
+                          el(
+                            "small",
+                            "",
+                            `${item.cad ?? "CAD unknown"} · ${item.attempts} ${item.attempts === 1 ? "revision" : "revisions"} · ${date(item.updated)}`,
+                          ),
+                        ),
                       ),
+                      runLink(item.id),
+                      "run-link",
                     ),
                   ),
-                  runLink(item.id),
-                  "run-link",
-                ),
-              ),
             ),
           )
         : el(

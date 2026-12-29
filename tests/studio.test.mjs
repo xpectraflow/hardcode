@@ -412,3 +412,19 @@ test("verified shelf links reject changed evidence", async (t) => {
   );
   assert.equal((await fetch(link)).status, 409);
 });
+
+test("unreadable neighbors do not hide saved shelf runs", async (t) => {
+  const { root } = await fixture(t);
+  const url = await serve(t, { runs: root });
+  const bad = "f".repeat(32);
+  await mkdir(join(root, bad));
+  for (const state of [null, '{"id":']) {
+    if (state) await writeFile(join(root, bad, "state.json"), state);
+    const res = await fetch(url + "/api/runs");
+    assert.equal(res.status, 200);
+    const list = await res.json();
+    assert.equal(list.find((x) => x.id === id).status, "awaiting_review");
+    assert.equal(list.find((x) => x.id === bad).status, "unreadable");
+    assert.equal((await fetch(url + "/api/runs/" + bad)).status, 404);
+  }
+});

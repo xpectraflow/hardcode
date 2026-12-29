@@ -200,10 +200,23 @@ async function listRuns(root: string) {
   );
   const runs = [];
   for (const { name: id } of candidates) {
-    const run = await inspectRun(root, id);
-    if (!run) continue;
-    const { updated, status, cad, attempts } = run;
-    runs.push({ id, updated, status, cad, attempts: attempts.length });
+    try {
+      const { updated, status, cad, attempts } = await inspectRun(root, id);
+      runs.push({ id, updated, status, cad, attempts: attempts.length });
+    } catch (error) {
+      if (
+        !(error instanceof HttpError) &&
+        !(error instanceof Error && "code" in error)
+      )
+        throw error;
+      runs.push({
+        id,
+        status: "unreadable",
+        updated: "",
+        cad: null,
+        attempts: 0,
+      });
+    }
   }
   return runs.sort(
     (a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id),

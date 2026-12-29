@@ -68,7 +68,7 @@ for (const id of cases)
       function run(spec) {
         writeFileSync(file, JSON.stringify(spec));
         const s = cli(0, "run", file);
-        assert.equal(s.result.basis, "fixture");
+        assert.equal(s.result.basis, spec.basis);
         assert.equal(s.result.project, id);
         assert.equal(cli(0, "inspect", s.folder, file).status, "current");
         t.diagnostic(
@@ -82,6 +82,7 @@ for (const id of cases)
       }
       const initial = run(draft);
       const altered = structuredClone(draft);
+      altered.basis = "user-unverified";
       Object.assign(altered.inputs, change);
       const updated = run(altered);
       assert.deepEqual(cli(2, "inspect", initial.folder, file).changed, [
@@ -104,6 +105,7 @@ for (const id of cases)
         (name, second = false) => artifact(second ? updated : initial, name),
       );
       const bad = structuredClone(draft);
+      bad.basis = "user-unverified";
       Object.assign(bad.inputs, invalid);
       writeFileSync(file, JSON.stringify(bad));
       assert.match(

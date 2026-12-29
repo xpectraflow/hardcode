@@ -12,7 +12,9 @@ const project = byId("project"),
   run = byId("run"),
   reset = byId("reset");
 let catalogue, inputs, current, dirty;
+let displayed;
 function clear(title, message) {
+  displayed = undefined;
   byId("decision").textContent = title;
   byId("status").textContent = message;
   results.replaceChildren();
@@ -157,14 +159,39 @@ byId("draft").onsubmit = async (event) => {
     const { error, result, id, files } = await response.json();
     if (!response.ok) throw Error(error);
     clear(result.decision, result.limitations);
+    displayed = id;
+    const stale = () => {
+      if (displayed === id)
+        clear(
+          "Evidence unavailable",
+          "The stored study has changed or cannot be read. Run again before using the results.",
+        );
+    };
     const links = node("div", undefined, "files");
     for (const name of [...files, "manifest.json"]) {
       const link = node("a", name);
       link.href = "/api/studies/" + id + "/" + name;
       link.download = name;
+      link.onclick = async (event) => {
+        event.preventDefault();
+        try {
+          const response = await fetch(link.href, { cache: "no-store" });
+          if (!response.ok) return stale();
+          const blob = await response.blob();
+          if (displayed !== id) return;
+          const download = node("a");
+          download.href = URL.createObjectURL(blob);
+          download.download = name;
+          download.click();
+          setTimeout(() => URL.revokeObjectURL(download.href), 30000);
+        } catch {
+          stale();
+        }
+      };
       links.append(link);
       if (name.endsWith(".svg")) {
         const img = node("img");
+        img.onerror = stale;
         img.src = link.href;
         img.alt = current.title + " · " + name;
         results.append(img);

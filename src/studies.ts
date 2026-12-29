@@ -7,6 +7,7 @@ import {
   readdirSync,
   lstatSync,
   renameSync,
+  rmSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -59,36 +60,41 @@ export async function runStudy(
   mkdirSync(parent, { recursive: true });
   if (!lstatSync(parent).isDirectory()) throw Error("Invalid study directory");
   mkdirSync(work);
-  writeFileSync(join(work, "input.json"), input, { flag: "wx" });
-  const python = join(
-    home,
-    ".venv",
-    process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
-  );
-  const child = spawn(python, ["-m", "hardcode.studies", work], {
-    cwd: home,
-    windowsHide: true,
-    timeout: 180000,
-  });
-  let err = "";
-  child.stderr.setEncoding("utf8").on("data", (s) => (err += s));
-  child.stdout.resume();
-  const code = await new Promise<number | null>((ok, fail) => {
-    child.on("error", fail);
-    child.on("close", ok);
-  });
-  if (code !== 0) {
-    writeFileSync(join(work, "error.txt"), err);
-    throw Error(err.slice(-1200) || "Worker interrupted");
+  try {
+    writeFileSync(join(work, "input.json"), input, { flag: "wx" });
+    const python = join(
+      home,
+      ".venv",
+      process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
+    );
+    const child = spawn(python, ["-m", "hardcode.studies", work], {
+      cwd: home,
+      windowsHide: true,
+      timeout: 180000,
+    });
+    let err = "";
+    child.stderr.setEncoding("utf8").on("data", (s) => (err += s));
+    child.stdout.resume();
+    const code = await new Promise<number | null>((ok, fail) => {
+      child.on("error", fail);
+      child.on("close", ok);
+    });
+    if (code !== 0) {
+      throw Error(err.slice(-1200) || "Worker interrupted");
+    }
+    const result = JSON.parse(read(join(work, "result.json")));
+    const files = index(work);
+    writeFileSync(
+      join(work, "manifest.json"),
+      JSON.stringify({ id, files }, null, 2),
+    );
+    renameSync(work, folder);
+    return { id, folder, files: Object.keys(files), result };
+  } finally {
+    // Clean only this invocation's newly created, unpublished staging folder.
+    if (lstatSync(work, { throwIfNoEntry: false })?.isDirectory())
+      rmSync(work, { recursive: true, force: true, maxRetries: 3 });
   }
-  const result = JSON.parse(read(join(work, "result.json")));
-  const files = index(work);
-  writeFileSync(
-    join(work, "manifest.json"),
-    JSON.stringify({ id, files }, null, 2),
-  );
-  renameSync(work, folder);
-  return { id, folder, files: Object.keys(files), result };
 }
 if (import.meta.main) {
   const [cmd, arg, source] = process.argv.slice(2);

@@ -6,11 +6,13 @@ Local mechanical engineering controllers with a CLI and an MCP server. [Architec
 
 Run `node src/studio.ts` after setup. Open http://127.0.0.1:4173 to choose an editable example or describe your own project. [Twenty engineering projects](docs/engineer-projects.md) includes the evaluation prompt, references, expected deliverables and the limits of the tests. Reproduce the first interview checks with `node scripts/evaluate-projects.mjs`.
 
+Open **Studies** in Studio for [19 editable component studies](docs/engineering-studies.md) with model assumptions, local calculations and downloadable evidence. Run `node scripts/evaluate-studies.mjs` to reproduce the engineering evaluations. M4 remains available through the shelf workflow.
+
 ## Try the v0 study on Windows
 
 The supported demonstration is a synthetic imaging payload and separate mechanical benchmarks. It stops at engineering study. The [verification ledger](docs/ledger.md) and [task board](docs/v0-tasks.json) describe the current limits. Complete the dependency and FreeCAD setup below first.
 
-Run `node src/studio.ts` and open http://127.0.0.1:4173 to start a brief, inspect questions and confirm a revision. Studio also reviews shelf runs, including earlier failures, STL previews and exact evidence. Engineering studies are launched from the CLI. Keep `HARDCODE_RUNS` consistent across processes. The default is the local `runs` directory.
+Run `node src/studio.ts` and open http://127.0.0.1:4173 to start a brief, inspect questions and confirm a revision. Studio also reviews shelf runs, including earlier failures, STL previews and exact evidence. The imaging mission and shelf controllers launch from the CLI. Keep `HARDCODE_RUNS` consistent across processes. The default is the local `runs` directory.
 
 For a first interview in PowerShell, try
 

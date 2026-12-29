@@ -68,9 +68,9 @@ A passing first interview preserves the original text on reload, asks at most th
 
 ## Engineering evidence
 
-Only M4 has a separate worker demonstration in this evaluation. The raw brief supplies a 2 mm limit. The demonstration adds the existing shelf fixture's geometry, stock catalog, load, material model, stress and price constraints. The interview does not automatically supply or infer them. A 300 by 100 mm plate with a 50 N tip load was tested at four thicknesses. The 4 and 6 mm candidates missed the deflection limit. The 8 mm candidate passed deflection but lacked stock. The 10 mm candidate passed at 0.783 mm. At 150 N even the 10 mm candidate failed at 2.348 mm. Both studies used FreeCAD and a local solver with simulated inventory. Neither is physical validation.
+M4 uses the original shelf worker demonstration. The raw brief supplies a 2 mm limit. The demonstration adds the existing shelf fixture's geometry, stock catalog, load, material model, stress and price constraints. The interview does not automatically supply or infer them. A 300 by 100 mm plate with a 50 N tip load was tested at four thicknesses. The 4 and 6 mm candidates missed the deflection limit. The 8 mm candidate passed deflection but lacked stock. The 10 mm candidate passed at 0.783 mm. At 150 N even the 10 mm candidate failed at 2.348 mm. Both studies used FreeCAD and a local solver with simulated inventory. Neither is physical validation.
 
-The other nineteen desired outputs and change tests remain engineering work. In particular, load-based sizing does not establish vibration isolation, a dimensional fit check does not establish thermal performance and pin connectivity does not establish electrical ratings.
+The other nineteen examples now have [component studies](engineering-studies.md) with editable numerical inputs, artifacts and change tests. Each example uses a separate synthetic fixture. In particular, load-based sizing does not establish vibration isolation, a dimensional fit check does not establish thermal performance and pin connectivity does not establish electrical ratings.
 
 ## Using the interviews
 

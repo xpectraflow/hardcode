@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { startStudio } from "../src/studio.ts";
@@ -35,6 +36,18 @@ test("Studio lists the studies, runs each worker, serves artifacts and blocks st
     (await post({ project: "A1", basis: "fixture", inputs: {} })).status,
     422,
   );
+  const modified = {
+    ...catalogue.find((p) => p.id === "V1").inputs,
+    board_width_mm: 116,
+  };
+  const falseFixture = await post({
+    project: "V1",
+    basis: "fixture",
+    inputs: modified,
+  });
+  assert.equal(falseFixture.status, 422);
+  assert.match((await falseFixture.json()).error, /fixture claim/);
+  assert.deepEqual(readdirSync(resolve(runs, "projects")), []);
   for (const { id, inputs } of catalogue) {
     const response = await post({ project: id, inputs, basis: "fixture" });
     const data = await response.json();

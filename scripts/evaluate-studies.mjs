@@ -23,6 +23,7 @@ const args = [
   "tests/studies.test.mjs",
   "tests/study-review.test.mjs",
   "tests/study-studio.test.mjs",
+  "tests/study-page.test.mjs",
 ];
 const env = { ...process.env, STUDY_EVIDENCE: folder };
 delete env.STUDY_CASES;
@@ -60,12 +61,17 @@ for (const { id, change } of catalogue) {
     const result = json(join(dir, "result.json"));
     assert.equal(input.project, id);
     assert.equal(result.project, id);
-    assert.equal(result.basis, "fixture");
+    assert.equal(
+      result.basis,
+      name === "original" ? "fixture" : "user-unverified",
+    );
+    assert.equal(input.basis, result.basis);
     assert.equal(result.decision, trace.decisions[bundles.length]);
     if (!bundles.length)
       assert.deepEqual(input, json("examples/studies/" + id + ".json"));
     bundles.push({
       path: id + "/" + name,
+      basis: result.basis,
       decision: result.decision,
       manifestSha256: digest(manifest),
       files: Object.keys(files),

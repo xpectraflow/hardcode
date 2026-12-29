@@ -34,6 +34,17 @@ def main(folder):
     )
     module = import_module("." + code.lower(), __package__)
     spec = module.Input.model_validate(data["inputs"])
+    if data["basis"] == "fixture":
+        path = (
+            Path(__file__).resolve().parents[2]
+            / "examples"
+            / "studies"
+            / f"{code}.json"
+        )
+        require(
+            data == json.loads(path.read_text(encoding="utf-8-sig")),
+            "Invalid fixture claim. Mark edited inputs user-unverified.",
+        )
     output = Output(folder)
     result = module.solve(spec, output)
     output.save(

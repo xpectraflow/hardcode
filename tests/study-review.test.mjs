@@ -9,6 +9,7 @@ const root = mkdtempSync(resolve(".tools/review-"));
 function probe(id, patch, expected, verify) {
   test(id + " reviewer " + JSON.stringify(patch), () => {
     const data = JSON.parse(example(id));
+    data.basis = "user-unverified";
     Object.assign(data.inputs, patch);
     const file = resolve(root, id + ".json");
     writeFileSync(file, JSON.stringify(data));

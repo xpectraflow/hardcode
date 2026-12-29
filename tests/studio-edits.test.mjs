@@ -180,3 +180,63 @@ test("Studio restores an explicit interview type through refresh and clears it a
   const fresh = await app("?view=brief", "new-brief");
   assert.equal(labeled(fresh, "Interview type", "select").value, "");
 });
+
+test("M5 lets the user remove and restore the last datum", async () => {
+  const studyDOM = setupDOM("?project=M5", [
+    "project",
+    "fields",
+    "results",
+    "run",
+    "reset",
+    "decision",
+    "status",
+    "basis",
+    "title",
+    "brief",
+    "output",
+    "change",
+    "draft",
+  ]);
+  await import("../studio/studies.js");
+  const studyFieldset = studyDOM.querySelector("#fields");
+  const datums = () =>
+    studyFieldset
+      .querySelectorAll("fieldset")
+      .find((item) => item.children[0].textContent === "datums");
+  const remove = () =>
+    datums()
+      .querySelectorAll("button")
+      .find((item) => item.textContent === "Remove last");
+  remove().onclick();
+  remove().onclick();
+  assert.ok(remove());
+  remove().onclick();
+  assert.equal(remove(), undefined);
+  assert.equal(datums().querySelectorAll("input").length, 0);
+  const controls = studyDOM.querySelector("#draft");
+  await controls.onsubmit({ preventDefault() {} });
+  assert.equal(studyDOM.querySelector("#decision").textContent, "rework");
+  const uiResultId = studyDOM
+    .querySelector("#results")
+    .querySelector("code").textContent;
+  const uiResult = await (
+    await local("/api/studies/" + uiResultId + "/result.json")
+  ).json();
+  assert.deepEqual(uiResult.values.missing, ["base", "front", "left"]);
+  datums()
+    .querySelectorAll("button")
+    .find((b) => b.textContent === "Add item")
+    .onclick();
+  const restored = datums().querySelector("input");
+  assert.equal(restored.type, "text");
+  restored.value = "base";
+  restored.oninput();
+  await controls.onsubmit({ preventDefault() {} });
+  const id = studyDOM
+    .querySelector("#results")
+    .querySelector("code").textContent;
+  const retry = await (
+    await local("/api/studies/" + id + "/result.json")
+  ).json();
+  assert.deepEqual(retry.values.missing, ["front", "left"]);
+});

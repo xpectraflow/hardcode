@@ -43,12 +43,13 @@ function controls(parent, model) {
         const row = node("div", undefined, "pair");
         row.append(
           button("Add item", () => {
-            value.push(structuredClone(value.at(-1)));
+            value.push(structuredClone(value.at(-1) ?? ""));
             refresh();
             changed();
           }),
         );
-        if (value.length > 1)
+        const minimum = current.id === "M5" && key === "datums" ? 0 : 1;
+        if (value.length > minimum)
           row.append(
             button("Remove last", () => {
               value.pop();

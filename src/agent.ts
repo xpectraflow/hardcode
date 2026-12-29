@@ -22,7 +22,9 @@ export async function study(mode: string, path: string, replay?: string) {
   const spec = specSchema.parse(json(path));
   const fingerprint = createHash("sha256")
     .update(JSON.stringify(spec))
-    .update(readFileSync(process.env.HARDCODE_STOCK ?? "examples/stock.json"))
+    .update(
+      JSON.stringify(json(process.env.HARDCODE_STOCK ?? "examples/stock.json")),
+    )
     .digest("hex");
   const recording =
     mode === "replay"

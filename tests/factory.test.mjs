@@ -188,3 +188,14 @@ test('rejects a rehashed BOM that disagrees with the approved make/buy list', ()
   assert.match(changed.report.gaps[0].reason, /BOM must agree/);
   assert.deepEqual(readdirSync(changed.output), ['report.json']);
 });
+
+test('a passing label cannot override a contradictory BOM finding', () => {
+  const copy = join(scratch, 'contradiction');
+  cpSync(reference, copy, {recursive:true});
+  const path = join(copy,'report.json');
+  const report = json(path);
+  report.checks.bom.quantity_mismatches.frame = {expected:1, actual:2};
+  writeFileSync(path, JSON.stringify(report));
+  const {output} = factory(copy, 'rejected-bom', 'Bengaluru', 1);
+  assert.equal(existsSync(join(output,'supplier-packet')), false);
+});

@@ -9,6 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
+from .assembly import check_bom
+
 FIXTURE = "synthetic-civil-imaging-payload"
 PARTS = {"frame": "make", "mount": "make", "sensor": "buy"}
 MADE = ("frame", "mount")
@@ -219,6 +221,12 @@ def verify_assembly(root, report):
     except (KeyError, TypeError, ValueError) as error:
         gaps.append(
             {"path": "spec.json / bom.json / worker-report.json", "reason": str(error)}
+        )
+        return None
+
+    if checks["bom"] != check_bom(bom):
+        gaps.append(
+            {"path": "report.json", "reason": "reported BOM check disagrees with bom.json"}
         )
         return None
 

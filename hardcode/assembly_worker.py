@@ -8,8 +8,8 @@ from pathlib import Path
 import FreeCAD as App
 import Part
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from assembly import (
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hardcode.assembly import (
     LENGTH_TOLERANCE_MM,
     PARTS,
     VOLUME_TOLERANCE_MM3,

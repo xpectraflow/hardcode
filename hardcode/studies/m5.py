@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from pydantic import Field
 
 from . import Name, Nonnegative, Positive, Spec, distinct
@@ -23,7 +25,10 @@ class Input(Spec):
 def solve(s, o):
     a, b = s.variants
     distinct([a.id, b.id])
-    travel = max(abs(a.width_mm - b.width_mm), abs(a.depth_mm - b.depth_mm))
+    travel = max(
+        abs(Decimal(str(x)) - Decimal(str(y)))
+        for x, y in ((a.width_mm, b.width_mm), (a.depth_mm, b.depth_mm))
+    )
     shared = set(a.datums) & set(b.datums)
     missing = sorted({"base", "left", "front"} - shared)
     fits = [
@@ -39,7 +44,7 @@ def solve(s, o):
     ok = (
         all(p["fits"] for p in fits)
         and not missing
-        and travel <= s.stop_travel_mm
+        and travel <= Decimal(str(s.stop_travel_mm))
         and s.locator_scatter_mm <= s.max_repeat_mm
     )
     if ok:
@@ -59,7 +64,7 @@ def solve(s, o):
         {
             "fits": fits,
             "missing": missing,
-            "required_travel_mm": travel,
+            "required_travel_mm": float(travel),
             "repeat_ok": s.locator_scatter_mm <= s.max_repeat_mm,
             "shared": ok,
         },

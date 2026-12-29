@@ -33,7 +33,7 @@ def solve(s, o):
         )
         - r
     )
-    ok = edge > 0 and all(b - a > 2 * r for a, b in itertools.pairwise(xs))
+    ok = edge > 1e-6 and all(b - a > 2 * r + 1e-6 for a, b in itertools.pairwise(xs))
     o.table(
         "centers",
         [{"x_mm": x, "y_mm": y, "diameter_mm": s.hole_diameter_mm} for x in xs],
@@ -59,5 +59,5 @@ def solve(s, o):
             "minimum_edge_mm": edge,
             "clear": ok,
         },
-        "Worst-case collinear radial errors plus half diametral play. Single row with orthogonal datum. Excludes tilt, tool runout and wear.",
+        "Worst-case collinear radial errors plus half diametral play. Require more than 0.000001 mm clearance. Single row with orthogonal datum. Excludes tilt, tool runout and wear.",
     )

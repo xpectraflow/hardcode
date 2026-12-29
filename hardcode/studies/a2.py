@@ -5,6 +5,7 @@ from .draw import drawing
 
 
 class Input(Spec):
+    minimum_feature_mm: Positive = 0.8
     diameter_mm: Positive
     height_mm: Positive
     wall_mm: Positive
@@ -33,7 +34,9 @@ def solve(s, o):
         "Invalid stack or battery envelope",
     )
     require(
-        low > t and high < h and 0 <= x and hypot(x, s.plug_width_mm / 2) < r - t,
+        min(t, low - t, h - high) >= s.minimum_feature_mm
+        and 0 <= x
+        and hypot(x, s.plug_width_mm / 2) < r - t,
         "Invalid port location",
     )
     issues = []

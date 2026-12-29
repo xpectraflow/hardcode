@@ -1,6 +1,8 @@
+from typing import Literal
+
 from pydantic import Field
 
-from . import Positive, Spec, require
+from . import Positive, Spec
 from .draw import plot
 
 
@@ -9,11 +11,11 @@ class Input(Spec):
     rigidity_Nm2: list[Positive] = Field(min_length=2, max_length=2)
     max_load_N: Positive
     gauge_range_mm: Positive
-    zero_reference: str = Field(min_length=1, max_length=120)
+    zero_reference: Literal["Unloaded midspan after seating"]
 
 
 def solve(s, o):
-    require(s.zero_reference.strip(), "Missing zero")
+
     series = []
     values = []
     rows = []

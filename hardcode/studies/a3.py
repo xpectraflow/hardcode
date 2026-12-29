@@ -1,3 +1,5 @@
+from math import sqrt
+
 from pydantic import Field
 
 from . import Name, Nonnegative, Positive, Spec, distinct, require
@@ -23,7 +25,7 @@ def solve(s, o):
     values = []
     rows = []
     for c in s.sensors:
-        floor = 3 * c.noise_N + c.step_N + s.reference_uncertainty_N
+        floor = 3 * sqrt(2) * c.noise_N + c.step_N + s.reference_uncertainty_N
         valid = c.capacity_N >= s.range_N and floor <= s.min_change_N
         values.append(
             {
@@ -51,5 +53,5 @@ def solve(s, o):
     return o.result(
         "shortlist" if rows else "no match",
         values,
-        "Positive force only. Screen at 3 RMS noise plus one readout step and reference uncertainty. Enter traceable loads and readings for loading and unloading. Verify drift, hysteresis and cross-axis response experimentally.",
+        "Positive force only. Difference of two independent single readings. Three standard deviations of difference noise plus one step and the reference uncertainty on the change. Enter traceable loads and readings for loading and unloading. Verify drift, hysteresis and cross-axis response experimentally.",
     )

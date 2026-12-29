@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from pydantic import Field
 
 from . import Nonnegative, Positive, Spec, require
@@ -14,7 +16,7 @@ class Input(Spec):
     max_open_mm: Positive
     insertion_gap_mm: Positive
     per_jaw_limit_N: Positive
-    friction: Positive
+    friction: Positive = Field(ge=1e-9)
     load_factor: float = Field(ge=1, le=100)
     cups: list[Cup] = Field(min_length=2, max_length=24)
 
@@ -25,10 +27,9 @@ def solve(s, o):
     for c in s.cups:
         lower = c.mass_g * 0.00980665 * s.load_factor / (2 * s.friction)
         upper = min(s.per_jaw_limit_N, c.crush_limit_per_jaw_N)
-        travel = (
-            s.min_open_mm < c.diameter_mm
-            and c.diameter_mm + s.insertion_gap_mm <= s.max_open_mm
-        )
+        travel = s.min_open_mm < c.diameter_mm and Decimal(
+            str(c.diameter_mm)
+        ) + Decimal(str(s.insertion_gap_mm)) <= Decimal(str(s.max_open_mm))
         rows.append(
             {
                 "diameter_mm": c.diameter_mm,

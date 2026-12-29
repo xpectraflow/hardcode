@@ -1,0 +1,19 @@
+# Component studies implementation ledger
+
+Baseline d68936c. The 20 intake prompts are the scope. M4 uses the existing shelf workflow. All other IDs have a dedicated task. Astra owns integration, TS orchestration, Python schema and the worker for each task in sequence. Sol reviewers independently try to obtain a wrong success. Inputs are synthetic. A passing eval means the model behaves as specified within the assumptions in result.json. Physical acceptance remains open for every project.
+
+Each ID owns examples/studies/ID.json, hardcode/studies/id.py (lowercase), tests/studies/ID.mjs. Each depends on the shared runner at 75e47cc and locked Python environment. CAD tasks use Open Cascade. For any row, run `$env:STUDY_CASES='ID'` then `node --test tests/studies.test.mjs`. Require expected numerical or artifact evidence, changed output, stale original, invalid input rejection, successful retry, and tamper detection. First command after handoff is `node --test tests/study-review.test.mjs` for adversarial checks.
+
+| Task | Acceptance on amendment | First run / follow-up |
+|---|---|---|
+| A1 | Recalculate sampled isolator response after mass change | 75e47cc passed. Continuous sweep not covered |
+| A2 | Relocated port clears battery and emits shell | 58a79af passed. Reject thin bridges |
+| A3 | Narrow change threshold removes sensor | 9ce0710 passed. Account for two readings |
+| A4 | Stationary requirement excludes fixed wing alone | 9ce0710 passed. Exact ceiling at overlap boundary |
+| A5 | Span increase changes predicted curve and exceeds gauge | 9ce0710 passed. Lock unloaded zero |
+| M1 | Datum change moves centers and recalculates edge | dd1792b passed. Reject tangencies |
+| M2 | Third cup exceeds travel | dd1792b passed. Reject underflow and excess opening |
+| M3 | Shallow drawer requires repack | dd1792b passed. Verify cut volume and closed mesh |
+| M5 | Missing shared datum blocks nest | dd1792b passed. Compare decimal travel |
+
+Aerospace and mechanical handoffs. Reviewer reproductions under .tools/auditA and .tools/auditM. Corrected all four aerospace errors and seven mechanical cases. A3 fixture threshold adjusted from 0.04 to 0.05 N to bracket the corrected floor. A1 remains discrete spectral lines only. Local .tools/repairs.log has nine scenario passes and twelve reviewer cases, exit 0. Next groups are automotive then student projects, then Studio and clean reproduction.

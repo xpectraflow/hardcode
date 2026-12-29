@@ -1,6 +1,6 @@
 from pydantic import Field
 
-from . import Name, Positive, Spec, distinct
+from . import Name, Positive, Spec, distinct, require
 from .draw import drawing
 
 
@@ -27,6 +27,10 @@ def solve(s, o):
     distinct([a.id for a in s.tools])
     x = y = row = 0
     t = s.wall_mm
+    require(
+        t >= 0.1 and min(v.height_mm for v in s.tools) >= 0.1,
+        "Invalid feature below 0.1 mm",
+    )
     margin = 2 * (t + s.finger_clearance_mm)
     layout = []
     for i, tool in enumerate(s.tools):
@@ -61,11 +65,13 @@ def solve(s, o):
         )
         for p in layout:
             w, d, h = p["width"], p["depth"], p["height"]
-            export(
+            actual = export(
                 o,
                 "tray-" + str(p["part"]),
                 cut(box(0, 0, 0, w, d, h), box(t, t, t, w - 2 * t, d - 2 * t, h)),
             )
+            cavity = (w - 2 * t) * (d - 2 * t) * (h - t)
+            require(abs(w * d * h - actual - cavity) < cavity * 1e-6, "Invalid cavity")
     return o.result(
         "candidate" if ok else "repack",
         layout,

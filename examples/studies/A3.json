@@ -3,7 +3,7 @@
   "basis": "fixture",
   "inputs": {
     "range_N": 12,
-    "min_change_N": 0.04,
+    "min_change_N": 0.05,
     "reference_uncertainty_N": 0.005,
     "sensors": [
       {

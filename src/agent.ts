@@ -1,3 +1,4 @@
+import { parseInput } from "./json.ts";
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,7 +12,7 @@ const plan = z.strictObject({
   thickness_mm: z.int().positive(),
   rationale: z.string().trim().min(1),
 });
-const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const json = (p: string) => parseInput(readFileSync(p, "utf8"));
 const save = (p: string, data: unknown) =>
   writeFileSync(p, JSON.stringify(data, null, 2), { flag: "wx" });
 export async function study(mode: string, path: string, replay?: string) {

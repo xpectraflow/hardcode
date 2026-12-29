@@ -17,7 +17,9 @@ WORKER_TIMEOUT_S = 300
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    from .verify_release import decode_json
+
+    return decode_json(path.read_bytes())
 
 
 def write_json(path, value):

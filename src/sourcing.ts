@@ -1,3 +1,4 @@
+import { parseInput } from "./json.ts";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -668,7 +669,7 @@ async function main(args: string[]): Promise<number> {
   }
   const [catalog, offers, request] = await Promise.all(
     paths.map(
-      async (path) => JSON.parse(await readFile(path, "utf8")) as unknown,
+      async (path) => parseInput(await readFile(path, "utf8")) as unknown,
     ),
   );
   if (command === "import") {

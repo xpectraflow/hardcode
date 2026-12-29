@@ -1,3 +1,4 @@
+import { parseInput } from "./json.ts";
 import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -125,7 +126,7 @@ export function validate(input: unknown) {
   return data;
 }
 export function roundtrip(path: string) {
-  const data = validate(JSON.parse(readFileSync(path, "utf8")));
+  const data = validate(parseInput(readFileSync(path, "utf8")));
   const result = spawnSync(
     resolve(
       process.platform === "win32"

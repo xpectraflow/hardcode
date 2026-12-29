@@ -1,3 +1,4 @@
+import { parseInput } from "./json.ts";
 import {
   intakeStore,
   renderStrictDoc,
@@ -24,7 +25,7 @@ import { isDeepStrictEqual } from "node:util";
 import { spawnSync } from "node:child_process";
 const root = resolve(process.env.HARDCODE_RUNS ?? "runs");
 const store = intakeStore(root);
-const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const read = (p: string) => parseInput(readFileSync(p, "utf8"));
 const save = (p: string, data: unknown) =>
   writeFileSync(p, JSON.stringify(data, null, 2), { flag: "wx" });
 const hash = (p: string) =>

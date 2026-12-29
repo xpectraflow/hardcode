@@ -1,3 +1,4 @@
+import { parseInput } from "./json.ts";
 import { roundtrip } from "./contracts.ts";
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -94,7 +95,7 @@ async function main() {
       return design(
         designSchema.parse({
           ...values,
-          spec: JSON.parse(readFileSync(positionals[0], "utf8")),
+          spec: parseInput(readFileSync(positionals[0], "utf8")),
         }),
       );
     }

@@ -113,7 +113,9 @@ def screen(data):
 
 if __name__ == "__main__":
     raw = Path(sys.argv[1]).read_text(encoding="utf-8")
-    data = json.loads(raw)
+    from .verify_release import decode_json
+
+    data = decode_json(raw.encode())
     precise = json.loads(raw, parse_float=Fraction)["scenario"]
     data["scenario"]["over_budget"] = (
         precise["distance_km"] > precise["hours"] * precise["speed_kmh"]

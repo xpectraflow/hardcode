@@ -62,3 +62,18 @@ def test_odoo(monkeypatch):
     row["currency_id"] = [2, "EUR"]
     with pytest.raises(ValueError):
         source.lookup("example")
+
+
+def test_duplicate_input(cli, tmp_path):
+    from pathlib import Path
+
+    from hardcode.assembly import read_json
+
+    spec = tmp_path / "duplicate.json"
+    spec.write_text(
+        Path("examples/shelf.json").read_text().replace("{", r'{"tip_load_\u006e":150,')
+    )
+    assert "Duplicate JSON key" in cli("run", spec, fails=True)
+    spec.write_text('{"sensor_mm":[120,32,24],"sensor_mm":[56,32,24]}')
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        read_json(spec)

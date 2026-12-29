@@ -1,140 +1,158 @@
 {
   "version": 1,
   "goal": "Confirmed mission to independently checked prototype review package",
-  "budgetHours": 48,
-  "initialReady": [
-    "T01",
-    "T02"
-  ],
   "tasks": [
     {
       "id": "T01",
-      "targetHours": "0-3",
-      "owner": "integration",
+      "owner": "Astra",
       "dependsOn": [],
       "deliverable": "Freeze the shelf baseline, Windows paths and test commands. Record tool versions and cold start times.",
-      "acceptance": "Reopen existing shelf evidence. Run native and build123d smoke tests. No writes to old runs."
+      "acceptance": "Reopen existing shelf evidence. Run native and build123d smoke tests. No writes to old runs.",
+      "scope": "scripts/baseline.py, docs/evidence/T01",
+      "verify": ".venv\\Scripts\\python.exe scripts/baseline.py",
+      "state": "running"
     },
     {
       "id": "T02",
-      "targetHours": "0-4",
-      "owner": "contracts",
+      "owner": "Astra",
       "dependsOn": [],
       "deliverable": "Define versioned Project, Requirement, Scenario, Part, Interface, Candidate, Job, Evidence, Finding and Release schemas. Generate Python fixtures.",
-      "acceptance": "Round-trip units and tolerances across TS and Python. Reject dimension mismatch, unknown unit, duplicate ID and missing provenance."
+      "acceptance": "Round-trip units and tolerances across TS and Python. Reject dimension mismatch, unknown unit, duplicate ID and missing provenance.",
+      "scope": "src/contracts.ts, hardcode/contracts.py, tests/contracts.*, examples/contracts/*",
+      "verify": "node --test tests/contracts.test.mjs",
+      "state": "running"
     },
     {
       "id": "T03",
-      "targetHours": "4-9",
-      "owner": "runtime",
+      "owner": "Sol-runtime",
       "dependsOn": [
         "T01",
         "T02"
       ],
       "deliverable": "Persist dependency graph, leases, cancellation, attempts, events, invalidation and content hashes in SQLite. Keep binaries in immutable run folders.",
-      "acceptance": "Kill a worker during publish, restart and replay duplicate completion. Exactly one result becomes current. Reject late output."
+      "acceptance": "Kill a worker during publish, restart and replay duplicate completion. Exactly one result becomes current. Reject late output.",
+      "scope": "src/jobs.ts, hardcode/jobs.py, tests/jobs.*, examples/jobs/*",
+      "verify": "node --test tests/jobs.test.mjs",
+      "state": "isolated development"
     },
     {
       "id": "T04",
-      "targetHours": "4-9",
-      "owner": "systems",
+      "owner": "Sol-systems",
       "dependsOn": [
         "T02"
       ],
       "deliverable": "Build adaptive intake, answer history, confirmation, amendment and StrictDoc export. Separate site, altitude datum and delivery geography.",
-      "acceptance": "Initial brief cannot select a platform. Hover imaging and corridor mapping prompt different questions. Changing delivery city reopens sourcing only unless dependencies change."
+      "acceptance": "Initial brief cannot select a platform. Hover imaging and corridor mapping prompt different questions. Changing delivery city reopens sourcing only unless dependencies change.",
+      "scope": "src/intake.ts, hardcode/intake.py, tests/intake.*, examples/intake/*",
+      "verify": "node --test tests/intake.test.mjs",
+      "state": "isolated development"
     },
     {
       "id": "T05",
-      "targetHours": "4-12",
-      "owner": "sourcing",
+      "owner": "Sol-sourcing",
       "dependsOn": [
         "T02"
       ],
       "deliverable": "Implement a read-only source importer and normalized part records. Record manufacturer evidence and interface data separately from offers.",
-      "acceptance": "Verify two competing part choices from primary sources. Reject incompatible, expired, unavailable and invented part IDs. Fixtures visibly labelled."
+      "acceptance": "Verify two competing part choices from primary sources. Reject incompatible, expired, unavailable and invented part IDs. Fixtures visibly labelled.",
+      "scope": "src/sourcing.ts, hardcode/sourcing.py, tests/sourcing.*, examples/sourcing/*",
+      "verify": "node --test tests/sourcing.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T06",
-      "targetHours": "4-12",
-      "owner": "verification",
+      "owner": "Sol-checker",
       "dependsOn": [
         "T02"
       ],
       "deliverable": "Build independent reference calculations, mutation cases and an evidence checker before accepting candidate outputs.",
-      "acceptance": "Catch kg versus g, double counted energy, missing mass, stale STEP and passing summaries paired with failing raw data."
+      "acceptance": "Catch kg versus g, double counted energy, missing mass, stale STEP and passing summaries paired with failing raw data.",
+      "scope": "src/oracle.ts, hardcode/oracle.py, tests/oracle.*, examples/oracle/*",
+      "verify": "node --test tests/oracle.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T07",
-      "targetHours": "9-15",
-      "owner": "agents",
+      "owner": "Astra",
       "dependsOn": [
         "T03",
         "T04"
       ],
       "deliverable": "Connect one authenticated model runtime and role-specific tools. Persist typed proposals and tool receipts. Route findings to responsible roles.",
-      "acceptance": "Live model proposes a plan, calls a worker, receives a failure and revises. Recorded replay runs offline. Scripted replay cannot count as live."
+      "acceptance": "Live model proposes a plan, calls a worker, receives a failure and revises. Recorded replay runs offline. Scripted replay cannot count as live.",
+      "scope": "src/agent.ts, hardcode/agent.py, tests/agent.*, examples/agent/*",
+      "verify": "node --test tests/agent.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T08",
-      "targetHours": "12-17",
-      "owner": "architecture",
+      "owner": "Astra",
       "dependsOn": [
         "T04",
         "T05",
         "T06"
       ],
       "deliverable": "Compare platform families only after confirmation. Implement one supported family and solve its coupled mass, energy, mission and interface budgets.",
-      "acceptance": "Evaluate at least three distinct candidates. Recompute after substitution. Reject nonconvergence and show limiting constraint for an impossible case."
+      "acceptance": "Evaluate at least three distinct candidates. Recompute after substitution. Reject nonconvergence and show limiting constraint for an impossible case.",
+      "scope": "src/trade.ts, hardcode/trade.py, tests/trade.*, examples/trade/*",
+      "verify": "node --test tests/trade.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T09",
-      "targetHours": "6-19",
-      "owner": "mechanical",
+      "owner": "Sol-CAD",
       "dependsOn": [
         "T01",
         "T02"
       ],
       "deliverable": "Build parametric assembly templates, bought-part envelopes, mounting interfaces, part exports and drawing generation.",
-      "acceptance": "Native reopen and STEP round trip agree on part counts and geometry. Detect interference, a displaced mount and an orphan BOM row."
+      "acceptance": "Native reopen and STEP round trip agree on part counts and geometry. Detect interference, a displaced mount and an orphan BOM row.",
+      "scope": "src/assembly.ts, hardcode/assembly.py, tests/assembly.*, examples/assembly/*",
+      "verify": "node --test tests/assembly.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T10",
-      "targetHours": "12-21",
-      "owner": "simulation",
+      "owner": "Sol-physics",
       "dependsOn": [
         "T04",
         "T06"
       ],
       "deliverable": "Implement mission integration and one independent structural solver workflow for a critical manufactured part. Persist raw cases.",
-      "acceptance": "Compare against known solutions, refine time step and mesh, verify load balance. Invalid boundary conditions or missing solver block the claim."
+      "acceptance": "Compare against known solutions, refine time step and mesh, verify load balance. Invalid boundary conditions or missing solver block the claim.",
+      "scope": "src/physics.ts, hardcode/physics.py, tests/physics.*, examples/physics/*",
+      "verify": "node --test tests/physics.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T11",
-      "targetHours": "19-22",
-      "owner": "manufacturing",
+      "owner": "Sol-DFM",
       "dependsOn": [
         "T05",
         "T09"
       ],
       "deliverable": "Map make or buy decisions, tolerances and process constraints to vendor capabilities. Generate unsent RFQs.",
-      "acceptance": "Each custom part links to drawing, material, process and candidate or explicit gap. An incompatible machine envelope rejects the vendor."
+      "acceptance": "Each custom part links to drawing, material, process and candidate or explicit gap. An incompatible machine envelope rejects the vendor.",
+      "scope": "src/factory.ts, hardcode/factory.py, tests/factory.*, examples/factory/*",
+      "verify": "node --test tests/factory.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T12",
-      "targetHours": "9-22",
-      "owner": "product",
+      "owner": "Sol-UI",
       "dependsOn": [
         "T02",
         "T03"
       ],
       "deliverable": "Deliver a conversational brief and confirmation card first, then timeline, revision comparison, model preview and evidence review.",
-      "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats."
+      "acceptance": "Submit a brief, reload during execution, inspect a failed check and open the exact artifact without reading agent chats.",
+      "scope": "src/studio.ts, hardcode/studio.py, tests/studio.*, examples/studio/*",
+      "verify": "node --test tests/studio.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T13",
-      "targetHours": "21-30",
-      "owner": "integration",
+      "owner": "Astra",
       "dependsOn": [
         "T07",
         "T08",
@@ -142,39 +160,49 @@
         "T10"
       ],
       "deliverable": "Connect the real providers and close the design, simulation and sourcing feedback loop.",
-      "acceptance": "Force two failures from different disciplines. The agent changes relevant variables, reruns affected checks and retains rejected attempts."
+      "acceptance": "Force two failures from different disciplines. The agent changes relevant variables, reruns affected checks and retains rejected attempts.",
+      "scope": "src/mission.ts, hardcode/mission.py, tests/mission.*, examples/mission/*",
+      "verify": "node --test tests/mission.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T14",
-      "targetHours": "30-34",
-      "owner": "release",
+      "owner": "Sol-package",
       "dependsOn": [
         "T11",
         "T12",
         "T13"
       ],
       "deliverable": "Build immutable review ZIP, trace matrix, rebuild commands, checksums, limitations and supplier packet.",
-      "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim."
+      "acceptance": "Extract to a fresh folder, verify every link and digest. A missing drawing or a changed part blocks the corresponding claim.",
+      "scope": "src/release.ts, hardcode/release.py, tests/release.*, examples/release/*",
+      "verify": "node --test tests/release.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T15",
-      "targetHours": "34-42",
-      "owner": "verification",
+      "owner": "Sol-audit",
       "dependsOn": [
         "T14"
       ],
       "deliverable": "Replay from clean state, run adversarial and unseen briefs, compare independent results and test recovery.",
-      "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently."
+      "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently.",
+      "scope": "src/redteam.ts, hardcode/redteam.py, tests/redteam.*, examples/redteam/*",
+      "verify": "node --test tests/redteam.test.mjs",
+      "state": "pending"
     },
     {
       "id": "T16",
-      "targetHours": "42-48",
-      "owner": "integration",
+      "owner": "Astra",
       "dependsOn": [
         "T15"
       ],
       "deliverable": "Repair regressions and rerun failed gates plus baseline. Publish source commits and local evidence index.",
-      "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label."
+      "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label.",
+      "scope": "src/reproduce.ts, hardcode/reproduce.py, tests/reproduce.*, examples/reproduce/*",
+      "verify": "node --test tests/reproduce.test.mjs",
+      "state": "pending"
     }
-  ]
+  ],
+  "integrationOwner": "Astra"
 }

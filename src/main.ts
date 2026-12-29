@@ -1,3 +1,4 @@
+import { roundtrip } from "./contracts.ts";
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { z } from "zod";
@@ -65,12 +66,21 @@ async function serve() {
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   switch (command) {
+    case "validate":
+      return roundtrip(args[0]);
     case "mcp":
       return serve();
     case "tools":
       return capabilities();
-    case "inspect":
-      return inspect(args[0]);
+    case "inspect": {
+      const s = inspect(args[0]);
+      if (
+        args.includes("--strict") &&
+        !["awaiting_review", "accepted"].includes(s.status)
+      )
+        process.exitCode = 2;
+      return s;
+    }
     case "review":
       return review(args[0], args[1], args[2]);
     case "run": {

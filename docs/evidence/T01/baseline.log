@@ -1,0 +1,30 @@
+{"command": "git rev-parse HEAD", "exit": 0, "seconds": 0.06, "log": "versionrevparse"}
+b'ab98376b5c9cb2ab4cd0c8eadd153b340335ba01\n'
+{"command": "node -v", "exit": 0, "seconds": 0.05, "log": "versionv"}
+b'v22.23.4\r\n'
+{"command": "uv --version", "exit": 0, "seconds": 0.58, "log": "versionversion"}
+b'uv 0.14.0 (5fa93ac02 2026-12-17 x86_64-pc-windows-msvc)\n'
+{"command": "D:\\Projects\\Hardcode\\.venv\\Scripts\\python.exe -V", "exit": 0, "seconds": 0.05, "log": "versionV"}
+b'Python 3.12.10\r\n'
+{"command": "uv pip freeze", "exit": 0, "seconds": 2.14, "log": "versionpip"}
+b'annotated-types==0.9.0\nanyio==4.16.0\nanytree==2.13.0\nasttokens==3.0.2\nattrs==26.1.0\nbuild123d==0.10.0\ncadquery-ocp==7.8.1.1.post1\ncertifi==2026.11.20\ncffi==2.1.1\nclick==8.5.1\ncolorama==0.4.6\ncontourpy'
+{"command": "\"D:\\Projects\\.tools\\FreeCAD 26.3\\bin\\freecadcmd.exe\" --version", "exit": 0, "seconds": 9.48, "log": "versionversion"}
+b'FreeCAD 26.3.0 Revision: 20261203 (Git shallow)\n'
+{"command": "node src/main.ts inspect 09d5cc5ae6244624a4d2148aae46759f", "exit": 0, "seconds": 2.52, "log": "09d5cc5ae6244624a4d2148aae46759f"}
+09d5cc5ae6244624a4d2148aae46759f failed []
+{"command": "node src/main.ts inspect 9fdbaf7c92274df59864331c1a5b70c4", "exit": 0, "seconds": 0.36, "log": "9fdbaf7c92274df59864331c1a5b70c4"}
+9fdbaf7c92274df59864331c1a5b70c4 awaiting_review []
+{"command": "node src/main.ts inspect ad4c2428c3a648ff9887d5a22b34f3f5", "exit": 0, "seconds": 0.41, "log": "ad4c2428c3a648ff9887d5a22b34f3f5"}
+ad4c2428c3a648ff9887d5a22b34f3f5 awaiting_review []
+{"command": "node src/main.ts inspect b71f3ac815014a48baebd6f82b1a4715", "exit": 0, "seconds": 0.42, "log": "b71f3ac815014a48baebd6f82b1a4715"}
+b71f3ac815014a48baebd6f82b1a4715 awaiting_review []
+{"command": "node src/main.ts inspect c992887ac4244092bb66d8cda1e1ec3f", "exit": 0, "seconds": 0.51, "log": "c992887ac4244092bb66d8cda1e1ec3f"}
+c992887ac4244092bb66d8cda1e1ec3f awaiting_review []
+{"command": "node src/main.ts run examples/shelf.json --cad freecad", "exit": 0, "seconds": 26.34, "log": "freecad"}
+{"command": "node src/main.ts inspect 7b64434e4ad945cba144d53d683f0946", "exit": 0, "seconds": 0.28, "log": "freecadcheck"}
+7b64434e4ad945cba144d53d683f0946 awaiting_review {'revision': 4, 'sku': 'AL-300x100x10', 'checks': {'SHELF-DEFLECTION': True, 'SHELF-STRESS': True, 'SHELF-PRICE': True, 'SHELF-STOCK': True}, 'step_sha256': 'c6f74d7a8eae4cd57583780f90feb657c595e359c6e57d968aa52ffe4559caff', 'analysis': {'deflection_mm': 0.7826086956521744, 'stress_mpa': 9, 'step_sha256': 'c6f74d7a8eae4cd57583780f90feb657c595e359c6e57d968aa52ffe4559caff'}, 'bom': {'sku': 'AL-300x100x10', 'quantity': 1, 'stock': {'available': 1, 'price_usd': 21}, 'step_sha256': 'c6f74d7a8eae4cd57583780f90feb657c595e359c6e57d968aa52ffe4559caff'}}
+{"command": "node src/main.ts run examples/shelf.json --cad build123d", "exit": 0, "seconds": 79.16, "log": "build123d"}
+{"command": "node src/main.ts inspect 5506d89faf8347ea82b2e358c6739e72", "exit": 0, "seconds": 0.3, "log": "build123dcheck"}
+5506d89faf8347ea82b2e358c6739e72 awaiting_review {'revision': 4, 'sku': 'AL-300x100x10', 'checks': {'SHELF-DEFLECTION': True, 'SHELF-STRESS': True, 'SHELF-PRICE': True, 'SHELF-STOCK': True}, 'step_sha256': 'ba881dce4fcd262b54f888ec590dc0503a9de8a598d25504468101c6f6efd4ff', 'analysis': {'deflection_mm': 0.7826086956521744, 'stress_mpa': 9, 'step_sha256': 'ba881dce4fcd262b54f888ec590dc0503a9de8a598d25504468101c6f6efd4ff'}, 'bom': {'sku': 'AL-300x100x10', 'quantity': 1, 'stock': {'available': 1, 'price_usd': 21}, 'step_sha256': 'ba881dce4fcd262b54f888ec590dc0503a9de8a598d25504468101c6f6efd4ff'}}
+{"command": "node src/main.ts inspect ../bad", "exit": 1, "seconds": 0.28, "log": "bad"}
+untouched 144

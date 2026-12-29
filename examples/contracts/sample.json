@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "project": {
+    "id": "project",
+    "source": "fixture/example",
+    "revision": 1,
+    "briefSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "requirements": [
+    {
+      "id": "payload",
+      "source": "fixture/example",
+      "dimension": "mass",
+      "limit": {
+        "value": 20,
+        "tolerance": 0.01,
+        "unit": "kg"
+      },
+      "op": ">=",
+      "method": "weigh"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "loaded",
+      "source": "fixture/example",
+      "requirements": [
+        "payload"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "sensor",
+      "source": "fixture/example",
+      "mass": {
+        "value": 300,
+        "unit": "g",
+        "tolerance": 2
+      }
+    },
+    {
+      "id": "mount",
+      "source": "fixture/example",
+      "mass": {
+        "value": 1,
+        "unit": "kg",
+        "tolerance": 0.05
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "holes",
+      "source": "fixture/example",
+      "from": "sensor",
+      "to": "mount",
+      "kind": "bolt"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "c1",
+      "source": "fixture/example",
+      "revision": 1,
+      "parts": [
+        "sensor",
+        "mount"
+      ],
+      "scenario": "loaded"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j1",
+      "source": "fixture/example",
+      "candidate": "c1",
+      "inputSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "operation": "check"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "source": "fixture/example",
+      "job": "j1",
+      "requirement": "payload",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "mode": "fixture"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "source": "fixture/example",
+      "evidence": "e1",
+      "reason": "unverified fixture"
+    }
+  ],
+  "releases": [
+    {
+      "id": "r1",
+      "source": "fixture/example",
+      "candidate": "c1",
+      "evidence": [
+        "e1"
+      ],
+      "status": "study"
+    }
+  ]
+}

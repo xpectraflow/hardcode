@@ -1,0 +1,13 @@
+# Hardcode integration ledger
+
+[Task board](v0-tasks.json) lists owners, scopes, prerequisites, verification commands and gates. Commands for pending items are targets. Only the integration owner changes shared contracts and merges code. Experiments are isolated until dependencies are green.
+
+## T01 baseline and T02 wire contract
+
+Windows D:\Projects\Hardcode, ab98376b5c9cb2ab4cd0c8eadd153b340335ba01. [Original commands, first-run durations, exits and output](evidence/T01/baseline.log). Local raw evidence under .tools/baseline/runs. Both real CAD tools reached awaiting_review with synthetic stock and a linear beam calculation. Four old reviews reopened and one previous failure stayed failed. SHA-256 snapshots of 144 existing files agreed. No OS cache flush.
+
+Independent Sol reviewer swapped a 4 mm STEP into revision 4 of copied c992887ac4244092bb66d8cda1e1ec3f. Inspect reported stale but exited 0. Review exited 1. Added inspect --strict and regression checks for the swap, refused approval and recovery. Rerun pending.
+
+T02 sample is synthetic and checks schema interchange only. Initial CLI mutation suite passed. Independent review pending. First command for reproduction is node --test tests/contracts.test.mjs.
+
+Research needed on primary parts, vendor capabilities and calibration. Model CLI reports authenticated, no live trial counted. No external solver verified. Outstanding work and evals are listed per task.

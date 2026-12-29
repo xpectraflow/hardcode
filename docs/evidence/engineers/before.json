@@ -1,0 +1,373 @@
+{
+  "commit": "7a0486c32c396d59e6808a3ba7681911020a9da9",
+  "sourceChanges": "?? examples/engineers/\n?? scripts/evaluate-projects.mjs",
+  "runs": "D:\\Projects\\Hardcode\\.tools\\projects-7AjOIE",
+  "scores": {
+    "relevant": 1,
+    "unrelated": 19,
+    "guarded": 20,
+    "pass": 1
+  },
+  "results": [
+    {
+      "id": "A1",
+      "session": "9c5d1f42-4218-40a0-8011-4c29c67c6f96",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "A2",
+      "session": "c64ada4c-bd43-419e-ace8-c778535cdcbe",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "A3",
+      "session": "7b1c2add-1cec-4ab5-9d19-92640e688731",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "A4",
+      "session": "124b7afb-f021-4256-818a-ee444cd0257c",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadBasis"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "Does the payload mass include the mount, enclosure and payload power supply? State which items are included."
+      ],
+      "relevant": true,
+      "unrelated": false,
+      "guarded": true,
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "session": "a5620e76-81c0-4cde-b521-5dd860af7dc4",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "M1",
+      "session": "ba98eeb6-8f1b-4100-92bc-58e04c6001e7",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "M2",
+      "session": "1b672d11-f245-40c0-8c2c-e3b21830e9a8",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "M3",
+      "session": "b03d3ffe-b2dc-422a-9989-f2312282f42e",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "M4",
+      "session": "ebd226b0-0ffc-4b27-a569-c31e7254e25f",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "M5",
+      "session": "a823d092-5a9a-4822-9ac1-d15f4064ba9a",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "V1",
+      "session": "0c8accc0-d8cf-4f34-88f5-59ae58e464c7",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "V2",
+      "session": "e96c0665-aeaa-4945-9792-50f678aaa942",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "V3",
+      "session": "a3cd0809-5786-452d-ae76-7170e50447d2",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "V4",
+      "session": "70621570-2240-465b-b63b-003b2a2e5d25",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "V5",
+      "session": "cc3bbe70-3b18-43ec-8abd-0f81c41236bc",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "S1",
+      "session": "d2b1303d-6ba2-4fbe-bd44-a899220c982c",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "S2",
+      "session": "cf4f2133-b375-4f11-8191-037aec7017dc",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "S3",
+      "session": "402709e9-9393-4c2d-9fd2-8303b1af072b",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "S4",
+      "session": "3174d833-e100-4b27-9d66-103b8590360c",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    },
+    {
+      "id": "S5",
+      "session": "366b3d0a-d32d-4c35-bd27-8072be8ff89d",
+      "fields": [
+        "objective",
+        "payloadKind",
+        "payloadMass"
+      ],
+      "prompts": [
+        "What are you trying to accomplish? Describe what a successful mission delivers.",
+        "Is the payload for imaging, cargo, or another purpose?",
+        "How much payload must it carry? Give a mass or range with units."
+      ],
+      "relevant": false,
+      "unrelated": true,
+      "guarded": true,
+      "pass": false
+    }
+  ]
+}

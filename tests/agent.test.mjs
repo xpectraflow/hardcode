@@ -42,3 +42,36 @@ test("role boundary and replay with real local workers", (t) => {
   );
   for (const r of summary.receipts) assert.equal(r.provider, "recording");
 });
+
+test("replay uses the fingerprinted catalog through all worker calls", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "prices-"));
+  const path = join(root, "stock.json"),
+    stock = JSON.parse(readFileSync("examples/stock.json"));
+  writeFileSync(path, JSON.stringify(stock));
+  const env = {
+    HARDCODE_RUNS: process.env.HARDCODE_RUNS,
+    HARDCODE_STOCK: process.env.HARDCODE_STOCK,
+  };
+  t.after(() => {
+    for (const [k, v] of Object.entries(env))
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    rmSync(root, { recursive: true, force: true });
+  });
+  process.env.HARDCODE_RUNS = root;
+  process.env.HARDCODE_STOCK = path;
+  const { study } = await import("../src/agent.ts");
+  const pending = study(
+    "replay",
+    "examples/shelf.json",
+    "examples/agent/recording.json",
+  );
+  stock["AL-300x100x10"].price_usd = 24;
+  writeFileSync(path, JSON.stringify(stock));
+  const result = await pending;
+  assert.equal(result.receipts.at(-1).result.bom.stock.price_usd, 21);
+  await assert.rejects(
+    study("replay", "examples/shelf.json", "examples/agent/recording.json"),
+    /inputs changed/,
+  );
+});

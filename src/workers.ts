@@ -33,7 +33,7 @@ type Plate = { length: number; width: number; thickness: number };
 type Jobs = {
   cad: { folder: string; cad: z.infer<typeof cad> };
   analysis: { load: number };
-  inventory: { inventory: z.infer<typeof inventory> };
+  inventory: { inventory: z.infer<typeof inventory>; catalogSnapshot?: string };
 };
 export async function worker<K extends keyof Jobs>(
   operation: K,

@@ -22,7 +22,9 @@ def perform(request):
         case "inventory":
             source = {
                 "catalog": lambda: Catalog(
-                    Path(os.getenv("HARDCODE_STOCK", "examples/stock.json"))
+                    request["catalogSnapshot"].encode()
+                    if "catalogSnapshot" in request
+                    else Path(os.getenv("HARDCODE_STOCK", "examples/stock.json"))
                 ),
                 "odoo": Odoo,
             }[request["inventory"]]()

@@ -28,10 +28,10 @@ class Beam:
 
 
 class Catalog:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path | bytes):
         from .verify_release import decode_json
 
-        data = decode_json(path.read_bytes())
+        data = decode_json(path if isinstance(path, bytes) else path.read_bytes())
         self.parts = {sku: Stock.model_validate(row) for sku, row in data.items()}
 
     def lookup(self, sku):

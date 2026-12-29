@@ -21,11 +21,12 @@ export async function study(mode: string, path: string, replay?: string) {
   if (mode === "live" && replay)
     throw Error("Live mode cannot accept recorded proposals");
   const spec = specSchema.parse(json(path));
+  const catalog = JSON.stringify(
+    json(process.env.HARDCODE_STOCK ?? "examples/stock.json"),
+  );
   const fingerprint = createHash("sha256")
     .update(JSON.stringify(spec))
-    .update(
-      JSON.stringify(json(process.env.HARDCODE_STOCK ?? "examples/stock.json")),
-    )
+    .update(catalog)
     .digest("hex");
   const recording =
     mode === "replay"
@@ -92,11 +93,14 @@ export async function study(mode: string, path: string, replay?: string) {
     if (!choices.delete(proposal.thickness_mm))
       throw Error("Unexpected or duplicate thickness");
     proposals.push(proposal);
-    const run = await design({
-      spec: { ...spec, thicknesses_mm: [proposal.thickness_mm] },
-      cad: "freecad",
-      inventory: "catalog",
-    });
+    const run = await design(
+      {
+        spec: { ...spec, thicknesses_mm: [proposal.thickness_mm] },
+        cad: "freecad",
+        inventory: "catalog",
+      },
+      catalog,
+    );
     const checked = inspect(run.id);
     if (!["exhausted", "awaiting_review"].includes(checked.status))
       throw Error("Invalid worker evidence");

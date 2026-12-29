@@ -70,7 +70,10 @@ function requirements(s: Design["spec"]) {
       .join("")
   );
 }
-export async function design({ spec, cad, inventory }: Design) {
+export async function design(
+  { spec, cad, inventory }: Design,
+  catalogSnapshot?: string,
+) {
   const id = randomUUID().replaceAll("-", ""),
     run = directory(id);
   mkdirSync(run, { recursive: true });
@@ -118,7 +121,7 @@ export async function design({ spec, cad, inventory }: Design) {
       });
       const [analysis, stock] = await Promise.all([
         worker("analysis", plate, { load: spec.tip_load_n }),
-        worker("inventory", plate, { inventory }),
+        worker("inventory", plate, { inventory, catalogSnapshot }),
       ]);
       write(join(folder, "analysis.json"), { ...analysis, step_sha256 });
       write(join(folder, "bom.json"), { sku, quantity: 1, stock, step_sha256 });

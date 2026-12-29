@@ -663,26 +663,38 @@ function payloadThresholds(
   matches: ReturnType<typeof thresholds>,
 ) {
   const separator = /[.;,\n]|\b(?:and|but|while|with)\b/i;
-  return matches.filter(({ start, text }, i) => {
+  let previousWasPayload = false;
+  return matches.filter(({ start, text, explicit }, i) => {
     const previous = matches[i - 1];
-    const left = brief
-      .slice(previous ? previous.start + previous.text.length : 0, start)
-      .split(separator)
-      .at(-1)!;
+    const between = brief.slice(
+      previous ? previous.start + previous.text.length : 0,
+      start,
+    );
+    const left = between.split(separator).at(-1)!.trim();
     const right = brief
       .slice(start + text.length, matches[i + 1]?.start)
-      .split(separator)[0];
+      .split(separator)[0]
+      .trim();
     const context = left + " " + right;
-    if (
-      !/\b(?:mount|bracket|battery|frame|chassis|enclosure|airframe|adapter)\b/i.test(
+    const component =
+      /\b(?:mount|bracket|battery|frame|chassis|enclosure|airframe|adapter)\b/i.test(
         context,
-      )
-    )
-      return true;
-    return (
-      /\b(?:payload|cargo)\b/i.test(context) &&
-      /\b(?:including|includes|inclusive)\b/i.test(context)
+      );
+    const payload = /\b(?:payload|cargo)\b/i.test(context);
+    const carry = /\b(?:carry|carrying|transport|deliver|lift|haul)\s*$/i.test(
+      left,
     );
+    // A second bare bound may continue "carry at least 2 kg, at most 3 kg".
+    const continuation =
+      previousWasPayload &&
+      explicit &&
+      !left &&
+      !right &&
+      !/[.;\n]/.test(between);
+    previousWasPayload = component
+      ? payload && /\b(?:including|includes|inclusive)\b/i.test(context)
+      : payload || carry || continuation;
+    return previousWasPayload;
   });
 }
 

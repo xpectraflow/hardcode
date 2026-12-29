@@ -364,6 +364,8 @@ test("payload thresholds exclude unrelated mount mass", (t) => {
   for (const brief of [
     "Carry at least 2 kg of payload. The removable mount must weigh at most 3 kg.",
     "Mount at most 3 kg, payload at least 2 kg.",
+    "Carry at least 2 kg of payload. The electronics must weigh at most 3 kg.",
+    "Tooling weighs at most 3 kg, cargo at least 2 kg.",
     "At least 2 kg of payload and at most 3 kg for the bracket.",
   ]) {
     const c = card(ok("new", brief, "--type", "mission"), "payloadMass");
@@ -373,6 +375,18 @@ test("payload thresholds exclude unrelated mount mass", (t) => {
       "at least 2 kg".replace(/^a/, brief.startsWith("At") ? "A" : "a"),
     );
   }
+});
+
+test("unassigned equipment weight leaves the payload question open", (t) => {
+  const { ok } = fixture(t);
+  const view = ok(
+    "new",
+    "A carrying mission. The electronics must weigh at most 3 kg.",
+    "--type",
+    "mission",
+  );
+  assert.equal(card(view, "payloadMass").value, null);
+  assert.ok(view.questions.some((q) => q.field === "payloadMass"));
 });
 
 test("unchanged Studio answer retains measurement provenance", async (t) => {

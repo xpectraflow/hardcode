@@ -20,6 +20,8 @@ test("validate through CLI, reject mutations and retry", (t) => {
     (x) => (x.parts[0].mass.unit = "oz"),
     (x) => (x.parts[0].id = "project"),
     (x) => delete x.jobs[0].source,
+    (x) => (x.jobs[0].source = "\u200b"),
+    (x) => (x.jobs[0].source = "\u0000"),
     (x) => (x.releases[0].candidate = "missing"),
     (x) => (x.parts[0].mass.tolerance = -1),
   ]) {

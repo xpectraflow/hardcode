@@ -83,6 +83,8 @@ export function validate(input: unknown) {
     ...data.findings,
     ...data.releases,
   ]) {
+    if (!/[\p{L}\p{N}]/u.test(row.source) || /\p{Cc}/u.test(row.source))
+      throw Error("Missing source for " + row.id);
     if (seen.has(row.id)) throw Error("duplicate ID " + row.id);
     seen.add(row.id);
   }

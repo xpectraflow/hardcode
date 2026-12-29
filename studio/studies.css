@@ -1,0 +1,109 @@
+.study {
+  display: grid;
+  grid-template-columns: minmax(350px, 42%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+#draft {
+  overflow: visible;
+}
+#fields,
+#fields fieldset {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  border: 0;
+  min-width: 0;
+}
+#fields fieldset {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+}
+#fields legend {
+  color: var(--muted);
+  padding: 0 8px;
+}
+#fields label,
+.actions,
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+#fields input {
+  width: 44%;
+  padding: 8px;
+  border: 1px solid #bcc7da;
+  border-radius: 6px;
+  font: 14px var(--mono);
+}
+#fields input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.actions {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--line);
+  background: white;
+  padding: 16px 22px;
+  border-radius: 0 0 13px 13px;
+}
+.study img {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#change {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 7px;
+  color: var(--accent-dark);
+}
+#status {
+  white-space: pre-line;
+}
+#project {
+  max-width: 100%;
+  width: auto;
+}
+.pair {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+.pair strong {
+  font: 600 14px var(--mono);
+  text-align: right;
+}
+.files {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.files a {
+  text-decoration: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--soft);
+  font: 14px var(--mono);
+}
+#decision::first-letter,
+#fields label span::first-letter,
+.pair span::first-letter {
+  text-transform: uppercase;
+}
+@media (max-width: 850px) {
+  .study {
+    grid-template-columns: 1fr;
+  }
+  .workspace-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .study .panel-pad {
+    padding: 15px;
+  }
+}

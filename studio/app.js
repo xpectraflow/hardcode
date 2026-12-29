@@ -254,6 +254,17 @@ function renderStart() {
   const attached = textArea(2, 10_240, "One reference per line");
   draft.value = fromLocal("studio.rawBrief");
   attached.value = fromLocal("studio.references");
+  const studyLink = el("a", "");
+  function updateStudyLink() {
+    const match = examples.find(p => p.id !== "M4" && p.brief === draft.value);
+    studyLink.hidden = !match;
+    if (match) {
+      studyLink.href = "/studies.html?project=" + match.id;
+      studyLink.textContent = "Open " + match.title + " with example inputs";
+    }
+  }
+  updateStudyLink();
+  draft.addEventListener("input", updateStudyLink);
   example.addEventListener("change", () => {
     const selected = examples.find((item) => item.id === example.value);
     example.value = "";
@@ -266,6 +277,7 @@ function renderStart() {
     )
       return;
     draft.value = selected.brief;
+    updateStudyLink();
     attached.value = "";
     type.value = "";
     toLocal("studio.rawBrief", draft.value);
@@ -286,6 +298,7 @@ function renderStart() {
     "form",
     "panel-body stack",
     examples.length > 0 && fieldLabel("Try a project idea", example),
+    studyLink,
     fieldLabel("Project in your own words", draft),
     projectOptions && fieldLabel("Interview type", type),
     fieldLabel("Attachment references (optional)", attached),

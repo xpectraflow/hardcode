@@ -55,7 +55,10 @@ export async function runStudy(
   const id = randomUUID(),
     folder = resolve(root, "projects", id);
   const work = folder + ".pending";
-  mkdirSync(work, { recursive: true });
+  const parent = resolve(root, "projects");
+  mkdirSync(parent, { recursive: true });
+  if (!lstatSync(parent).isDirectory()) throw Error("Invalid study directory");
+  mkdirSync(work);
   writeFileSync(join(work, "input.json"), input, { flag: "wx" });
   const python = join(
     home,

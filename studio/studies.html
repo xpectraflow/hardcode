@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Engineering studies · Hardcode Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/studies.css" />
+    <script type="module" src="/studies.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark"></span>hardcode<span class="brand-studio"
+          >Studio</span
+        ></a
+      >
+      <nav class="navigation" aria-label="Workspace">
+        <a href="/?view=brief">Project brief</a
+        ><a href="/studies.html" aria-current="page">Studies</a
+        ><a href="/?view=runs">Shelf reviews</a>
+      </nav>
+      <span class="local"><span></span>Local workspace</span>
+    </header>
+    <main class="stack">
+      <div class="workspace-heading">
+        <div>
+          <h1>Engineering studies</h1>
+          <p>
+            Try a component model with example inputs or your own measurements.
+          </p>
+        </div>
+        <select id="project" aria-label="Choose study" disabled>
+          <option>Loading studies…</option>
+        </select>
+      </div>
+      <section class="study">
+        <form id="draft" class="panel">
+          <div class="panel-header">
+            <h2>Inputs</h2>
+            <button type="button" id="reset" class="button">
+              Reset example
+            </button>
+          </div>
+          <fieldset id="fields" class="panel-pad"></fieldset>
+          <div class="actions">
+            <span id="basis" class="muted"></span
+            ><button id="run" class="button primary" disabled>Run study</button>
+          </div>
+        </form>
+        <div class="stack">
+          <div class="panel panel-pad stack-tight">
+            <h2 id="title"></h2>
+            <p id="brief"></p>
+            <p id="output"></p>
+            <p id="change"></p>
+          </div>
+          <section class="panel panel-pad stack" aria-live="polite">
+            <h2 id="decision">Results</h2>
+            <p id="status">
+              Check each assumption before running. The example is independent
+              of your project brief.
+            </p>
+            <div id="results" class="stack"></div>
+          </section>
+          <p class="muted">
+            Preliminary estimates only. Review model limits and verify with
+            measurements before building.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

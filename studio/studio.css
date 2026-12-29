@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: light;
   --paper: #f3f5f8;
   --surface: #fff;
@@ -608,6 +608,11 @@ tbody tr.active-row {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   }
 }
+@media (max-width: 760px) {
+  .local {
+    display: none;
+  }
+}
 @media (max-width: 560px) {
   .topbar {
     height: 56px;
@@ -630,5 +635,19 @@ tbody tr.active-row {
   .panel-body {
     padding-left: 14px;
     padding-right: 14px;
+  }
+}
+
+@media (max-width: 510px) {
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+  }
+  .navigation {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 44px;
   }
 }

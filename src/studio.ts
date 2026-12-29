@@ -1,3 +1,4 @@
+import { catalogue, example, runStudy, inspect } from "./studies.ts";
 import { createHash } from "node:crypto";
 import { lstat, open, readFile, readdir, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -31,6 +32,9 @@ const revisionFiles = [
 ];
 const staticFiles = new Map([
   ["/", ["index.html", "text/html"]],
+  ["/studies.html", ["studies.html", "text/html"]],
+  ["/studies.js", ["studies.js", "application/javascript"]],
+  ["/studies.css", ["studies.css", "text/css"]],
   ["/studio.css", ["studio.css", "text/css"]],
   ["/app.js", ["app.js", "application/javascript"]],
   ["/mesh.js", ["mesh.js", "application/javascript"]],
@@ -458,7 +462,7 @@ async function inspectRun(root: string, id: string) {
   };
 }
 
-async function body(req: IncomingMessage) {
+async function payload(req: IncomingMessage) {
   if (
     req.headers["content-type"]?.split(";")[0]?.trim() !== "application/json"
   ) {
@@ -474,7 +478,10 @@ async function body(req: IncomingMessage) {
     }
     chunks.push(chunk);
   }
-  const input = parseJson(Buffer.concat(chunks));
+  return Buffer.concat(chunks);
+}
+async function body(req: IncomingMessage) {
+  const input = parseJson(await payload(req));
   if (!input) throw new HttpError(400, "Send a JSON object.");
   return input;
 }
@@ -618,6 +625,68 @@ export function createStudio(options: StudioOptions = {}) {
         res.writeHead(200, { "Content-Type": type + "; charset=utf-8" });
         res.end(content);
         return;
+      }
+      if (raw === "/api/studies") {
+        if (req.method === "GET")
+          return json(
+            res,
+            catalogue.map(({ id, title, brief, output, change }) => ({
+              id,
+              title,
+              brief,
+              output,
+              change,
+              inputs: JSON.parse(example(id)).inputs,
+            })),
+          );
+        const source = (await payload(req)).toString("utf8");
+        try {
+          const { id, files, result } = await runStudy(source, root);
+          return json(res, { id, files, result }, 201);
+        } catch (error) {
+          throw new HttpError(422, String(error));
+        }
+      }
+      if (raw.startsWith("/api/studies/") && req.method === "GET") {
+        const [, , , study, name, ...extra] = raw.split("/");
+        if (
+          extra.length ||
+          !intakeId.test(study) ||
+          !name ||
+          !/^[a-z0-9-]+\.(?:step|stl|json|csv|txt|svg)$/.test(name)
+        )
+          throw new HttpError(404, "Unrecognized study file.");
+        try {
+          const dir = await within(root, ["projects", study], true);
+          const path = await within(dir, [name]);
+          const manifest = await within(dir, ["manifest.json"]);
+          if ((await lstat(path)).size > artifactLimit)
+            throw new HttpError(413, "File too large.");
+          const bytes = await readFile(path);
+          const saved = JSON.parse(await readFile(manifest, "utf8"));
+          if (
+            saved.id !== study ||
+            inspect(dir).status !== "current" ||
+            (name !== "manifest.json" &&
+              saved.files[name] !==
+                createHash("sha256").update(bytes).digest("hex"))
+          )
+            throw new HttpError(
+              409,
+              "Study changed. Rerun before using this file.",
+            );
+          const svg = name.endsWith(".svg");
+          res.writeHead(200, {
+            "Content-Type": svg ? "image/svg+xml" : "application/octet-stream",
+            "Content-Disposition":
+              (svg ? "inline" : "attachment") + '; filename="' + name + '"',
+            "Content-Security-Policy": "default-src 'none'; sandbox",
+          });
+          return res.end(bytes);
+        } catch (error) {
+          if (error instanceof HttpError) throw error;
+          throw new HttpError(404, "Study evidence unavailable.");
+        }
       }
       if (raw === "/api/config" && req.method === "GET")
         return json(res, {

@@ -11,6 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
+import { matchedDecision } from "./review.ts";
 import { z } from "zod";
 import { worker, designSchema, results } from "./workers.ts";
 
@@ -165,7 +166,9 @@ export async function design({ spec, cad, inventory }: Design) {
 
 export function inspect(id: string) {
   const run = directory(id);
-  const { hashes = {}, ...state } = read(join(run, "state.json")) as State;
+  const bytes = readFileSync(join(run, "state.json"));
+  const stateHash = createHash("sha256").update(bytes).digest("hex");
+  const { hashes = {}, ...state } = JSON.parse(bytes.toString("utf8")) as State;
   const changed: string[] = [];
   for (const [key, sha] of Object.entries(hashes)) {
     const file = key.replaceAll("\\", "/");
@@ -180,8 +183,19 @@ export function inspect(id: string) {
     }
   }
   const decision = join(run, "decision.json");
-  if (state.status === "awaiting_review" && existsSync(decision))
-    Object.assign(state, read(decision));
+  if (state.status === "awaiting_review" && existsSync(decision)) {
+    const match = matchedDecision(
+      read(decision),
+      id,
+      state.attempts.at(-1)?.revision,
+      stateHash,
+    );
+    if (match) Object.assign(state, match);
+    else {
+      changed.push("decision.json");
+      state.status = "stale";
+    }
+  }
   const log = join(run, "events.jsonl");
   const events = existsSync(log)
     ? readFileSync(log, "utf8")
@@ -189,7 +203,7 @@ export function inspect(id: string) {
         .filter(Boolean)
         .map((line) => JSON.parse(line))
     : [];
-  return { ...state, changed, events };
+  return { ...state, changed, events, stateHash };
 }
 export function review(id: string, status: string, reason: string) {
   if (!["accepted", "rejected"].includes(status) || !reason?.trim())
@@ -198,6 +212,8 @@ export function review(id: string, status: string, reason: string) {
   if (state.status !== "awaiting_review")
     throw Error("Cannot review " + state.status + " run");
   const decision = {
+    run_id: id,
+    state_sha256: state.stateHash,
     status,
     reason,
     revision: state.attempts.at(-1)!.revision,

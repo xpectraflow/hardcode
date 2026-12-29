@@ -442,6 +442,9 @@ def shelf_trace(archive, hashes):
         decision = record("decision.json")
         require(
             status == "awaiting_review"
+            and decision.get("run_id") == state["id"]
+            and decision.get("state_sha256") == hashes["shelf/state.json"]
+            and type(decision["revision"]) is int
             and decision["status"] in ("accepted", "rejected")
             and decision["revision"] == len(attempts)
             and decision["reason"].strip(),

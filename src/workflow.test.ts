@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+  readFileSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
@@ -45,6 +51,17 @@ test("previous Windows paths, one review and missing evidence", async (t) => {
     () => review(id, "rejected", "duplicate"),
     /Cannot review accepted/,
   );
+  const path = join(run, "decision.json");
+  const saved = JSON.parse(readFileSync(path, "utf8"));
+  for (const patch of [
+    { revision: 2 },
+    { run_id: "b".repeat(32) },
+    { state_sha256: sha },
+  ]) {
+    writeFileSync(path, JSON.stringify({ ...saved, ...patch }));
+    assert.equal(inspect(id).status, "stale");
+  }
+  writeFileSync(path, JSON.stringify(saved));
   rmSync(join(rev, "bom.json"));
   const state = inspect(id);
   assert.equal(state.status, "stale");

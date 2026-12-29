@@ -1,4 +1,5 @@
 import { catalogue, example, runStudy, inspect } from "./studies.ts";
+import { matchedDecision } from "./review.ts";
 import { createHash } from "node:crypto";
 import { lstat, open, readFile, readdir, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -177,7 +178,13 @@ function parseJson(bytes: Buffer | undefined): Record<string, unknown> | null {
 async function readState(root: string, id: string) {
   const file = await artifact(root, id, ["state.json"], jsonLimit);
   const state = parseJson(file?.bytes);
-  return file && state?.id === id ? { state, updated: file.updated } : null;
+  return file && state?.id === id
+    ? {
+        state,
+        updated: file.updated,
+        stateHash: createHash("sha256").update(file.bytes).digest("hex"),
+      }
+    : null;
 }
 
 async function listRuns(root: string) {
@@ -428,7 +435,13 @@ async function inspectRun(root: string, id: string) {
         files: related,
       };
     });
-  const decision = documents.get("decision.json");
+  const decision = matchedDecision(
+    documents.get("decision.json"),
+    id,
+    attempts.at(-1)?.revision,
+    saved.stateHash,
+  );
+  if (files.has("decision.json") && !decision) changed.add("decision.json");
   const savedStatus = label(state.status);
   const humanStatus =
     decision?.status === "accepted" || decision?.status === "rejected"

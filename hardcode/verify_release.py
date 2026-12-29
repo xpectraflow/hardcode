@@ -583,6 +583,14 @@ def verify_study(archive, hashes, shelf):
     require(
         read("assembly/bom") == read("assembly/spec")["bom"], "Conflicting assembly BOM"
     )
+    require(
+        all(
+            hashes["study/assembly/assembly.step"]
+            != hashes[f"study/assembly/parts/{part}.step"]
+            for part in ("frame", "mount", "sensor")
+        ),
+        "Assembly STEP duplicates a single part",
+    )
     simulation = read("simulation/result")
     require(
         simulation == read("simulation-receipt") and simulation["status"] == "pass",

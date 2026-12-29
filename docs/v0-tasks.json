@@ -189,7 +189,7 @@
       "acceptance": "Run the acceptance matrix including Delhi and Bengaluru, unsupported platforms and interrupted intake. Report three live trials and failures. Verify the ZIP independently.",
       "scope": "tests/redteam.test.mjs, docs/evidence/T15",
       "verify": "node --test tests/redteam.test.mjs",
-      "state": "Revision and geography regressions passed. Independent review and live trials underway"
+      "state": "Passed eight acceptance regressions and three live shelf planner trials. Final archive repair ready"
     },
     {
       "id": "T16",
@@ -201,7 +201,7 @@
       "acceptance": "A fresh checkout reproduces the benchmark within tolerances. Publish exact commit, test results and open blockers. No false release label.",
       "scope": "scripts/reproduce.mjs, docs/evidence/T16, docs/ledger.md, README.md",
       "verify": "node scripts/reproduce.mjs",
-      "state": "4926017 clean preflight passed. Integrated clean run underway"
+      "state": "Final independent finding reproduced, repaired and tested. Clean rerun pending"
     }
   ],
   "integrationOwner": "Astra"

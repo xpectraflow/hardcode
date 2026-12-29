@@ -8,6 +8,8 @@ import { study } from "./agent.ts";
 import { JobStore } from "./jobs.ts";
 import {
   mkdirSync,
+  mkdtempSync,
+  rmSync,
   writeFileSync,
   readFileSync,
   copyFileSync,
@@ -151,17 +153,29 @@ function hashes(folder: string) {
       .map((n) => [n.replaceAll("\\", "/"), hash(join(folder, n))]),
   );
 }
-async function refresh(folder: string, digest: string) {
+async function withSnapshot<T>(fn: (dir: string) => Promise<T>) {
+  const dir = mkdtempSync(join(root, ".check-"));
+  try {
+    return await fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+async function refresh(folder: string, digest: string, dir: string) {
   const index = read(join(folder, "published.json"));
-  const previous: IntakeView = read(join(folder, "study/brief.json"));
+  const issues = await inspectStudy(folder, dir);
+  if (issues.changed.length !== 1 || issues.changed[0] !== "brief")
+    throw Error(
+      "Refresh requires intact published evidence and a brief change",
+    );
+  const prior = join(dir, "verified/study");
+  const previous: IntakeView = read(join(prior, "brief.json"));
   const current = await store.show(index.id);
   const edits = current.answers.filter((a) => a.revision > previous.revision);
-  const issues = await inspectStudy(folder);
   if (
     previous.digest !== index.digest ||
     previous.id !== current.id ||
     current.digest !== digest ||
-    issues.changed.join(",") !== "brief" ||
     !edits.length ||
     edits.some(
       (a) => !["shipCity", "shipPin", "assemblyCity"].includes(a.field),
@@ -170,9 +184,6 @@ async function refresh(folder: string, digest: string) {
     throw Error(
       "Refresh requires only destination or assembly changes and intact source evidence",
     );
-  const zip = join(folder, "study.zip");
-  py("verify_release", zip);
-  const prior = join(folder, "study");
   const original = read(join(prior, "summary.json"));
   const plateFingerprint = createHash("sha256")
     .update(JSON.stringify(read(join(prior, "planning/spec.json"))))
@@ -456,22 +467,42 @@ async function run(
     db.close();
   }
 }
-async function inspectStudy(folder: string) {
+async function inspectStudy(folder: string, dir: string) {
   const index = read(join(folder, "published.json"));
   const v = await store.show(index.id);
   const baseline = v.confirmations.find((c) => c.digest === index.digest);
   if (!baseline) throw Error("Published brief confirmation not found");
-  const current = hashes(join(folder, "study"));
+  const current = existsSync(join(folder, "study"))
+    ? hashes(join(folder, "study"))
+    : {};
+  const zip = join(dir, "snapshot.zip");
+  let archived: Record<string, string> | undefined;
+  try {
+    copyFileSync(join(folder, "study.zip"), zip);
+    if (hash(zip) === index.zip) {
+      py("verify_release", zip, "--extract", join(dir, "verified"));
+      const branch = join(dir, "verified/study");
+      const brief = read(join(branch, "brief.json"));
+      if (brief.id === index.id && brief.digest === index.digest)
+        archived = hashes(branch);
+    }
+  } catch {
+    /* Missing, corrupt or unverifiable archives are stale. */
+  }
+
   const changed = [
-    ...new Set([...Object.keys(index.files), ...Object.keys(current)]),
-  ].filter((f) => current[f] !== index.files[f]);
+    ...new Set([
+      ...Object.keys(index.files),
+      ...Object.keys(current),
+      ...Object.keys(archived ?? {}),
+    ]),
+  ].filter(
+    (f) =>
+      current[f] !== index.files[f] || (archived && archived[f] !== current[f]),
+  );
   if (v.digest !== index.digest || v.confirmation?.mode !== "confirmed")
     changed.push("brief");
-  if (
-    !existsSync(join(folder, "study.zip")) ||
-    hash(join(folder, "study.zip")) !== index.zip
-  )
-    changed.push("study.zip");
+  if (!archived) changed.push("study.zip");
   return {
     status: changed.length ? "stale" : "study_only",
     changed,
@@ -494,9 +525,13 @@ if (import.meta.main) {
       JSON.stringify(await run(id, process.argv[4], process.argv[5])),
     );
   else if (cmd === "refresh")
-    console.log(JSON.stringify(await refresh(id, process.argv[4])));
+    console.log(
+      JSON.stringify(
+        await withSnapshot((dir) => refresh(id, process.argv[4], dir)),
+      ),
+    );
   else if (cmd === "inspect") {
-    const result = await inspectStudy(id);
+    const result = await withSnapshot((dir) => inspectStudy(id, dir));
     if (result.changed.length) process.exitCode = 2;
     console.log(JSON.stringify(result));
   } else throw Error("Expected fixture, assess, run, refresh or inspect");

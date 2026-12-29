@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
@@ -363,6 +364,35 @@ test("a stale published study retains delivery impacts after the new digest is c
   const after = run("mission", ["inspect", folder], 2).output;
   assert.deepEqual(after.changed, ["brief"]);
   assert.deepEqual(new Set(after.impacts), new Set(sourcingImpacts));
+  const indexPath = join(folder, "published.json");
+  const assembly = join(folder, "study/assembly/assembly.step");
+  const report = join(folder, "study/assembly/report.json");
+  const originals = [indexPath, assembly, report].map((p) => readFileSync(p));
+  const digestOf = (p) =>
+    createHash("sha256").update(readFileSync(p)).digest("hex");
+  const localIndex = JSON.parse(originals[0]);
+  const fake = JSON.parse(originals[2]);
+  writeFileSync(
+    assembly,
+    readFileSync(join(folder, "study/assembly/parts/mount.step")),
+  );
+  fake.artifacts["assembly.step"] = digestOf(assembly);
+  writeFileSync(report, JSON.stringify(fake));
+  localIndex.files["assembly/assembly.step"] = digestOf(assembly);
+  localIndex.files["assembly/report.json"] = digestOf(report);
+  writeFileSync(indexPath, JSON.stringify(localIndex));
+  assert.ok(
+    run("mission", ["inspect", folder], 2).output.changed.includes(
+      "assembly/assembly.step",
+    ),
+  );
+  assert.match(
+    run("mission", ["refresh", folder, revised.digest], 1).error,
+    /intact published/,
+  );
+  [indexPath, assembly, report].forEach((p, i) =>
+    writeFileSync(p, originals[i]),
+  );
   const updated = mission("refresh", folder, revised.digest);
   assert.equal(updated.shipCity, "Delhi");
   assert.equal(updated.assemblyCity, "Bengaluru");

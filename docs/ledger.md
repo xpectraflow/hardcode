@@ -15,3 +15,7 @@ Research needed on primary parts, vendor capabilities and calibration. Model CLI
 ## T01 passed at 5f7eda02d9c6e9268b90b48835d830d3c8c6bb47
 
 .venv\Scripts\python.exe scripts/baseline.py exited 0. See [retry log](evidence/T01/retry.log). Both live CAD providers and the local solver ran against a synthetic catalog. Swapping the STEP returned strict exit 2 and approval exit 1. Restoration returned 0 on both runs. All previous files unchanged. T02 node --test tests/contracts.test.mjs, npm run check and .venv\Scripts\python.exe -m ruff check exited 0. Await independent audit. T03, T04, T05, T06 and T09 have isolated implementations in progress, gated on T02. Next command is node src/main.ts validate examples/contracts/sample.json.
+
+## T02 passed at 334c9a94208d1bd608a75cd771fe5bdfd552ab15
+
+Independent Sol audit at 5f7eda0 found an invisible source was accepted. node src/main.ts validate .tools/audit02/invisible-source.json now returns 1. Repro included in tests/contracts.test.mjs. node --test tests/contracts.test.mjs and npm run check exited 0. Fixture examples/contracts/sample.json transits TS and Python. Provenance presence does not establish source authenticity. T03 to T06 and T09 unblocked. Run node --test tests/jobs.test.mjs on runtime handoff.

@@ -20,7 +20,7 @@
       "acceptance": "Round-trip units and tolerances across TS and Python. Reject dimension mismatch, unknown unit, duplicate ID and missing provenance.",
       "scope": "src/contracts.ts, hardcode/contracts.py, tests/contracts.*, examples/contracts/*",
       "verify": "node --test tests/contracts.test.mjs",
-      "state": "review"
+      "state": "passed"
     },
     {
       "id": "T03",
@@ -33,7 +33,7 @@
       "acceptance": "Kill a worker during publish, restart and replay duplicate completion. Exactly one result becomes current. Reject late output.",
       "scope": "src/jobs.ts, hardcode/jobs.py, tests/jobs.*, examples/jobs/*",
       "verify": "node --test tests/jobs.test.mjs",
-      "state": "isolated development"
+      "state": "implementing"
     },
     {
       "id": "T04",
@@ -45,7 +45,7 @@
       "acceptance": "Initial brief cannot select a platform. Hover imaging and corridor mapping prompt different questions. Changing delivery city reopens sourcing only unless dependencies change.",
       "scope": "src/intake.ts, hardcode/intake.py, tests/intake.*, examples/intake/*",
       "verify": "node --test tests/intake.test.mjs",
-      "state": "isolated development"
+      "state": "implementing"
     },
     {
       "id": "T05",
@@ -57,7 +57,7 @@
       "acceptance": "Verify two competing part choices from primary sources. Reject incompatible, expired, unavailable and invented part IDs. Fixtures visibly labelled.",
       "scope": "src/sourcing.ts, hardcode/sourcing.py, tests/sourcing.*, examples/sourcing/*",
       "verify": "node --test tests/sourcing.test.mjs",
-      "state": "isolated development"
+      "state": "implementing"
     },
     {
       "id": "T06",
@@ -69,7 +69,7 @@
       "acceptance": "Catch kg versus g, double counted energy, missing mass, stale STEP and passing summaries paired with failing raw data.",
       "scope": "src/oracle.ts, hardcode/oracle.py, tests/oracle.*, examples/oracle/*",
       "verify": "node --test tests/oracle.test.mjs",
-      "state": "isolated development"
+      "state": "implementing"
     },
     {
       "id": "T07",
@@ -109,7 +109,7 @@
       "acceptance": "Native reopen and STEP round trip agree on part counts and geometry. Detect interference, a displaced mount and an orphan BOM row.",
       "scope": "src/assembly.ts, hardcode/assembly.py, tests/assembly.*, examples/assembly/*",
       "verify": "node --test tests/assembly.test.mjs",
-      "state": "isolated development"
+      "state": "implementing"
     },
     {
       "id": "T10",

@@ -1,0 +1,24 @@
+{
+  "project": "M2",
+  "basis": "fixture",
+  "inputs": {
+    "min_open_mm": 35,
+    "max_open_mm": 90,
+    "insertion_gap_mm": 4,
+    "per_jaw_limit_N": 5,
+    "friction": 0.3,
+    "load_factor": 2,
+    "cups": [
+      {
+        "diameter_mm": 50,
+        "mass_g": 80,
+        "crush_limit_per_jaw_N": 3
+      },
+      {
+        "diameter_mm": 75,
+        "mass_g": 100,
+        "crush_limit_per_jaw_N": 4
+      }
+    ]
+  }
+}

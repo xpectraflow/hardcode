@@ -1,0 +1,32 @@
+{
+  "project": "M3",
+  "basis": "fixture",
+  "inputs": {
+    "drawer_width_mm": 260,
+    "drawer_depth_mm": 150,
+    "bed_width_mm": 200,
+    "bed_depth_mm": 180,
+    "wall_mm": 2,
+    "finger_clearance_mm": 6,
+    "tools": [
+      {
+        "id": "Calipers",
+        "length_mm": 170,
+        "width_mm": 55,
+        "height_mm": 14
+      },
+      {
+        "id": "Sockets",
+        "length_mm": 130,
+        "width_mm": 60,
+        "height_mm": 22
+      },
+      {
+        "id": "Gauge",
+        "length_mm": 45,
+        "width_mm": 40,
+        "height_mm": 15
+      }
+    ]
+  }
+}

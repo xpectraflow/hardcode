@@ -1,0 +1,19 @@
+{
+  "project": "M1",
+  "basis": "fixture",
+  "inputs": {
+    "plate_width_mm": 100,
+    "plate_depth_mm": 50,
+    "datum_offset_mm": 8,
+    "hole_diameter_mm": 6,
+    "hole_offsets_mm": [
+      15,
+      65
+    ],
+    "row_mm": 25,
+    "locator_error_mm": 0.03,
+    "bushing_error_mm": 0.02,
+    "diametral_play_mm": 0.08,
+    "allowed_radial_error_mm": 0.1
+  }
+}

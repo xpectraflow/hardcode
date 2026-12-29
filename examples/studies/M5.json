@@ -1,0 +1,33 @@
+{
+  "project": "M5",
+  "basis": "fixture",
+  "inputs": {
+    "nest_width_mm": 120,
+    "nest_depth_mm": 90,
+    "stop_travel_mm": 20,
+    "locator_scatter_mm": 0.04,
+    "max_repeat_mm": 0.1,
+    "variants": [
+      {
+        "id": "RevA",
+        "width_mm": 80,
+        "depth_mm": 60,
+        "datums": [
+          "base",
+          "left",
+          "front"
+        ]
+      },
+      {
+        "id": "RevB",
+        "width_mm": 94,
+        "depth_mm": 60,
+        "datums": [
+          "base",
+          "left",
+          "front"
+        ]
+      }
+    ]
+  }
+}

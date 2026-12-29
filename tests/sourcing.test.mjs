@@ -128,6 +128,8 @@ test('returns an unresolved live comparison and does not accept fixture relabell
   assert.equal(live.output.mode, 'live');
   assert.deepEqual(live.output.cities.map(city => city.status), ['unresolved', 'unresolved']);
   const relabelled = { ...piDelhi, mode: 'live' };
+  const forged={...relabelled,evidence:{...relabelled.evidence,url:'https://supplier.example.com/test'}}
+  assert.equal(run('validate',path('manufacturer-snapshot'),write('fake',forged),path('live-request')).code,2)
   const result = run('validate', path('manufacturer-snapshot'), write('offer', relabelled), path('live-request'));
   assert.equal(result.code, 2);
   assert.match(result.error, /live evidence must use a supplier URL/);

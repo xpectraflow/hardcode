@@ -316,8 +316,14 @@ def check_interfaces(shapes, native):
     sx0, sy0, sz0, sx1, sy1, _ = sensor["bounds_mm"]
     mx0, my0, _, mx1, my1, mz1 = mount["bounds_mm"]
     overhang = max(mx0 - sx0, my0 - sy0, sx1 - mx1, sy1 - my1, 0)
+    # This fixture calls for full support, including at every projected bore.
+    supported = all(
+        (x - min(max(x, sx0), sx1)) ** 2 + (y - min(max(y, sy0), sy1)) ** 2
+        >= (d / 2) ** 2
+        for x, y, d in mount_bores
+    )
     sensor_check = checked(
-        close(sz0, mz1) and close(overhang, 0),
+        close(sz0, mz1) and close(overhang, 0) and supported,
         seating_gap_mm=sz0 - mz1,
         max_overhang_mm=overhang,
     )

@@ -182,3 +182,7 @@ test('reports an unavailable worker as an execution error', (t) => {
   assert.ok(report.error);
   assert.ok(report.artifacts['freecad.log']);
 });
+test('no seating on a bore', (t) => {
+ const {report}=attempt(scratch(t),'unsupported',{...fixture,sensor_mm:[2,2,24],sensor_offset_mm:[-47,-15,0]},1)
+ assert.equal(report.checks.sensor_seating.status,'fail')
+})

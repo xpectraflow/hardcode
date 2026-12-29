@@ -371,7 +371,18 @@ function parseOffer(value: unknown): Offer {
   const quotedQuantity = quantity(entry.quotedQuantity, "offer.quotedQuantity");
   const minQuantity = quantity(entry.minQuantity, "offer.minQuantity");
   const origin = mode(entry.mode, "offer.mode");
-  const hostname = new URL(source.url).hostname;
+  const hostname = new URL(source.url).hostname.replace(/\.$/, "");
+  if (
+    origin === "live" &&
+    (/(^|\.)(example\.(com|net|org)|test|example|localhost)$/.test(hostname) ||
+      /\b(synthetic|fixture|replay|mock)\b/i.test(
+        [entry.vendor, source.locator, source.revision].join(" "),
+      ))
+  )
+    invalid(
+      "offer.evidence",
+      "live evidence must use a supplier URL and cannot be marked synthetic",
+    );
   if (hostname.endsWith(".invalid") !== (origin === "fixture")) {
     invalid(
       "offer.evidence",

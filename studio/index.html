@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Hardcode Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Hardcode Studio home"
+        ><span class="brand-mark" aria-hidden="true"></span>hardcode<span
+          class="brand-studio"
+          >Studio</span
+        ></a
+      >
+      <nav class="navigation" aria-label="Workspace">
+        <a id="brief-nav" href="?view=brief">Mission brief</a>
+        <a id="runs-nav" href="?view=runs">Shelf reviews</a>
+      </nav>
+      <span class="local"><span aria-hidden="true"></span>Local workspace</span>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="workspace"><p class="muted">Loading workspace…</p></div>
+    </main>
+  </body>
+</html>

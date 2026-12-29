@@ -1,0 +1,14 @@
+{
+  "project": "A5",
+  "basis": "fixture",
+  "inputs": {
+    "span_mm": 600,
+    "rigidity_Nm2": [
+      25,
+      50
+    ],
+    "max_load_N": 10,
+    "gauge_range_mm": 3,
+    "zero_reference": "Unloaded midspan after seating"
+  }
+}

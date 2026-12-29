@@ -1,0 +1,23 @@
+{
+  "project": "A3",
+  "basis": "fixture",
+  "inputs": {
+    "range_N": 12,
+    "min_change_N": 0.04,
+    "reference_uncertainty_N": 0.005,
+    "sensors": [
+      {
+        "id": "Cell-A",
+        "capacity_N": 20,
+        "noise_N": 0.008,
+        "step_N": 0.002
+      },
+      {
+        "id": "Cell-B",
+        "capacity_N": 10,
+        "noise_N": 0.002,
+        "step_N": 0.001
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "project": "A4",
+  "basis": "fixture",
+  "inputs": {
+    "length_m": 3000,
+    "width_m": 120,
+    "camera_mass_g": 650,
+    "footprint_along_m": 40,
+    "footprint_across_m": 60,
+    "forward_overlap": 0.75,
+    "side_overlap": 0.5,
+    "stationary": false
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "mode": "fixture",
+  "scenario": {
+    "payload_kg": 0.2,
+    "payload_w": 4,
+    "aux_kg": 0.25,
+    "hours": 0.25,
+    "distance_km": 3,
+    "speed_kmh": 18,
+    "bus": "demo"
+  },
+  "variants": [
+    {
+      "id": "demo-0",
+      "frame_kg": 0.5,
+      "drive_kg": 0.5,
+      "bus": "demo",
+      "usable_wh_kg": 120,
+      "max_pack_kg": 0.5,
+      "curve_kg_w": [
+        [
+          1,
+          100
+        ],
+        [
+          3,
+          250
+        ],
+        [
+          6,
+          550
+        ]
+      ]
+    },
+    {
+      "id": "demo-1",
+      "frame_kg": 0.7,
+      "drive_kg": 0.6,
+      "bus": "demo",
+      "usable_wh_kg": 120,
+      "max_pack_kg": 1.5,
+      "curve_kg_w": [
+        [
+          1,
+          110
+        ],
+        [
+          3,
+          260
+        ],
+        [
+          6,
+          560
+        ]
+      ]
+    },
+    {
+      "id": "demo-2",
+      "frame_kg": 0.9,
+      "drive_kg": 0.7,
+      "bus": "demo",
+      "usable_wh_kg": 120,
+      "max_pack_kg": 2.5,
+      "curve_kg_w": [
+        [
+          1,
+          120
+        ],
+        [
+          3,
+          270
+        ],
+        [
+          6,
+          570
+        ]
+      ]
+    }
+  ]
+}

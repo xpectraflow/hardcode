@@ -128,6 +128,61 @@ if (!only || only === "replay" || only === "live") {
     assert.ok(
       receipt.receipts.every((x) => x.provider === (n ? "codex" : "recording")),
     );
+    const unpacked = join(out, "unpacked" + n);
+    const get = (...parts) => JSON.parse(readFileSync(join(...parts), "utf8"));
+    assert.ok(
+      receipt.receipts.some((x) => x.result.checks["SHELF-STOCK"] === false),
+      "Missing stock failure",
+    );
+    const approval = get(unpacked, "study", "brief.json");
+    assert.equal(approval.digest, fixture.digest);
+    const old = join(unpacked, "shelf", "rev-1");
+    env.HARDCODE_STOCK = join(unpacked, "replay-stock.json");
+    const rebuilt = cli("rebuild" + n, [
+      "main",
+      "run",
+      join(unpacked, "shelf", "spec.json"),
+      "--cad",
+      "freecad",
+      "--inventory",
+      "catalog",
+    ]);
+    delete env.HARDCODE_STOCK;
+    const fresh = join(env.HARDCODE_RUNS, rebuilt.id);
+    const report = cli("rebuiltCheck" + n, [
+      "main",
+      "inspect",
+      rebuilt.id,
+      "--strict",
+    ]);
+    assert.equal(report.status, "awaiting_review");
+    assert.deepEqual(
+      report.attempts[0].checks,
+      receipt.receipts.at(-1).result.checks,
+    );
+    run("oracle" + n, [python, "-S", "-m", "hardcode.oracle", "shelf", fresh]);
+    const compare = (folder, name) => get(folder, name + ".json");
+    const current = join(fresh, "rev-1");
+    for (const name of ["plate", "bom", "geometry", "analysis"]) {
+      const before = compare(old, name),
+        after = compare(current, name);
+      delete before.step_sha256;
+      delete after.step_sha256;
+      if (name === "analysis" || name === "geometry") {
+        for (const key of Object.keys(before)) {
+          const values = [before[key]].flat();
+          const measured = [after[key]].flat();
+          assert.equal(values.length, measured.length);
+          values.forEach((x, i) =>
+            assert.ok(
+              Math.abs(x - measured[i]) <=
+                (key === "extents_mm" ? 1e-5 : 1e-7 * Math.abs(x)),
+              key,
+            ),
+          );
+        }
+      } else assert.deepEqual(after, before);
+    }
     console.log(r.zip);
   }
 }

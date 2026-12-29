@@ -18,6 +18,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { spawnSync } from "node:child_process";
 const root = resolve(process.env.HARDCODE_RUNS ?? "runs");
 const store = intakeStore(root);
@@ -150,7 +151,48 @@ function hashes(folder: string) {
       .map((n) => [n.replaceAll("\\", "/"), hash(join(folder, n))]),
   );
 }
-async function run(id: string, digest: string, mode: string) {
+async function refresh(folder: string, digest: string) {
+  const index = read(join(folder, "published.json"));
+  const previous: IntakeView = read(join(folder, "study/brief.json"));
+  const current = await store.show(index.id);
+  const edits = current.answers.filter((a) => a.revision > previous.revision);
+  const issues = await inspectStudy(folder);
+  if (
+    previous.digest !== index.digest ||
+    previous.id !== current.id ||
+    current.digest !== digest ||
+    issues.changed.join(",") !== "brief" ||
+    !edits.length ||
+    edits.some(
+      (a) => !["shipCity", "shipPin", "assemblyCity"].includes(a.field),
+    )
+  )
+    throw Error(
+      "Refresh requires only destination or assembly changes and intact source evidence",
+    );
+  const zip = join(folder, "study.zip");
+  py("verify_release", zip);
+  const prior = join(folder, "study");
+  const original = read(join(prior, "summary.json"));
+  const plateFingerprint = createHash("sha256")
+    .update(JSON.stringify(read(join(prior, "planning/spec.json"))))
+    .update(
+      JSON.stringify(read(process.env.HARDCODE_STOCK ?? "examples/stock.json")),
+    )
+    .digest("hex");
+  if (
+    read(join(prior, "planning/proposals.json")).fingerprint !==
+    plateFingerprint
+  )
+    throw Error("Plate catalog or specification changed");
+  return run(index.id, digest, original.mode, { prior, zip: index.zip });
+}
+async function run(
+  id: string,
+  digest: string,
+  mode: string,
+  reuse?: { prior: string; zip: string },
+) {
   const v = await store.show(id),
     decision = assess(v);
   if (
@@ -218,6 +260,20 @@ async function run(id: string, digest: string, mode: string) {
     const simulation = await task("simulation", ["budget"], () => {
       const input = read("examples/physics/coupon.json");
       input.phases = selected.phases;
+      if (reuse) {
+        if (
+          !isDeepStrictEqual(
+            read(join(reuse.prior, "simulation-input.json")),
+            input,
+          )
+        )
+          throw Error("Simulation inputs changed");
+        record("simulation-input.json", input);
+        cpSync(join(reuse.prior, "simulation"), path("simulation"), {
+          recursive: true,
+        });
+        return read(path("simulation/result.json"));
+      }
       const out = path("simulation");
       py("physics", record("simulation-input.json", input), out);
       const r = read(join(out, "result.json"));
@@ -229,7 +285,18 @@ async function run(id: string, digest: string, mode: string) {
       return r;
     });
     const assembly = await task("assembly", [], () => {
-      py("assembly", "examples/assembly/fixture.json", path("assembly"));
+      if (reuse) {
+        if (
+          !isDeepStrictEqual(
+            read(join(reuse.prior, "assembly/spec.json")),
+            read("examples/assembly/fixture.json"),
+          )
+        )
+          throw Error("Assembly inputs changed");
+        cpSync(join(reuse.prior, "assembly"), path("assembly"), {
+          recursive: true,
+        });
+      } else py("assembly", "examples/assembly/fixture.json", path("assembly"));
       const report = read(path("assembly/report.json"));
       if (report.status !== "pass") throw Error("Geometry checks");
       return report;
@@ -259,7 +326,7 @@ async function run(id: string, digest: string, mode: string) {
       if (!check.passed) throw Error("Independent energy verification failed");
       return check;
     });
-    await task("sourcing", [], () => {
+    const sourcing = await task("sourcing", [], () => {
       const sources = [
         "manufacturer-snapshot",
         "fixture-offers",
@@ -270,7 +337,13 @@ async function run(id: string, digest: string, mode: string) {
       );
       for (const source of sources)
         copyFileSync(source, path(source.split("/").at(-1)!));
+      const selected = comparison.cities.find(
+        (c: { destination: { city: string } }) =>
+          c.destination.city === decision.city,
+      );
+      if (!selected) throw Error("Missing destination comparison");
       return {
+        selected,
         destination: decision.city,
         comparison,
         scope: "Fixture price comparison, physical fit unknown",
@@ -296,7 +369,7 @@ async function run(id: string, digest: string, mode: string) {
         );
         if (
           !report.packet ||
-          !report.rfq ||
+          Boolean(report.rfq) !== (report.status === "shortlisted") ||
           !["shortlisted", "gaps"].includes(report.status)
         )
           throw Error("Manufacturing evidence incomplete");
@@ -304,19 +377,33 @@ async function run(id: string, digest: string, mode: string) {
       },
     );
     const pilot = await task("plate", [], () =>
-      study(
-        mode,
-        "examples/shelf.json",
-        mode === "replay" ? "examples/agent/recording.json" : undefined,
-      ),
+      reuse
+        ? read(join(reuse.prior, "plate-receipt.json"))
+        : study(
+            mode,
+            "examples/shelf.json",
+            mode === "replay" ? "examples/agent/recording.json" : undefined,
+          ),
     );
     if (pilot.status !== "awaiting_review") throw Error("No feasible plate");
-    cpSync(pilot.folder, path("planning"), { recursive: true });
-    for (const [i, item] of pilot.receipts.entries()) {
-      const receipt = item as { runId: string };
-      cpSync(join(root, receipt.runId), path("trials/" + (i + 1)), {
-        recursive: true,
-      });
+    if (reuse) {
+      if (
+        !isDeepStrictEqual(
+          read(join(reuse.prior, "planning/spec.json")),
+          read("examples/shelf.json"),
+        )
+      )
+        throw Error("Plate inputs changed");
+      for (const name of ["planning", "trials"])
+        cpSync(join(reuse.prior, name), path(name), { recursive: true });
+    } else {
+      cpSync(pilot.folder, path("planning"), { recursive: true });
+      for (const [i, item] of pilot.receipts.entries()) {
+        const receipt = item as { runId: string };
+        cpSync(join(root, receipt.runId), path("trials/" + (i + 1)), {
+          recursive: true,
+        });
+      }
     }
     const last = path("trials/" + pilot.receipts.length);
     const summary = {
@@ -328,6 +415,14 @@ async function run(id: string, digest: string, mode: string) {
       energyWh: simulation.energyWh,
       assembly: assembly.status,
       manufacturing: manufacturing.status,
+      fixtureOffers: sourcing.selected.cheapestOfferIds,
+      reused: reuse
+        ? {
+            sourceZipSha256: reuse.zip,
+            artifacts: ["assembly", "simulation", "planning", "trials"],
+            newModelCalls: 0,
+          }
+        : null,
       assemblyCity: decision.assemblyCity,
       shipCity: decision.city,
       plate: pilot.status,
@@ -336,7 +431,9 @@ async function run(id: string, digest: string, mode: string) {
         "No validated vehicle, imaging stability or flight tests",
         "Assembly, coupon and shelf are separate benchmarks",
         "No live offers or component fit confirmation",
-        "No supplier confirmation. RFQ is unsent",
+        manufacturing.rfq
+          ? "No supplier confirmation. RFQ is unsent"
+          : "No compatible supplier. No RFQ generated",
         "Missing system interfaces, wiring, CG, assembly instructions, physical inspection and test results",
         "Not approved for manufacture",
       ],
@@ -375,7 +472,6 @@ async function inspectStudy(folder: string) {
     hash(join(folder, "study.zip")) !== index.zip
   )
     changed.push("study.zip");
-  if (changed.length) process.exitCode = 2;
   return {
     status: changed.length ? "stale" : "study_only",
     changed,
@@ -397,7 +493,11 @@ if (import.meta.main) {
     console.log(
       JSON.stringify(await run(id, process.argv[4], process.argv[5])),
     );
-  else if (cmd === "inspect")
-    console.log(JSON.stringify(await inspectStudy(id)));
-  else throw Error("Expected fixture, assess, run or inspect");
+  else if (cmd === "refresh")
+    console.log(JSON.stringify(await refresh(id, process.argv[4])));
+  else if (cmd === "inspect") {
+    const result = await inspectStudy(id);
+    if (result.changed.length) process.exitCode = 2;
+    console.log(JSON.stringify(result));
+  } else throw Error("Expected fixture, assess, run, refresh or inspect");
 }

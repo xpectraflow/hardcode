@@ -354,6 +354,7 @@ test("a stale published study retains delivery impacts after the new digest is c
   assert.equal(before.status, "stale");
   assert.deepEqual(before.changed, ["brief"]);
   assert.deepEqual(new Set(before.impacts), new Set(sourcingImpacts));
+  run("mission", ["refresh", folder, revised.digest], 1);
   confirm(revised);
   assert.match(
     run("mission", ["run", baseline.id, baseline.digest, "replay"], 1).error,
@@ -362,4 +363,29 @@ test("a stale published study retains delivery impacts after the new digest is c
   const after = run("mission", ["inspect", folder], 2).output;
   assert.deepEqual(after.changed, ["brief"]);
   assert.deepEqual(new Set(after.impacts), new Set(sourcingImpacts));
+  const updated = mission("refresh", folder, revised.digest);
+  assert.equal(updated.shipCity, "Delhi");
+  assert.equal(updated.assemblyCity, "Bengaluru");
+  assert.equal(updated.reused.newModelCalls, 0);
+  assert.deepEqual(updated.fixtureOffers, ["pi-delhi"]);
+  assert.equal(mission("inspect", updated.folder).status, "study_only");
+  for (const file of [
+    "assembly/assembly.FCStd",
+    "assembly/assembly.step",
+    "simulation/structural-raw.json",
+    "simulation/mission-raw.json",
+    "plate-receipt.json",
+  ]) {
+    assert.deepEqual(
+      readFileSync(join(folder, "study", file)),
+      readFileSync(join(updated.folder, "study", file)),
+    );
+  }
+  const local = confirm(answer(revised, "assemblyCity", "Delhi"));
+  assert.equal(
+    mission("refresh", updated.folder, local.digest).manufacturing,
+    "gaps",
+  );
+  const moved = confirm(answer(local, "siteElevation", "300 m MSL"));
+  run("mission", ["refresh", updated.folder, moved.digest], 1);
 });

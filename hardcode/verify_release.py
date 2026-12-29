@@ -628,6 +628,19 @@ def verify_study(archive, hashes, shelf):
             scenario[key] == cards[field]["min"] == cards[field]["max"],
             f"Brief and {key} disagree",
         )
+    sourcing = read("sourcing-receipt")
+    matches = [
+        row
+        for row in sourcing["comparison"]["cities"]
+        if row["destination"]["city"] == cards["shipCity"]
+        and row["destination"]["pin"] == cards["shipPin"]
+    ]
+    require(
+        matches == [sourcing["selected"]]
+        and matches[0]["cheapestOfferIds"] == summary["fixtureOffers"]
+        and sourcing["comparison"]["mode"] == "fixture",
+        "Sourcing selection disagrees",
+    )
     report = read("manufacturing/report")
     packet = read("manufacturing/supplier-packet/packet")
     require(
@@ -646,10 +659,20 @@ def verify_study(archive, hashes, shelf):
         packet["assembly_report_sha256"] == hashes["study/assembly/report.json"],
         "Stale supplier packet",
     )
+    draft = report["status"] == "shortlisted"
+    rfq = "supplier-packet/UNSENT-rfq.md"
+    require(
+        report["status"] in ("shortlisted", "gaps")
+        and report["rfq"] == (rfq if draft else None)
+        and packet["rfq"]
+        == ({"status": "UNSENT", "file": "UNSENT-rfq.md"} if draft else None)
+        and ("study/manufacturing/" + rfq in hashes) == draft,
+        "RFQ disagrees with supplier status",
+    )
     check_files(
         "manufacturing",
         report["artifacts"],
-        {"supplier-packet/packet.json", "supplier-packet/UNSENT-rfq.md"},
+        {"supplier-packet/packet.json"} | ({rfq} if draft else set()),
     )
     check_files(
         "manufacturing/supplier-packet", packet["attachment_sha256"], attachments

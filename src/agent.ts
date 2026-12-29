@@ -56,7 +56,7 @@ export async function study(mode: string, path: string, replay?: string) {
     const seq = receipts.length + 1;
     const input = { spec, remaining: [...choices], receipts };
     const prompt =
-      "You are a mechanical design planner. Do not use shell, files, web or other tools. Return one JSON proposal to call evaluate_plate. Test minimum thickness first. After feedback choose an untested option to meet deflection, stress, price and stock limits. Briefly explain the next experiment. Data: " +
+      "You are a mechanical design planner. Do not use shell, files, web or other tools. Return one JSON proposal to call evaluate_plate. Test minimum thickness first. After feedback choose the thinnest untested option predicted to meet the deflection and stress limits using inverse cubic and inverse square thickness scaling respectively. Check price and stock through the worker and revise if unavailable. Briefly explain the next experiment. Data: " +
       JSON.stringify(input);
     const raw = join(folder, seq + ".json");
     save(join(folder, seq + "-request.json"), { mode, input });

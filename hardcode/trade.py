@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -39,8 +40,9 @@ def evaluate(scenario, variant):
         raise ValueError("incompatible electrical interface")
     seconds = positive(scenario["hours"]) * 3600
     travel = positive(scenario["distance_km"]) / positive(scenario["speed_kmh"]) * 3600
-    if travel > seconds:
+    if scenario.get("over_budget", travel > seconds):
         raise ValueError("transit exceeds duration")
+    travel = min(travel, seconds)
     battery = 0
     for iteration in range(1, 65):
         demand = power(curve, mass + battery)
@@ -110,9 +112,15 @@ def screen(data):
 
 
 if __name__ == "__main__":
+    raw = Path(sys.argv[1]).read_text(encoding="utf-8")
+    data = json.loads(raw)
+    precise = json.loads(raw, parse_float=Fraction)["scenario"]
+    data["scenario"]["over_budget"] = (
+        precise["distance_km"] > precise["hours"] * precise["speed_kmh"]
+    )
     print(
         json.dumps(
-            screen(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))),
+            screen(data),
             allow_nan=False,
         )
     )

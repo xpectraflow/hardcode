@@ -330,3 +330,12 @@ test("concurrent edits using the same digest publish once and are importable", a
   assert.equal(persisted.revision, 2);
   assert.equal(persisted.answers.length, 1);
 });
+
+test("spelled duration preserves its source", (t) => {
+  const view = fixture(t).ok(
+    "new",
+    "20 kg payload, two hours endurance, 50 km range",
+  );
+  assert.equal(card(view, "duration").value.min, 2);
+  assert.equal(card(view, "duration").source.text, "two hours");
+});

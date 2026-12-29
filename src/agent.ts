@@ -20,8 +20,22 @@ export async function study(mode: string, path: string, replay?: string) {
   if (mode === "live" && replay)
     throw Error("Live mode cannot accept recorded proposals");
   const spec = specSchema.parse(json(path));
-  const script =
-    mode === "replay" ? z.array(plan).min(1).parse(json(replay!)) : undefined;
+  const fingerprint = createHash("sha256")
+    .update(JSON.stringify(spec))
+    .update(readFileSync(process.env.HARDCODE_STOCK ?? "examples/stock.json"))
+    .digest("hex");
+  const recording =
+    mode === "replay"
+      ? z
+          .strictObject({
+            fingerprint: z.string(),
+            proposals: z.array(plan).min(1),
+          })
+          .parse(json(replay!))
+      : undefined;
+  if (recording && recording.fingerprint !== fingerprint)
+    throw Error("Replay inputs changed");
+  const script = recording?.proposals;
   const folder = resolve(
     process.env.HARDCODE_RUNS ?? "runs",
     "sessions",
@@ -100,7 +114,9 @@ export async function study(mode: string, path: string, replay?: string) {
       break;
     }
   }
-  save(join(folder, "proposals.json"), proposals);
+  if (script && proposals.length !== script.length)
+    throw Error("Replay diverged");
+  save(join(folder, "proposals.json"), { fingerprint, proposals });
   const summary = { mode, status, folder, receipts };
   save(join(folder, "summary.json"), summary);
   return summary;

@@ -332,7 +332,16 @@ def run(case_path, output):
         case_bytes = case_path.read_bytes()
         (output / "case.json").write_bytes(case_bytes)
         record("case.json")
-        deck = parse_case(json.loads(case_bytes))
+
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError(f"Duplicate input key {key}")
+                result[key] = value
+            return result
+
+        deck = parse_case(json.loads(case_bytes, object_pairs_hook=unique))
         write_json(output / "solver-input.json", deck)
         record("solver-input.json")
 

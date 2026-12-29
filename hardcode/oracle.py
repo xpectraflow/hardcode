@@ -204,6 +204,7 @@ def step_box_extents(step):
     (face_list,) = resolve(shell, r"CLOSED_SHELL\('',\((#[\d,#]+)\)\)")
     faces = []
     all_edges = Counter()
+    directed = Counter()
     for face in face_list.split(","):
         bound, plane = resolve(
             face[1:], r"ADVANCED_FACE\('',\(#(\d+)\),#(\d+),\.[TF]\.\)"
@@ -217,7 +218,9 @@ def step_box_extents(step):
         require(
             axis_of(reference) != plane_axis, "invalid STEP plane reference direction"
         )
-        (loop,) = resolve(bound, r"FACE_(?:OUTER_)?BOUND\('',#(\d+),\.[TF]\.\)")
+        loop, bound_orientation = resolve(
+            bound, r"FACE_(?:OUTER_)?BOUND\('',#(\d+),\.([TF])\.\)"
+        )
         (edge_list,) = resolve(loop, r"EDGE_LOOP\('',\((#[\d,#]+)\)\)")
         boundary = []
         for oriented in edge_list.split(","):
@@ -252,6 +255,7 @@ def step_box_extents(step):
             require(first[line_axis] != second[line_axis], "zero-length STEP box edge")
             boundary.append((first, second))
             all_edges[frozenset(endpoints)] += 1
+            directed[(edge, "T" if orientation == bound_orientation else "F")] += 1
         require(
             len(boundary) == 4
             and all(
@@ -261,6 +265,14 @@ def step_box_extents(step):
         )
         faces.append(frozenset(edge[0] for edge in boundary))
 
+    require(
+        len(directed) == 24
+        and all(
+            count == 1 and directed[(key, "T")] == directed[(key, "F")]
+            for (key, _), count in directed.items()
+        ),
+        "STEP edge entities must be shared by opposite faces",
+    )
     vertices = set().union(*faces)
     require(len(vertices) == 8, "expected eight STEP box vertices")
     axes = [sorted(set(values)) for values in zip(*vertices)]

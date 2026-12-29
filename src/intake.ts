@@ -386,6 +386,25 @@ const units: Record<
   height: { canonical: "m", factors: { m: 1, km: 1000, ft: 0.3048 } },
 };
 const measures = ["payloadMass", "routeDistance", "duration"] as const;
+const numberWords = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+const measurement = (s: string) =>
+  numberWords.includes(s.toLowerCase())
+    ? numberWords.indexOf(s.toLowerCase())
+    : Number(s);
 const numberPattern = "-?\\d+(?:\\.\\d+)?";
 const boundsPattern =
   "at\\s+least|at\\s+most|minimum(?:\\s+of)?|maximum(?:\\s+of)?|no\\s+more\\s+than|no\\s+less\\s+than|[<>]=";
@@ -436,13 +455,13 @@ function thresholds(dimension: Dimension, input: string, embedded: boolean) {
     (unit) => dimension !== "distance" || unit !== "m",
   );
   const unitPattern = embedded ? rawUnits.join("|") : "[a-z]+";
-  const expression = `(?:(?<bound>${boundsPattern})\\s*)?(?<first>${numberPattern})(?:\\s*(?:–|—|to|-)\\s*(?<last>${numberPattern}))?\\s*(?<unit>${unitPattern})\\b`;
+  const expression = `(?:(?<bound>${boundsPattern})\\s*)?(?<first>${numberPattern}|${numberWords.join("|")})(?:\\s*(?:–|—|to|-)\\s*(?<last>${numberPattern}|${numberWords.join("|")}))?\\s*(?<unit>${unitPattern})\\b`;
   const pattern = embedded
     ? new RegExp(`(?<![\\w.\\-])${expression}`, "gi")
     : new RegExp(`^\\s*${expression}\\s*$`, "gi");
   return [...input.matchAll(pattern)].map((match) => {
     const { bound, first, last, unit } = match.groups!;
-    const number = Number(first);
+    const number = measurement(first);
     if (bound && last)
       throw new IntakeError("Use one bound or one range per threshold");
     const upper = /^(?:at\s+most|maximum|no\s+more|<=)/i.test(bound ?? "");
@@ -450,7 +469,7 @@ function thresholds(dimension: Dimension, input: string, embedded: boolean) {
       dimension,
       unit,
       upper ? undefined : number,
-      last ? Number(last) : !bound || upper ? number : undefined,
+      last ? measurement(last) : !bound || upper ? number : undefined,
     );
     return {
       value,

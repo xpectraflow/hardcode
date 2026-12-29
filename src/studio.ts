@@ -42,7 +42,9 @@ const bodyLimit = 64 * 1024;
 
 /** Supply T04's intakeStore(root). Studio forwards input and serves T04's view unchanged. */
 export interface StudioIntake {
-  create(brief: string, attachments: string[]): Promise<unknown>;
+  projectOptions?: Record<string, string>;
+  exportStrictDoc?(id: string): Promise<string>;
+  create(brief: string, attachments: string[], kind?: string): Promise<unknown>;
   show(id: string): Promise<unknown>;
   answer(
     id: string,
@@ -509,10 +511,13 @@ async function intakeRequest(
   try {
     if (req.method === "POST" && parts.length === 0) {
       const input = await body(req);
-      only(input, ["brief", "attachments"]);
+      only(input, ["brief", "attachments", "projectKind"]);
       return await adapter.create(
         textInput(input.brief, 16_000),
         attachments(input.attachments),
+        input.projectKind === undefined
+          ? undefined
+          : textInput(input.projectKind, 40),
       );
     }
     const [id, action] = parts;
@@ -615,12 +620,46 @@ export function createStudio(options: StudioOptions = {}) {
         return;
       }
       if (raw === "/api/config" && req.method === "GET")
-        return json(res, { intake: Boolean(options.intake) });
+        return json(res, {
+          intake: Boolean(options.intake),
+          projectOptions: options.intake?.projectOptions,
+        });
+      if (raw === "/api/examples" && req.method === "GET") {
+        const rows = JSON.parse(
+          await readFile(
+            new URL("../examples/engineers/projects.json", import.meta.url),
+            "utf8",
+          ),
+        );
+        return json(
+          res,
+          rows.map(({ id, title, brief }: Record<string, string>) => ({
+            id,
+            title,
+            brief,
+          })),
+        );
+      }
       if (raw === "/api/intake" || raw.startsWith("/api/intake/")) {
         const parts =
           raw === "/api/intake"
             ? []
             : raw.slice("/api/intake/".length).split("/");
+        if (
+          req.method === "GET" &&
+          parts.length === 2 &&
+          parts[1] === "requirements.sdoc" &&
+          intakeId.test(parts[0]) &&
+          options.intake?.exportStrictDoc
+        ) {
+          const doc = await options.intake.exportStrictDoc(parts[0]);
+          res.writeHead(200, {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="requirements.sdoc"',
+          });
+          res.end(doc);
+          return;
+        }
         return json(
           res,
           await intakeRequest(options.intake, req, parts),

@@ -44,6 +44,24 @@ export async function fixture() {
   };
 }
 function assess(v: IntakeView) {
+  if (v.project) {
+    const confirmed =
+      v.confirmation?.mode === "confirmed" &&
+      !v.blockers.length &&
+      !v.conflicts.length;
+    return {
+      status: confirmed ? "unsupported" : "blocked",
+      project: v.project.kind,
+      questions: v.questions,
+      blockers: v.blockers,
+      conflicts: v.conflicts,
+      reason: confirmed
+        ? v.project.scope
+        : "Resolve the required inputs and confirm this revision. " +
+          v.project.scope,
+      exportCommand: "node src/intake.ts export " + v.id,
+    };
+  }
   if (
     v.confirmation?.mode !== "confirmed" ||
     v.blockers.length ||

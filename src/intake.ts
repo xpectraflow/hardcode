@@ -3,6 +3,12 @@ import { link, mkdir, open, readFile, readdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+  projectDetails,
+  projectOptions,
+  suggestProject,
+  type ProjectKind,
+} from "./projects.ts";
 const flight = [
   "architecture",
   "scenarios",
@@ -51,7 +57,7 @@ function field(
   return { prompt, why, method, impacts, rank, priority: "hard", ...options };
 }
 
-const fields = {
+const missionFields = {
   objective: field(
     "What are you trying to accomplish? Describe what a successful mission delivers.",
     "The mission determines which concepts and checks apply.",
@@ -304,6 +310,116 @@ const fields = {
   ),
 } satisfies Record<string, Definition>;
 
+const part = (
+  prompt: string,
+  why: string,
+  method: string,
+  rank = 110,
+  impacts: readonly Impact[] = [...mechanical, "verification"],
+) => field(prompt, why, method, impacts, rank, { blocker: true });
+const projectFields = {
+  datum: part(
+    "Which face, hole or reference point locates the part or person?",
+    "A common datum lets the setup be reproduced across variants.",
+    "Compare the setup against the chosen datum",
+  ),
+  repeatability: part(
+    "How much position error is acceptable after removing and refitting it? Give a tolerance.",
+    "This sets the accuracy needed from the stops and clamps.",
+    "Measure repeatability over multiple setups",
+  ),
+  measurementRange: part(
+    "What are you measuring, over what range and at what resolution?",
+    "This sets the minimum useful sensor performance.",
+    "Verify range and resolution with known inputs",
+  ),
+  calibration: part(
+    "What reference will you use to calibrate the readings and check zero?",
+    "A known input helps distinguish drift from a real change.",
+    "Compare readings to the reference",
+  ),
+  pinout: part(
+    "Which connectors and pin assignments are fixed? Include signal names and electrical limits.",
+    "A connector that fits can still have a different pin order.",
+    "Check each pin and its electrical rating against the source drawings",
+  ),
+  routing: part(
+    "What route and branch lengths should each cable follow? Include bend and service space.",
+    "The routing determines cut lengths and whether connectors can be serviced.",
+    "Check routes and lengths against the installation drawing",
+  ),
+  thermalTarget: part(
+    "What temperature or measurement error is acceptable, and under what heat or sunlight exposure?",
+    "The target separates heat removal from shielding a sensor.",
+    "Measure temperatures against a reference across the specified conditions",
+  ),
+  airflow: part(
+    "How much airflow is available? Include still air or pressure limits if relevant.",
+    "A design that depends on a fan can fail in still air.",
+    "Compare airflow and pressure conditions with the proposed design",
+  ),
+  attachment: part(
+    "Where does the mount attach? Give the hole pattern, clamp size or interfaces that must stay fixed.",
+    "Fixed interfaces determine which designs will fit without modifying the base.",
+    "Check fit against the mating geometry",
+  ),
+  serviceLoads: part(
+    "What loads or vibration must it withstand, and what adjustment or clearance is needed?",
+    "Movement, vibration and handling forces can change how the mount performs.",
+    "Check load cases, clearance and range of adjustment",
+  ),
+  envelope: part(
+    "What must fit inside and what are the maximum outside dimensions? Include units or a drawing.",
+    "Both sets of dimensions matter when checking the available space.",
+    "Check dimensions against the available envelope",
+  ),
+  access: part(
+    "Which connectors, tools or fingers need access? How much clearance do they need?",
+    "An item can fit in place and still be impossible to insert or remove.",
+    "Verify insertion, removal and service clearances",
+  ),
+  motionRange: part(
+    "What motion and travel are required? Specify angles, pivot locations or a sketch of the geometry.",
+    "End positions and pivot geometry constrain the moving parts.",
+    "Check travel and interference throughout the motion",
+  ),
+  driveLoad: part(
+    "What load, force or torque applies during motion? Include any limit on contact force.",
+    "Peak loads can occur between the end positions.",
+    "Compare required and available forces over the motion",
+  ),
+  supports: part(
+    "How is the part supported or clamped? Give the free span and cross-section limits.",
+    "The support condition determines which structural model applies.",
+    "Verify support and section assumptions against the geometry",
+  ),
+  appliedLoads: part(
+    "What load acts on it, where and in which direction? Include force units.",
+    "A distributed load and a point load can give different results.",
+    "Check deflection and stress for the specified load cases",
+  ),
+  interfaces: part(
+    "What does this connect to, and which interfaces must stay unchanged?",
+    "This determines what can be reused.",
+    "Check mating interfaces against the original parts",
+  ),
+  acceptance: part(
+    "How would you test the first prototype? Give one result that would count as a pass.",
+    "A measurable target makes revisions comparable.",
+    "Demonstrate the stated acceptance test",
+    105,
+    ["verification"],
+  ),
+  fabrication: field(
+    "What tools, materials, budget and build deadline do you have?",
+    "Available processes and time constrain what can be built.",
+    "Check the proposed process against shop capabilities",
+    ["geometry", ...sourcing],
+    95,
+    { priority: "context" },
+  ),
+};
+const fields = { ...missionFields, ...projectFields };
 export type IntakeField = keyof typeof fields;
 export type Scope = Impact;
 type Quantity = { unit: string; min?: number; max?: number };
@@ -349,6 +465,7 @@ type Entry =
       version: 1;
       rawBrief: string;
       attachments: string[];
+      projectKind?: ProjectKind;
       proposals: RequirementCard[];
       at: string;
     }
@@ -774,6 +891,7 @@ function activeFields(
   const kind = cards.payloadKind.value;
   const mode = cards.imagingMode.value;
   return keys.filter((key) => {
+    if (!Object.hasOwn(missionFields, key)) return false;
     switch (key) {
       case "imagingMode":
       case "imagingGoal":
@@ -932,7 +1050,22 @@ function projectView(id: string, entries: Entry[]) {
     answers.push(amendment);
     attachments.push(...amendment.attachments);
   }
-  const active = activeFields(cards);
+  const kind = first.projectKind;
+  const active: IntakeField[] = kind
+    ? [
+        ...projectDetails(kind).inputs,
+        "acceptance",
+        "fabrication",
+        "constraints",
+        "preferences",
+        "exclusions",
+        "shipCity",
+        "shipPin",
+        "assemblyCity",
+        "vendorRegion",
+        "procurement",
+      ]
+    : activeFields(cards);
   const dwell = cards.stationaryDwell.value;
   const total = cards.duration.value;
   if (
@@ -1008,6 +1141,7 @@ function projectView(id: string, entries: Entry[]) {
     id,
     revision,
     rawBrief: first.rawBrief,
+    ...(kind ? { projectKind: kind } : {}),
     attachments: [...new Set(attachments)],
     cards: activeCards,
     hardRequirements: activeCards.filter(
@@ -1054,6 +1188,16 @@ function projectView(id: string, entries: Entry[]) {
         ...new Set(pending.flatMap((answer) => answer.invalidated)),
       ],
     },
+    ...(kind
+      ? {
+          project: {
+            kind,
+            label: projectDetails(kind).label,
+            scope:
+              "This interview records requirements for export. CAD generation and simulation are unavailable from this brief.",
+          },
+        }
+      : {}),
     actions: ["confirm", "edit", "explore-alternatives-only"] as const,
   };
 
@@ -1136,9 +1280,22 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
   async function create(
     rawBrief: string,
     providedAttachments: string[] = [],
+    requestedKind?: string,
   ): Promise<IntakeView> {
     if (typeof rawBrief !== "string" || !rawBrief.trim())
       throw new IntakeError("A nonblank raw brief is required");
+    if (
+      requestedKind !== undefined &&
+      (typeof requestedKind !== "string" ||
+        !Object.hasOwn(projectOptions, requestedKind))
+    )
+      throw new IntakeError("Unknown project type");
+    const projectKind =
+      requestedKind === undefined
+        ? suggestProject(rawBrief)
+        : requestedKind === "mission"
+          ? undefined
+          : (requestedKind as ProjectKind);
     const attachments = strings(providedAttachments, "attachments");
     const id = randomUUID();
     const entry: Entry = {
@@ -1146,7 +1303,8 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
       version: 1,
       rawBrief,
       attachments,
-      proposals: rawCards(rawBrief),
+      ...(projectKind ? { projectKind } : {}),
+      proposals: projectKind ? [] : rawCards(rawBrief),
       at: new Date().toISOString(),
     };
     const view = projectView(id, [entry]);
@@ -1252,6 +1410,7 @@ export function intakeStore(root = process.env.HARDCODE_RUNS || "runs") {
   }
 
   return {
+    projectOptions,
     create,
     show,
     answer,
@@ -1286,6 +1445,9 @@ export function renderStrictDoc(view: IntakeView): string {
     "STATEMENT: >>>",
     `Intake ${view.id}, revision ${view.revision}, digest ${view.digest}`,
     `Decision: ${view.confirmation?.mode ?? "unconfirmed"}`,
+    ...(view.project
+      ? [`Project: ${view.project.label}`, view.project.scope]
+      : []),
     `Raw brief: ${strictDocLiteral(view.rawBrief)}`,
     `Attachments: ${strictDocLiteral(view.attachments)}`,
     `Scenario inputs: ${strictDocLiteral(view.scenario)}`,
@@ -1345,6 +1507,7 @@ const usage = `Usage:
   node src/intake.ts confirm <id> <expected-digest> [--explore]
   node src/intake.ts export <id>
 
+For new briefs use --type followed by one of: ${Object.keys(projectOptions).join(", ")} or omit for automatic selection.
 Answer unknown to skip a question, not applicable when it does not apply, or use a range such as "10 to 20 kg".
 An answer object accepts value, priority, uncertainty, reference, date and attachments.
 Export writes StrictDoc to stdout. Other commands write JSON to stdout.`;
@@ -1377,15 +1540,20 @@ async function main(args: string[]) {
           ? await readFile(required(rest[1]), "utf8")
           : required(rest[0]);
       const attachments: string[] = [];
+      let requestedKind: string | undefined;
       for (
         let index = rest[0] === "--file" ? 2 : 1;
         index < rest.length;
         index += 2
       ) {
+        if (rest[index] === "--type" && !requestedKind) {
+          requestedKind = required(rest[index + 1]);
+          continue;
+        }
         if (rest[index] !== "--attach") throw new IntakeError(usage);
         attachments.push(required(rest[index + 1]));
       }
-      view = await store.create(brief, attachments);
+      view = await store.create(brief, attachments, requestedKind);
       break;
     }
     case "show":

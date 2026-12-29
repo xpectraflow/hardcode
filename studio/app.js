@@ -1,4 +1,4 @@
-﻿import { mountMesh, parseStl } from "./mesh.js";
+import { mountMesh, parseStl } from "./mesh.js";
 
 const workspace = document.querySelector("#workspace");
 const notice = document.querySelector("#notice");
@@ -200,13 +200,15 @@ const references = (text) =>
     .filter(Boolean);
 let intake;
 let intakeEnabled;
+let projectOptions;
+let examples = [];
 let pendingIntake = false;
 
 async function intakeMutation(path, input, focusId) {
   if (pendingIntake) return;
   showNotice();
   pendingIntake = true;
-  const forms = workspace.querySelectorAll("button, textarea");
+  const forms = workspace.querySelectorAll("button, textarea, select");
   const previouslyEnabled = [...forms].filter((item) => !item.disabled);
   previouslyEnabled.forEach((item) => {
     item.disabled = true;
@@ -239,14 +241,37 @@ async function intakeMutation(path, input, focusId) {
 }
 
 function renderStart() {
+  const type = el("select", "", new Option("Suggest from my brief", ""));
+  for (const [key, label] of Object.entries(projectOptions ?? {}))
+    type.add(new Option(label, key));
+  const example = el("select", "", new Option("Choose an example to edit", ""));
+  for (const item of examples) example.add(new Option(item.title, item.id));
   const draft = textArea(
     9,
     16_000,
-    "Describe the mission, what it needs to carry or accomplish, and any limits you already know.",
+    "What do you want to build or change? Include the part, the problem and any limits you already know.",
   );
   const attached = textArea(2, 10_240, "One reference per line");
   draft.value = fromLocal("studio.rawBrief");
   attached.value = fromLocal("studio.references");
+  example.addEventListener("change", () => {
+    const selected = examples.find((item) => item.id === example.value);
+    example.value = "";
+    if (!selected) return;
+    if (
+      (draft.value || attached.value) &&
+      !window.confirm(
+        "Replace the current draft and its references with this example?",
+      )
+    )
+      return;
+    draft.value = selected.brief;
+    attached.value = "";
+    type.value = "";
+    toLocal("studio.rawBrief", draft.value);
+    toLocal("studio.references", "");
+    draft.focus();
+  });
   draft.addEventListener("input", () =>
     toLocal("studio.rawBrief", draft.value),
   );
@@ -260,7 +285,9 @@ function renderStart() {
   const form = el(
     "form",
     "panel-body stack",
-    fieldLabel("Mission in your own words", draft),
+    examples.length > 0 && fieldLabel("Try a project idea", example),
+    fieldLabel("Project in your own words", draft),
+    projectOptions && fieldLabel("Interview type", type),
     fieldLabel("Attachment references (optional)", attached),
     el(
       "div",
@@ -273,6 +300,7 @@ function renderStart() {
     event.preventDefault();
     void intakeMutation("/api/intake", {
       brief: draft.value,
+      ...(type.value ? { projectKind: type.value } : {}),
       attachments: references(attached.value),
     });
   });
@@ -324,10 +352,10 @@ function renderStart() {
 
   workspace.replaceChildren(
     heading(
-      "Mission brief",
+      "Project brief",
       "Describe the job and turn it into a brief you can review.",
     ),
-    el("div", "layout", panel("Describe your mission", form), side),
+    el("div", "layout", panel("Describe your project", form), side),
   );
 }
 
@@ -659,9 +687,30 @@ function renderIntake() {
   );
 
   const title = heading(
-    "Mission brief",
-    "Review the interpreted requirements and resolve the questions that affect the design.",
-    link("New brief", "?view=brief", "button"),
+    intake.project?.label ?? "Mission brief",
+    intake.project?.scope ??
+      "Review the interpreted requirements and resolve the questions that affect the design.",
+    el(
+      "div",
+      "actions",
+      link(
+        "Export requirements",
+        "/api/intake/" + intake.id + "/requirements.sdoc",
+        "button",
+      ),
+      button("Change interview type", () => {
+        if (
+          !window.confirm(
+            "Start a separate interview with the original text and references? This revision and its answers will remain saved.",
+          )
+        )
+          return;
+        toLocal("studio.rawBrief", intake.rawBrief);
+        toLocal("studio.references", intake.attachments.join("\n"));
+        location.href = "?view=brief";
+      }),
+      link("New brief", "?view=brief", "button"),
+    ),
   );
   title.querySelector("h1").id = "interview-title";
   title.querySelector("h1").tabIndex = -1;
@@ -1255,7 +1304,11 @@ async function loadRuns() {
 try {
   if (view === "runs") await loadRuns();
   else {
-    intakeEnabled = (await request("/api/config")).intake;
+    const config = await request("/api/config");
+    intakeEnabled = config.intake;
+    projectOptions = config.projectOptions;
+    if (projectOptions && !params.get("intake"))
+      examples = await request("/api/examples");
     if (intakeEnabled && params.get("intake")) {
       intake = await request(
         `/api/intake/${encodeURIComponent(params.get("intake"))}`,
@@ -1267,7 +1320,7 @@ try {
   showNotice(error.message);
   workspace.replaceChildren(
     heading(
-      view === "runs" ? "Shelf reviews" : "Mission brief",
+      view === "runs" ? "Shelf reviews" : "Project brief",
       "",
       link("Back to workspace", `?view=${view}`, "button"),
     ),

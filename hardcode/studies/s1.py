@@ -54,13 +54,13 @@ def solve(s, o):
         "Invalid day bins",
     )
     commands = schedule(s)
-    positions = []
+    positions = [(0, 0)]
     rows = []
     for i, (a, p, d) in enumerate(
         zip(s.sun_angles_deg, s.normal_beam_W, s.diffuse_W, strict=True)
     ):
         x = commands[i]
-        positions.append((i * s.bin_hours, x))
+        positions.extend([(i * s.bin_hours, x), ((i + 1) * s.bin_hours, x)])
         rows.append(
             {
                 "hour": i * s.bin_hours,
@@ -71,7 +71,8 @@ def solve(s, o):
         )
     fixed = sum(r["fixed_Wh"] for r in rows)
     gross = sum(r["tracking_Wh"] for r in rows)
-    travel = sum(abs(a[1] - b[1]) for a, b in pairwise([(0, 0), *positions, (24, 0)]))
+    positions.append((n * s.bin_hours, 0))
+    travel = sum(abs(a[1] - b[1]) for a, b in pairwise(positions))
     losses = 24 * s.idle_W + travel * s.drive_Wh_per_deg
     ok = s.rated_output_Nm >= s.required_output_Nm
     o.table("day", rows)
